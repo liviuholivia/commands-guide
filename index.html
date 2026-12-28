@@ -51,7 +51,7 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
 .term-bar i{width:12px;height:12px;border-radius:50%;display:block}
 .term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
 .term-bar span{color:var(--term-dim);font-size:.8rem;margin-left:8px;font-family:"JetBrains Mono",monospace}
-.term-body{padding:16px 18px 20px;font-family:"JetBrains Mono",monospace;font-size:.86rem;color:var(--term-ink);direction:ltr;text-align:left;line-height:1.8;height:254px;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.term-body{padding:16px 18px 20px;font-family:"JetBrains Mono",monospace;font-size:.86rem;color:var(--term-ink);direction:ltr;text-align:left;line-height:1.8;height:266px;overflow:hidden;white-space:pre-wrap;word-break:break-word}
 .term-body .p{color:#6cb6ff}.term-body .d{color:var(--term-dim)}.term-body .o{color:#ffb86b}
 .cursor{display:inline-block;width:9px;height:1.05em;background:var(--term-ink);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -175,7 +175,7 @@ footer .mono{color:var(--muted)}
   .os-btn b{font-size:1rem}
   .os-btn small{font-size:.78rem}
   .os-btn .ic svg{width:26px;height:26px}
-  .term-body{height:292px;font-size:.78rem}
+  .term-body{height:248px;font-size:.78rem}
   .tw-body{font-size:.72rem;padding:12px 12px 14px}
   .more-ex .exline{font-size:.74rem}
   .tool-btn{padding:8px 11px;font-size:.88rem}
@@ -782,10 +782,10 @@ var OUT = {
 "windows|hostname": "DESKTOP-PC",
 "windows|nbtstat": "Local Area Connection:\nNode IpAddress: [192.168.1.50] Scope Id: []\n\n              NetBIOS Remote Cache Name Table\n\n        Name              Type       Host Address    Life [sec]\n    -------------------------------------------------------------\n    SERVER1       <00>  UNIQUE          192.168.1.10        540",
 "windows|curl": "HTTP/1.1 200 OK\nContent-Type: text/html; charset=UTF-8\nContent-Length: 1256\nServer: ECS (dcb/7F84)",
-"windows|ssh": "The authenticity of host '192.168.1.10' can't be established.\nED25519 key fingerprint is SHA256:xYzAbC123...\nAre you sure you want to continue connecting (yes/no)? yes\nuser@192.168.1.10's password:\nWelcome to Ubuntu 24.04 LTS\nuser@server:~$",
+"windows|ssh": "The authenticity of host '192.168.1.10' can't be established.\nED25519 key fingerprint is SHA256:xYzAbC123...\nAre you sure you want to continue connecting (yes/no)? yes\nuser@192.168.1.10's password:\nWelcome to Ubuntu 24.04 LTS",
 "windows|scp": "file.txt                  100%  2048     2.0KB/s   00:00",
 "windows|telnet": "[מסך שחור וריק = הפורט פתוח ומגיב.\n אם החיבור נכשל תופיע שגיאת Connect failed]",
-"windows|ftp": "Connected to ftp.example.com.\n220 FTP Server ready.\nUser (ftp.example.com:(none)): anonymous\n331 Please specify the password.\n230 Login successful.\nftp>",
+"windows|ftp": "Connected to ftp.example.com.\n220 FTP Server ready.\nUser (ftp.example.com:(none)): anonymous\n331 Please specify the password.\n230 Login successful.",
 "windows|net": "The command completed successfully.",
 "windows|qwinsta / query": " USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME\n liviu                 console             1  Active      none   28/12/2026 09:15",
 "windows|dir": " Volume in drive C has no label.\n Directory of C:\\Users\\Liviu\n\n28/12/2026  09:15    <DIR>          Documents\n28/12/2026  09:15    <DIR>          Downloads\n28/12/2026  10:02            12,480 report.pdf\n               1 File(s)         12,480 bytes\n               2 Dir(s)  120,000,000,000 bytes free",
@@ -913,7 +913,7 @@ var OUT = {
 "linux|nslookup / host": "Server:         8.8.8.8\nAddress:        8.8.8.8#53\n\nNon-authoritative answer:\nName:   google.com\nAddress: 142.250.185.14",
 "linux|curl": "HTTP/2 200\ncontent-type: text/html; charset=UTF-8\ncontent-length: 1256\nserver: gws",
 "linux|wget": "--2026-12-28 10:15:00--  https://example.com/file.zip\nResolving example.com... 93.184.215.14\nConnecting to example.com|93.184.215.14|:443... connected.\nHTTP request sent, awaiting response... 200 OK\nLength: 1048576 (1.0M) [application/zip]\nSaving to: 'file.zip'\n\nfile.zip  100%[===================>]   1.00M  5.2MB/s    in 0.2s\n\n2026-12-28 10:15:01 (5.2 MB/s) - 'file.zip' saved [1048576/1048576]",
-"linux|ssh": "The authenticity of host '192.168.1.10' can't be established.\nED25519 key fingerprint is SHA256:xYzAbC123...\nAre you sure you want to continue connecting (yes/no)? yes\nuser@192.168.1.10's password:\nWelcome to Ubuntu 24.04 LTS\nuser@server:~$",
+"linux|ssh": "The authenticity of host '192.168.1.10' can't be established.\nED25519 key fingerprint is SHA256:xYzAbC123...\nAre you sure you want to continue connecting (yes/no)? yes\nuser@192.168.1.10's password:\nWelcome to Ubuntu 24.04 LTS",
 "linux|scp / rsync": "file.txt                  100% 2048     2.0KB/s   00:00",
 "linux|nc (netcat)": "Connection to 192.168.1.10 443 port [tcp/https] succeeded!",
 "linux|nmap": "Starting Nmap 7.94 ( https://nmap.org )\nNmap scan report for 192.168.1.10\nHost is up (0.0012s latency).\nNot shown: 997 closed tcp ports\nPORT    STATE SERVICE\n22/tcp  open  ssh\n80/tcp  open  http\n443/tcp open  https\n\nNmap done: 1 IP address (1 host up) scanned in 0.42 seconds",
@@ -1092,7 +1092,7 @@ var OUT = {
 "checkpoint|add backup local": "Creating backup package...\nBackup file: /var/log/CPbackup/backups/backup_fw1_28_12_2026.tgz\nBackup completed successfully.",
 "checkpoint|add snapshot / set snapshot revert": "Creating snapshot BeforeUpgrade...\nSnapshot was created successfully.\n\nSnapshots:\nBeforeUpgrade    28 Dec 2026    Before R82 upgrade",
 "checkpoint|reboot / halt": "Are you sure you want to reboot? (y/n) y\n[חומת האש מאתחלת — החיבור נסגר]",
-"checkpoint|expert": "Enter expert password:\nYou are in expert mode.\n[Expert@fw1:0]#",
+"checkpoint|expert": "Enter expert password:\nYou are in expert mode.",
 "checkpoint|fw stat": "HOST      POLICY     DATE\nlocalhost Standard   28Dec2026  09:15:02 :  [>eth0] [<eth0] [>eth1] [<eth1]",
 "checkpoint|cpstat fw": "Overall Status: OK\nConnections: 15234\nPeak connections: 28450\nAccepted packets: 152340982\nDropped packets: 45210\nLogged packets: 982340",
 "checkpoint|fw ctl pstat": "System Capacity Summary:\nMemory used: 42% (6.8 GB out of 16 GB)\nConcurrent Connections: 15234 (Unlimited)\nAggressive Aging is enabled, not active\n\nHash kernel memory (hmem) statistics:\nTotal memory allocated: 512 MB",
@@ -1219,11 +1219,11 @@ function renderShellSeg(){
     if(btn) btn.focus();
   }
 }
-function matches(c){
-  if(c.os !== state.os) return false;
-  if(shellFilterOn() && state.shell !== "all" && c.shell !== state.shell) return false;
-  if(state.cat !== "all" && c.cat !== state.cat) return false;
-  if(state.ess && c.tags.indexOf("e") === -1) return false;
+function matches(c, anyOs){
+  if(!anyOs && c.os !== state.os) return false;
+  if(!anyOs && shellFilterOn() && state.shell !== "all" && c.shell !== state.shell) return false;
+  if(!anyOs && state.cat !== "all" && c.cat !== state.cat) return false;
+  if(!anyOs && state.ess && c.tags.indexOf("e") === -1) return false;
   if(state.q){
     var hay = (c.name + " " + c.title + " " + c.desc + " " + c.when + " " + c.cat + " " + c.shell + " " + c.ex + " " + c.flags).toLowerCase();
     var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -1252,9 +1252,14 @@ var FINAL_PROMPT = {
   "windows|Set-Location (cd)": "PS HKLM:\\SOFTWARE>",
   "linux|cd / pwd": "liviu@ubuntu:~$",
   "windows|diskpart": "DISKPART>",
-  "windows|expert": "[Expert@fw1:0]#"
+  "windows|ssh": "user@server:~$",
+  "linux|ssh": "user@server:~$",
+  "windows|ftp": "ftp>"
 };
-var MAIN_AFTER = { "checkpoint|add user / set user password":1, "cisco|ip ssh — הפעלת SSH":2 };
+var MAIN_AFTER = { "checkpoint|add user / set user password":1, "cisco|ip ssh — הפעלת SSH":2,
+  "cisco|enable / configure terminal":1, "cisco|hostname":1,
+  "cisco|interface — כתובת IP והפעלה":4, "cisco|spanning-tree portfast":2,
+  "cisco|etherchannel — חיבור פורטים":2 };
 var OUT_AFTER = {
   "windows|diskpart": {
     1: "  Disk ###  Status         Size     Free     Dyn  Gpt\n  --------  -------------  -------  -------  ---  ---\n  Disk 0    Online          238 GB      0 B        *\n  Disk 1    Online          465 GB  1024 KB",
@@ -1285,7 +1290,7 @@ function ciscoPrompts(lines){
     else if(/^ip dhcp pool/.test(t)) mode = "(config-dhcp)#";
     else if(/^ip access-list/.test(t)) mode = "(config-ext-nacl)#";
     else if(t === "end") mode = "#";
-    else if(t === "exit") mode = (mode === "(config)#") ? "#" : "(config)#";
+    else if(t === "exit") mode = (mode === "(config)#") ? "#" : (mode === "#") ? ">" : "(config)#";
   });
   return { prompts:prompts, final:host + mode };
 }
@@ -1338,15 +1343,22 @@ function termHtml(c){
   var html = '<div class="field"><h4>' + esc(meta.head) + "</h4>"
     + '<div class="tw ' + meta.cls + '">'
     +   '<div class="tw-bar"><i></i><i></i><i></i><span class="tw-title">' + esc(meta.title) + "</span>"
-    +   '<button class="copy" type="button" title="העתקת הפקודה בלי הפרומפט והפלט">העתק פקודה</button></div>'
+    +   '<button class="copy" type="button" title="העתקת הפקודה שמוצגת בטרמינל, בלי הפרומפט והפלט">העתק פקודה</button></div>'
     +   '<div class="tw-body">' + body + "</div></div>";
 
   if(!out && !OUT_AFTER[k]){
-    html += '<p class="tnote">' + (session
-      ? "הגדרה בלי פלט — אם לא הופיעה הודעת שגיאה, ההגדרה נקלטה."
-      : "הפקודה לא מדפיסה פלט — חזרת שורת הפקודה היא הסימן שהיא הצליחה.") + "</p>";
+    var note;
+    if(k === "windows|cd" || k === "windows|pushd / popd" || k === "windows|Set-Location (cd)")
+      note = "אין פלט — רק שורת הפקודה משתנה ומראה את התיקייה החדשה. זה הסימן שהמעבר הצליח.";
+    else if(k === "windows|cls" || k === "linux|clear / reset")
+      note = "אין פלט — המסך מתנקה ושורת הפקודה מופיעה בראש החלון.";
+    else if(session && (c.os === "cisco" || c.os === "checkpoint"))
+      note = "הגדרה בלי פלט — אם לא הופיעה הודעת שגיאה, ההגדרה נקלטה.";
+    else
+      note = "הפקודה לא מדפיסה פלט — חזרת שורת הפקודה היא הסימן שהיא הצליחה.";
+    html += '<p class="tnote">' + note + "</p>";
   }
-  if(session && c.os === "cisco" && c.name.indexOf("copy running") !== 0)
+  if(session && c.os === "cisco" && c.name.indexOf("copy running") !== 0 && c.name !== "enable / configure terminal")
     html += '<p class="tnote">בסיום שומרים עם <span class="mono">copy running-config startup-config</span> כדי שההגדרה תשרוד אתחול.</p>';
   if(session && c.os === "checkpoint" && c.ex.indexOf("save config") === -1)
     html += '<p class="tnote">בסיום שומרים עם <span class="mono">save config</span> כדי שההגדרה תשרוד אתחול.</p>';
@@ -1410,7 +1422,20 @@ function syncExpandLabel(){
 function render(){
   renderShellSeg();
   renderChips();
-  var list = DB.filter(matches);
+  var list = DB.filter(function(c){ return matches(c); });
+  if(state.q){
+    var q = state.q.toLowerCase();
+    var rank = function(c){
+      var n = c.name.toLowerCase();
+      if(n === q) return 0;
+      if(n.indexOf(q) === 0) return 1;
+      if(n.indexOf(q) > -1) return 2;
+      return 3;
+    };
+    list = list.map(function(c, i){ return [rank(c), i, c]; })
+      .sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; })
+      .map(function(x){ return x[2]; });
+  }
   if(state.q && list.length === 1) state.open = (function(){ var o = {}; o[key(list[0])] = true; return o; })();
   resultLine.innerHTML = "מציג <b>" + list.length + "</b> פקודות " + OS[state.os].name
     + (shellFilterOn() && state.shell !== "all" ? " · " + esc(state.shell) : "")
@@ -1418,8 +1443,14 @@ function render(){
     + (state.ess ? " · חיוניות בלבד" : "")
     + (state.q ? ' עבור החיפוש "<b>' + esc(state.q) + '</b>"' : "")
     + " — לחצו על פקודה כדי לראות אותה בטרמינל עם קלט ופלט.";
-  grid.innerHTML = list.length ? list.map(cardHtml).join("")
-    : '<div class="empty">לא נמצאו פקודות שמתאימות לחיפוש.<br>נסו מילה אחרת, או נקו את הסינון.</div>';
+  if(list.length){
+    grid.innerHTML = list.map(cardHtml).join("");
+  } else {
+    var others = state.q ? DB.filter(function(c){ return c.os !== state.os && matches(c, true); }).length : 0;
+    grid.innerHTML = '<div class="empty">לא נמצאו פקודות שמתאימות לחיפוש ב־' + OS[state.os].name + '.<br>'
+      + (others ? 'אבל נמצאו <b>' + others + '</b> במערכות אחרות — החליפו מערכת בכפתורים למעלה.<br>' : '')
+      + 'נסו מילה אחרת, או נקו את הסינון.</div>';
+  }
   syncExpandLabel();
 }
 
@@ -1478,14 +1509,15 @@ grid.addEventListener("click", function(e){
   if(copyBtn){
     var cardEl = copyBtn.closest(".card");
     var cmd = DB.filter(function(c){ return key(c) === cardEl.getAttribute("data-key"); })[0];
-    var text = cmd ? cmd.ex : "";
-    var done = function(){
-      copyBtn.textContent = "הועתק ✓";
+    var text = cmd ? (cmd.tags.indexOf("s") > -1 ? cmd.ex : cmd.ex.split("\n")[0]) : "";
+    var done = function(ok){
+      copyBtn.textContent = ok ? "הועתק ✓" : "ההעתקה נכשלה";
       setTimeout(function(){ copyBtn.textContent = "העתק פקודה"; }, 1600);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
+      navigator.clipboard.writeText(text).then(function(){ done(true); },
+        function(){ done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
     return;
   }
   var head = e.target.closest(".card-head");
@@ -1518,8 +1550,10 @@ function fallbackCopy(text){
   var ta = document.createElement("textarea");
   ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
   document.body.appendChild(ta); ta.select();
-  try{ document.execCommand("copy"); }catch(err){}
+  var ok = false;
+  try{ ok = document.execCommand("copy"); }catch(err){}
   document.body.removeChild(ta);
+  return ok;
 }
 
 /* back to top */
