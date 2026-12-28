@@ -55,7 +55,7 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
 .term-body .p{color:#6cb6ff}.term-body .d{color:var(--term-dim)}.term-body .o{color:#ffb86b}
 .cursor{display:inline-block;width:9px;height:1.05em;background:var(--term-ink);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}.tl.new{animation:none}html{scroll-behavior:auto}}
 
 /* ---------- controls ---------- */
 .controls{margin-top:18px;scroll-margin-top:76px}
@@ -135,9 +135,25 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
 .more-ex .exline .prompt{color:var(--accent);font-weight:600}
 .more-ex .exline.comment{color:var(--muted)}
 .flags{margin:0;padding:0;list-style:none}
-.flags li{padding:5px 0;border-bottom:1px dotted var(--line);font-size:.93rem}
+.flags li{padding:2px 0;border-bottom:1px dotted var(--line);font-size:.93rem}
 .flags li:last-child{border-bottom:0}
+.flags li.plain{padding:7px 10px;color:var(--muted)}
+.flags li.plain .mono{color:var(--muted)}
 .flags .mono{color:var(--accent);font-weight:600;font-size:.88rem;overflow-wrap:anywhere}
+.flags-hint{color:var(--muted);font-size:.86rem;margin:0 0 6px}
+.flag-btn{width:100%;display:flex;gap:8px;align-items:baseline;text-align:right;background:transparent;
+  border:0;color:inherit;padding:7px 10px;border-radius:10px;min-height:40px;font-size:.93rem}
+.flag-btn:hover{background:var(--accent-soft)}
+.flag-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.flag-btn[aria-pressed="true"]{background:var(--accent-soft)}
+.flag-btn .go{margin-inline-start:auto;flex:none;color:var(--accent);font-weight:800;font-size:.8rem;opacity:0;white-space:nowrap}
+.flag-btn:hover .go,.flag-btn:focus-visible .go,.flag-btn[aria-pressed="true"] .go{opacity:1}
+.tl.new{background:rgba(108,182,255,.16);border-radius:6px;animation:tlflash 1.4s ease-out}
+@keyframes tlflash{from{background:rgba(108,182,255,.45)}to{background:rgba(108,182,255,.16)}}
+button.exline{width:100%;cursor:pointer;color:inherit;text-align:left}
+button.exline:hover{border-color:var(--accent)}
+button.exline:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.exline[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 16px;background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius)}
 
 /* ---------- sections ---------- */
@@ -200,7 +216,7 @@ footer .mono{color:var(--muted)}
     <div>
       <div class="credit">Created by Liviu Holivia</div>
       <h1>מדריך פקודות<br><span class="w">Windows</span> ו־<span class="l">Linux</span><br><span class="c">Cisco</span> ו־<span class="p">Check Point</span></h1>
-      <p class="lead">כל הפקודות החשובות של CMD, PowerShell, לינוקס, מתגי ונתבי Cisco IOS וחומת האש Check Point במקום אחד — מה כל פקודה עושה, איך כותבים אותה בטרמינל, איזה פלט מקבלים, ומתי בדיוק שולפים אותה בתמיכה טכנית ובניהול רשתות. לחצו על פקודה כדי לראות אותה כמו במסך CMD/טרמינל אמיתי: שורת קלט ופלט לדוגמה.</p>
+      <p class="lead">כל הפקודות החשובות של CMD, PowerShell, לינוקס, מתגי ונתבי Cisco IOS וחומת האש Check Point במקום אחד — מה כל פקודה עושה, איך כותבים אותה בטרמינל, איזה פלט מקבלים, ומתי בדיוק שולפים אותה בתמיכה טכנית ובניהול רשתות. לחצו על פקודה כדי לראות אותה כמו במסך CMD/טרמינל אמיתי: שורת קלט ופלט לדוגמה. בתוך כל פקודה, לחיצה על דגל או אפשרות כותבת את הפקודה המלאה בטרמינל, מוכנה להעתקה.</p>
       <div class="stats">
         <div class="stat"><b id="statWin">–</b><span>פקודות Windows</span></div>
         <div class="stat"><b id="statLin">–</b><span>פקודות Linux</span></div>
@@ -1340,10 +1356,12 @@ function termHtml(c){
     body += '<div class="tl"><span class="prompt">' + esc(final) + '</span> <span class="cursor"></span></div>';
 
   var meta = termMeta(c);
+  var appendPrompt = (session || c.name === "ftp") ? final : basePrompt(c);
+  var copyText = session ? c.ex : lines[0];
   var html = '<div class="field"><h4>' + esc(meta.head) + "</h4>"
-    + '<div class="tw ' + meta.cls + '">'
+    + '<div class="tw ' + meta.cls + '" data-append-prompt="' + esc(appendPrompt) + '">'
     +   '<div class="tw-bar"><i></i><i></i><i></i><span class="tw-title">' + esc(meta.title) + "</span>"
-    +   '<button class="copy" type="button" title="העתקת הפקודה שמוצגת בטרמינל, בלי הפרומפט והפלט">העתק פקודה</button></div>'
+    +   '<button class="copy" type="button" data-copy-text="' + esc(copyText) + '" title="העתקת הפקודה שמוצגת בטרמינל, בלי הפרומפט והפלט">העתק פקודה</button></div>'
     +   '<div class="tw-body">' + body + "</div></div>";
 
   if(!out && !OUT_AFTER[k]){
@@ -1370,15 +1388,18 @@ function termHtml(c){
       if(line.trim().indexOf("#") === 0 || /^\d+\s+\S+\s+\S+\s+\S+\s+\S+\s+/.test(line.trim())){
         html += '<div class="exline comment">' + esc(line) + "</div>";
       } else {
-        html += '<div class="exline"><span class="prompt">' + esc(prompts[i]) + "</span> " + esc(line) + "</div>";
+        html += '<button class="exline" type="button" data-ex-idx="' + i + '" aria-pressed="false"'
+          + ' title="הצגת הדוגמה בטרמינל" aria-label="הצגת הדוגמה ' + esc(line) + ' בטרמינל">'
+          + '<span class="prompt">' + esc(prompts[i]) + "</span> " + esc(line) + "</button>";
       }
     });
     html += "</div>";
   }
   return html + "</div>";
 }
-function flagsHtml(flags){
-  if(!flags) return "";
+/* ---------- flag / sub-command -> full command shown in terminal ---------- */
+function flagItems(flags){
+  if(!flags) return [];
   var raw = flags.split(" | ").map(function(f){ return f.trim(); }).filter(Boolean);
   var items = [];
   raw.forEach(function(seg){
@@ -1386,12 +1407,517 @@ function flagsHtml(flags){
       items[items.length-1] += " | " + seg;
     else items.push(seg);
   });
-  var lis = items.map(function(f){
+  return items;
+}
+function tokSplit(s){
+  var out = [], cur = "", q = null, i, ch;
+  for(i = 0; i < s.length; i++){
+    ch = s.charAt(i);
+    if(q){ cur += ch; if(ch === q) q = null; }
+    else if(ch === '"' || ch === "'"){ q = ch; cur += ch; }
+    else if(/\s/.test(ch)){ if(cur){ out.push(cur); cur = ""; } }
+    else cur += ch;
+  }
+  if(cur) out.push(cur);
+  return out;
+}
+function nameFill(c, lhs){
+  if(/^user\s/.test(lhs) || /net user/.test(c.name)) return "dana";
+  if(c.name === "sc" || c.name === "net") return "Spooler";
+  if(/hostname/.test(c.name)) return "fw1";
+  if(c.name === "set") return "PATH";
+  if(c.name === "wsl") return "Ubuntu";
+  if(c.name === "locate") return "nginx.conf";
+  if(/winget/.test(c.name) && /^search\s/.test(lhs)) return "chrome";
+  if(/winget/.test(c.name)) return "Google.Chrome";
+  if(/taskkill/.test(c.name)) return "notepad.exe";
+  if(c.name === "where") return "ping";
+  if(/nslookup/.test(c.name) || /(^|\s)host(\s|$)/.test(c.name)) return "google.com";
+  if(/apt|dnf|yum|pacman|pkill|pgrep/.test(c.name)) return "nginx";
+  if(/label/.test(c.name)) return "Backup";
+  if(/tzutil/.test(c.name)) return '"Israel Standard Time"';
+  if(c.name === "reg") return "ProductName";
+  if(/format/.test(c.name)) return "Backup";
+  if(/wget/.test(c.name)) return "file.zip";
+  if(/runas/.test(c.name)) return "Administrator";
+  if(/env|export/.test(c.name)) return "PATH";
+  if(/alias/.test(c.name)) return "ll";
+  if(/which|type/.test(c.name)) return "ls";
+  return "example";
+}
+function fileFill(c, lhs){
+  if(/pnputil/.test(c.name)) return "driver.inf";
+  if(/gpresult/.test(c.name)) return "report.html";
+  if(/bcdedit/.test(c.name)) return "backup.bcd";
+  if(/secedit/.test(c.name)) return "sec.cfg";
+  if(/dpkg/.test(c.name)) return /^-S/.test(lhs) ? "/bin/ls" : "package.deb";
+  if(/tcpdump/.test(c.name)) return "capture.pcap";
+  if(/curl|Invoke-WebRequest/.test(c.name)) return "file.html";
+  if(/certutil/.test(c.name)) return "file.iso";
+  if(/md5sum|sha256sum/.test(c.name)) return "checksums.txt";
+  return "file.txt";
+}
+function fillPh(s, c, lhs){
+  var win = c.os === "windows";
+  var reps = [
+    [/משתמש:קבוצה/g, "dana:developers"], [/משתמש:F/g, "dana:F"], [/משתמש:R/g, "dana:R"],
+    [/u:משתמש:rwx/g, "u:dana:rwx"], [/u:משתמש/g, "u:dana"],
+    [/\\\\שרת\\שיתוף/g, "\\\\192.168.1.10\\share"], [/\\\\מחשב/g, "\\\\PC-01"],
+    [/מחשב־מרוחק/g, "PC-01"], [/"סינון"/g, '"STATUS eq running"'],
+    [/flash:קובץ/g, "flash:config.txt"], [/שם=ערך/g, "net.ipv4.ip_forward=1"],
+    [/סיסמה/g, "Str0ngPass!"], [/משתמש/g, "dana"], [/קבוצה/g, "developers"],
+    [/חבילה/g, "nginx"], [/שירות/g, "nginx"],
+    [/תיקייה/g, win ? "C:\\Data" : "/var/log"],
+    [/נתיב/g, win ? "C:\\Data" : "/var/log"],
+    [/קובץ/g, fileFill(c, lhs)], [/כתובת/g, "192.168.1.10"],
+    [/טקסט/g, "Hello"], [/מפתח/g, c.os === "linux" ? "~/.ssh/key.pem" : "key.pem"],
+    [/שניות/g, c.name === "watch" ? "2" : "60"], [/דפוס/g, "*.txt"], [/פורט/g, "443"],
+    [/מספר/g, "1234"], [/אות:/g, "D:"], [/מילה/g, /history/.test(c.name) ? "ping" : /pacman|apt/.test(c.name) ? "nginx" : "error"],
+    [/פקודה/g, "ping"], [/שם/g, nameFill(c, lhs)],
+    [/user@host/g, "user@192.168.1.10"],
+    [/name="X"/g, 'name="HomeWiFi"'], [/oemXX\.inf/g, "oem12.inf"],
+    [/KBxxxx/g, "KB5034123"], [/\bIP\b/g, "192.168.1.10"],
+    [/\bPID\b/g, "1234"], [/קוד/g, "0"]
+  ];
+  reps.forEach(function(r){ s = s.replace(r[0], r[1]); });
+  return s;
+}
+function altChoice(s, c){
+  if((c.name === "reagentc" || c.name === "icacls") && /^\/\S+\s+\/\S+/.test(s))
+    s = s.split(/\s+/)[0];
+  if(s.indexOf(" / ") > -1){
+    var combo = { attrib:1, defrag:1, auditpol:1, secedit:1 };
+    var parts = s.split(" / ");
+    if(!(combo[c.name] && parts[0].charAt(0) === "/" && parts[1].charAt(0) === "/")){
+      var first = parts[0].trim(), second = parts[1].trim();
+      if(tokSplit(first).length === 1 && tokSplit(second).length > 1)
+        s = first + " " + tokSplit(second).slice(1).join(" ");
+      else s = first;
+    }
+  }
+  s = tokSplit(s).map(function(t){
+    if(t.charAt(0) === '"' || t.charAt(0) === "'") return t;
+    if(t === "IPv4/IPv6") return "IPv4";
+    if(t === "MD5/SHA1/SHA256") return "MD5";
+    if(/^[A-Za-z][A-Za-z-]*(\/[A-Za-z][A-Za-z-]*)+$/.test(t)) return t.split("/")[0];
+    return t;
+  }).join(" ");
+  return s;
+}
+var PS_SWITCH = { "-Recurse":1,"-Force":1,"-Wait":1,"-Detailed":1,"-All":1,"-Quiet":1,
+  "-TraceRoute":1,"-Descending":1,"-Unique":1,"-CaseSensitive":1,"-SimpleMatch":1,
+  "-NoTypeInformation":1,"-UseBasicParsing":1,"-WhatIf":1,"-PassThru":1,"-Update":1,
+  "-Online":1,"-Examples":1,"-ResetServerAddresses":1,"-AutoSize":1,"-Raw":1 };
+var LIN_VALUE_FLAG = {
+  "-name":["find"], "-mtime":["find"], "-size":["find"], "-type":["find"], "-exec":["find"],
+  "-i":["tcpdump","ssh","dpkg","lsof"], "-o":["curl","fw"], "-p":["ping","ssh","journalctl","traceroute","nmap","strace"],
+  "-u":["journalctl","lsof"], "-e":["strace","fw","grep","sed"], "-C":["tar","ssh-keygen"],
+  "-t":["ssh-keygen"], "-L":["tree","ssh","dpkg"], "-n":["ping","tail","head","watch","shuf"],
+  "-s":["ping"], "-w":["tcpdump"], "-F":["awk"], "-d":["cut"], "-f":["tar","grep"],
+  "-m":["mkdir","grep"], "-c":["ping"], "-l":["ssh","nc"], "--since":["journalctl"]
+};
+var WIN_VALUE_FLAG = { "/t":1,"/cfg":1,"/fi":1,"/im":1,"/pid":1,"/m":1,"/fo":1,
+  "/grant":1,"/add-driver":1,"/delete-driver":1,"/h":1 };
+function positional(c, tokens, start){
+  var keep = [], i, t;
+  var subParents = { systemctl:1, service:1, apt:1, dnf:1, winget:1, nmcli:1,
+    openssl:1, route:1, reg:1, fsutil:1, vssadmin:1, wbadmin:1, net:1, netsh:1,
+    "fail2ban-client":1, ip:1 };
+  var cmd = tokens[start - 1] || "";
+  for(i = start; i < tokens.length; i++){
+    t = tokens[i];
+    if(t === "|" || t === ">" || t === ">>") break;
+    if(/^-[A-Za-z]/.test(t) || /^--/.test(t)){
+      var flag = t.split("=")[0];
+      var takes = false;
+      if(c.shell === "PowerShell") takes = !PS_SWITCH[flag] && t.indexOf("=") === -1;
+      else if(c.os === "linux" || c.os === "checkpoint")
+        takes = !!(LIN_VALUE_FLAG[flag] && LIN_VALUE_FLAG[flag].indexOf(cmd) > -1);
+      else takes = (flag === "-p" || flag === "-i" || flag === "-L" || flag === "-o" ||
+                    flag === "-X" || flag === "-d" || flag === "-l" || flag === "-n" ||
+                    flag === "-w" || flag === "-hashfile" || flag === "-store");
+      if(takes && i + 1 < tokens.length && !/^-[A-Za-z\/]/.test(tokens[i+1])) i++;
+      continue;
+    }
+    if(c.os === "windows" && /^\/[A-Za-z]/.test(t)){
+      var sf = t.split(":")[0].toLowerCase();
+      var sTakes = !!WIN_VALUE_FLAG[sf] ||
+        (sf === "/v" && c.name === "reg") || (sf === "/f" && c.name === "takeown") ||
+        (sf === "/s" && c.name === "systeminfo") || (sf === "/d" && c.name === "takeown");
+      if(sTakes && t.indexOf(":") === -1 && i + 1 < tokens.length) i++;
+      continue;
+    }
+    if(/^\+[a-z]$/.test(t)) continue;
+    if(i === start && subParents[cmd]) continue;
+    if(subParents[cmd] && keep.length === 0 && /^[A-Za-z][A-Za-z-]*$/.test(t) &&
+       (cmd === "systemctl" || cmd === "service" || cmd === "apt" || cmd === "dnf" ||
+        cmd === "fail2ban-client" || cmd === "nmcli" || cmd === "openssl")) continue;
+    keep.push(t);
+  }
+  return keep;
+}
+function splitPipe(s){
+  var out = [], cur = "", q = null, i, ch;
+  for(i = 0; i < s.length; i++){
+    ch = s.charAt(i);
+    if(q){ cur += ch; if(ch === q) q = null; }
+    else if(ch === '"' || ch === "'"){ q = ch; cur += ch; }
+    else if(ch === "|" && s.charAt(i-1) === " " && s.charAt(i+1) === " "){
+      out.push(cur.trim()); cur = ""; i++;
+    }
+    else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function baseParts(c){
+  var ex1 = c.ex.split("\n")[0].trim();
+  var segs = splitPipe(ex1);
+  var nameTok = c.name.split(/[\s\/]/)[0];
+  var seg = segs[0], segIdx = 0;
+  for(var i = 0; i < segs.length; i++){
+    var st = tokSplit(segs[i].trim());
+    var first = st[0] === "sudo" ? st[1] : st[0];
+    if(first === nameTok){ seg = segs[i].trim(); segIdx = i; break; }
+  }
+  var tokens = tokSplit(seg);
+  var sudo = tokens[0] === "sudo";
+  var cmdIdx = sudo ? 1 : 0;
+  return { ex1:ex1, segs:segs, seg:seg, segIdx:segIdx, tokens:tokens,
+           sudo:sudo, cmd:tokens[cmdIdx] || nameTok, cmdIdx:cmdIdx,
+           pos:positional(c, tokens, cmdIdx + 1) };
+}
+var CMD_POS_FIRST = { rmdir:1, copy:1, xcopy:1, robocopy:1, move:1, del:1, tree:1,
+  chkdsk:1, defrag:1, format:1, icacls:1 };
+var FLAG_OVERRIDES = {
+  "tar|-c":"tar -czf backup.tar.gz /data", "tar|-x":"tar -xzf backup.tar.gz",
+  "tar|-z":"tar -czf backup.tar.gz /data", "tar|-f קובץ":"tar -czf backup.tar.gz /data",
+  "tar|-t":"tar -tzf backup.tar.gz", "tar|-C תיקייה":"tar -xzf backup.tar.gz -C /data",
+  "tar|-v":"tar -czvf backup.tar.gz /data",
+  "route|-p":"route -p add 10.0.0.0 mask 255.0.0.0 192.168.1.1",
+  "route|add":"route add 10.0.0.0 mask 255.0.0.0 192.168.1.1",
+  "route|delete":"route delete 10.0.0.0",
+  "arp|-s":"arp -s 192.168.1.1 00-11-22-33-44-55",
+  "reg|query":null, "reg|add":'reg add "HKLM\\SOFTWARE\\MyApp" /v Version /t REG_SZ /d 1.0',
+  "reg|delete":'reg delete "HKLM\\SOFTWARE\\MyApp" /v Version',
+  "reg|export / import":"reg export HKLM\\SOFTWARE\\MyApp backup.reg",
+  "fsutil|dirty query":"fsutil dirty query C:",
+  "fsutil|file createnew":"fsutil file createnew test.txt 1048576",
+  "wbadmin|start backup":"wbadmin start backup -backupTarget:E: -include:C: -allCritical -quiet",
+  "diskpart|select disk N":"select disk 1",
+  "help|פקודה /?":"ping /?",
+  "where|/r נתיב דפוס":"where /r C:\\Data *.txt",
+  "sysctl|-a":"sysctl -a",
+  "strace|-p PID":"strace -p 1234",
+  "systemctl|start/stop/restart":"sudo systemctl start nginx",
+  "systemctl|enable/disable":"sudo systemctl enable nginx",
+  "systemctl|status":"systemctl status nginx",
+  "systemctl|is-active":"systemctl is-active nginx",
+  "systemctl|daemon-reload":"sudo systemctl daemon-reload",
+  "service|start/stop/restart/status":"sudo service nginx start",
+  "fail2ban-client|unbanip":"sudo fail2ban-client unbanip 192.168.1.10",
+  "fail2ban-client|status":"sudo fail2ban-client status",
+  "fail2ban-client|status sshd":"sudo fail2ban-client status sshd",
+  "apt|install שם":"sudo apt install nginx", "apt|update":"sudo apt update",
+  "apt|upgrade":"sudo apt upgrade", "apt|remove / purge":"sudo apt remove nginx",
+  "apt|search מילה":"apt search nginx", "apt|autoremove":"sudo apt autoremove",
+  "dnf / yum|install / remove / update":"sudo dnf install nginx",
+  "dnf / yum|search":"dnf search nginx", "dnf / yum|provides קובץ":"dnf provides /usr/bin/nginx",
+  "dnf / yum|history":"dnf history",
+  "chmod|755":"chmod 755 script.sh", "chmod|644":"chmod 644 file.txt",
+  "chmod|600":"chmod 600 ~/.ssh/id_ed25519",
+  "umask|022":"umask 022", "umask|027":"umask 027", "umask|077":"umask 077",
+  "ps|aux":"ps aux",
+  "dig|+short":"dig +short google.com", "dig|@8.8.8.8":"dig @8.8.8.8 google.com",
+  "dig|MX/TXT/NS/CNAME":"dig google.com MX",
+  "tcpdump|port 53":"sudo tcpdump -i eth0 port 53",
+  "tcpdump|host IP":"sudo tcpdump -i eth0 host 192.168.1.10",
+  "hostname / hostnamectl|set-hostname":"sudo hostnamectl set-hostname ubuntu-server",
+  "show lldp neighbors|lldp run":"configure terminal\nlldp run",
+  "set static-route|set static-route ... off":"set static-route default nexthop gateway address 203.0.113.1 off",
+  "ip route — נתיב סטטי|no ip route ...":"no ip route 10.0.0.0 255.0.0.0 192.168.1.1",
+  "jobs / bg / fg / nohup|nohup ... &":"nohup ./long-task.sh > out.log 2>&1 &",
+  "scp / rsync|rsync -a":"rsync -av /data/ user@192.168.1.10:/backup/",
+  "scp / rsync|rsync -z":"rsync -avz /data/ user@192.168.1.10:/backup/",
+  "scp / rsync|rsync --delete":"rsync -av --delete /data/ user@192.168.1.10:/backup/",
+  "zip / unzip / gzip|unzip -l":"unzip -l archive.zip",
+  "zip / unzip / gzip|gunzip":"gunzip file.gz", "zip / unzip / gzip|zcat":"zcat file.gz",
+  "mkfs|mkfs.ext4":"sudo mkfs.ext4 /dev/sdb1", "mkfs|mkfs.xfs":"sudo mkfs.xfs /dev/sdb1",
+  "mkfs|mkfs.vfat":"sudo mkfs.vfat /dev/sdb1", "mkfs|mkfs.ntfs":"sudo mkfs.ntfs /dev/sdb1",
+  "lsblk / blkid / fdisk|fdisk -l":"sudo fdisk -l",
+  "lsblk / blkid / fdisk|fdisk /dev/sdb":"sudo fdisk /dev/sdb",
+  "shutdown / reboot / poweroff|shutdown -h now":"sudo shutdown -h now",
+  "shutdown / reboot / poweroff|shutdown -r +5":"sudo shutdown -r +5",
+  "shutdown / reboot / poweroff|shutdown -c":"sudo shutdown -c",
+  "shutdown / reboot / poweroff|reboot":"sudo reboot",
+  "date / timedatectl|set-ntp true":"sudo timedatectl set-ntp true",
+  "useradd / usermod / userdel|usermod -aG קבוצה משתמש":"sudo usermod -aG sudo dana",
+  "useradd / usermod / userdel|userdel -r":"sudo userdel -r dana",
+  "useradd / usermod / userdel|passwd משתמש":"passwd dana",
+  "sudo / su|visudo":"sudo visudo", "locate|updatedb":"sudo updatedb",
+  "mount / umount / lsblk|umount /mnt":"sudo umount /mnt",
+  "iptables / ufw / firewall-cmd|ufw status":"sudo ufw status",
+  "iptables / ufw / firewall-cmd|ufw allow/deny פורט":"sudo ufw allow 80",
+  "iptables / ufw / firewall-cmd|ufw enable":"sudo ufw enable",
+  "iptables / ufw / firewall-cmd|iptables -L -n -v":"sudo iptables -L -n -v",
+  "md5sum / sha256sum|md5sum":"md5sum ubuntu.iso",
+  "base64 / gpg|gpg -c":"gpg -c file.txt", "base64 / gpg|gpg -d":"gpg -d file.txt.gpg",
+  "sleep / timeout / time|timeout 30s":"timeout 30s ping 8.8.8.8",
+  "sleep / timeout / time|time":"time ping -c 4 8.8.8.8",
+  "seq / shuf / bc|shuf -n 5":"shuf -n 5 names.txt",
+  "man / --help / apropos|whatis פקודה":"whatis ping",
+  "New-Item / Remove-Item|-Recurse":"Remove-Item C:\\Backup -Recurse",
+  "New-Item / Remove-Item|-Force":"Remove-Item C:\\Backup -Recurse -Force",
+  "New-Item / Remove-Item|-WhatIf":"Remove-Item C:\\Backup -Recurse -WhatIf",
+  "Get-Process / Stop-Process|-Name":"Stop-Process -Name chrome",
+  "Get-Process / Stop-Process|-Id":"Stop-Process -Id 1234",
+  "Get-Process / Stop-Process|-Force":"Stop-Process -Name chrome -Force",
+  "Get-Service / Restart-Service|-Force":"Restart-Service Spooler -Force",
+  "Get-Service / Restart-Service|Start-Service / Stop-Service":"Start-Service Spooler",
+  "Get-Service / Restart-Service|Set-Service -StartupType Automatic":"Set-Service Spooler -StartupType Automatic",
+  "Get-ExecutionPolicy / Set-ExecutionPolicy|Restricted":"Set-ExecutionPolicy Restricted",
+  "Get-ExecutionPolicy / Set-ExecutionPolicy|RemoteSigned":"Set-ExecutionPolicy RemoteSigned",
+  "Get-ExecutionPolicy / Set-ExecutionPolicy|Bypass":"Set-ExecutionPolicy Bypass -Scope Process",
+  "Get-ExecutionPolicy / Set-ExecutionPolicy|-Scope CurrentUser":"Set-ExecutionPolicy RemoteSigned -Scope CurrentUser",
+  "Get-NetAdapter|Disable-NetAdapter / Enable-NetAdapter":"Disable-NetAdapter -Name Ethernet",
+  "Get-NetAdapter|Restart-NetAdapter":"Restart-NetAdapter -Name Ethernet",
+  "Get-NetIPAddress / New-NetIPAddress|Remove-NetIPAddress":"Remove-NetIPAddress -IPAddress 192.168.1.50",
+  "Get-NetIPAddress / New-NetIPAddress|Set-NetIPInterface -Dhcp Enabled":"Set-NetIPInterface -InterfaceAlias Ethernet -Dhcp Enabled",
+  "Get-NetRoute|New-NetRoute":"New-NetRoute -DestinationPrefix 10.0.0.0/8 -NextHop 192.168.1.1",
+  "Get-LocalUser / New-LocalUser|Enable-LocalUser / Disable-LocalUser":"Enable-LocalUser dana",
+  "Get-LocalUser / New-LocalUser|Set-LocalUser -Password":"Set-LocalUser dana -Password (Read-Host -AsSecureString)",
+  "Get-CimInstance|Win32_ComputerSystem":"Get-CimInstance Win32_ComputerSystem",
+  "Get-CimInstance|Win32_BIOS":"Get-CimInstance Win32_BIOS",
+  "Get-CimInstance|Win32_Product":"Get-CimInstance Win32_Product",
+  "Get-ItemProperty (Registry)|HKLM: / HKCU:":"Get-ChildItem HKLM:\\SOFTWARE",
+  "Get-ItemProperty (Registry)|Set-ItemProperty -Name -Value":"Set-ItemProperty 'HKLM:\\SOFTWARE\\MyApp' -Name Version -Value 1.0",
+  "ConvertTo-Json / ConvertFrom-Json|ConvertFrom-Json":"'{\"name\":\"test\"}' | ConvertFrom-Json",
+  "Format-Table / Format-List|fl *":"Get-Service | Format-List *",
+  "Format-Table / Format-List|Out-GridView":"Get-Service | Out-GridView",
+  "Get-Command|*מילה*":"Get-Command *net*",
+  "ssh|user@host":"ssh user@192.168.1.10",
+  "telnet|telnet כתובת פורט":"telnet mail.example.com 25",
+  "qwinsta / query|logoff מספר":"logoff 2",
+  "cd|cd בלי פרמטר":"cd",
+  "chkdsk|בלי דגלים":"chkdsk C:",
+  "sc|sc start / sc stop שם":"sc start Spooler",
+  "taskkill|/f":"taskkill /im notepad.exe /f",
+  "taskkill|/t":"taskkill /im notepad.exe /t",
+  "shutdown|/t שניות":"shutdown /s /t 60",
+  "shutdown|/f":"shutdown /s /f",
+  "shutdown|/m \\\\מחשב":"shutdown /s /m \\\\PC-01 /t 0",
+  "runas|/savecred":"runas /user:Administrator /savecred cmd",
+  "reg|/v שם":'reg query "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" /v ProductName',
+  "bcdedit|/set":'bcdedit /set {current} description "Windows"',
+  "start|start \"\" \"נתיב עם רווחים\"":'start "" "C:\\Program Files\\App\\app.exe"',
+  "cipher|/e":"cipher /e C:\\Data", "cipher|/d":"cipher /d C:\\Data",
+  "mstsc|/admin":"mstsc /v:192.168.1.50 /admin",
+  "mstsc|/f":"mstsc /v:192.168.1.50 /f",
+  "net user|net user שם חדש סיסמה /add":"net user dana Str0ngPass! /add",
+  "icacls|/save /restore":"icacls C:\\Data /save acl.txt /t",
+  "takeown|/r":"takeown /f C:\\OldUser /r",
+  "takeown|/a":"takeown /f C:\\OldUser /a",
+  "auditpol|/set":"auditpol /set /category:* /success:enable",
+  "secedit|/configure":"secedit /configure /db C:\\sec.sdb /cfg C:\\sec.cfg",
+  "cipher / certutil|-hashfile קובץ SHA256":"certutil -hashfile file.iso SHA256",
+  "cipher / certutil|-store My":"certutil -store My",
+  "Test-Path|-PathType Leaf/Container":"Test-Path C:\\Backup -PathType Leaf",
+  "Select-String|-Pattern":'Select-String -Path *.log -Pattern "error"',
+  "Select-String|-Context 2":'Select-String -Path *.log -Pattern "error" -Context 2',
+  "Select-String|-CaseSensitive":'Select-String -Path *.log -Pattern "error" -CaseSensitive',
+  "Select-String|-SimpleMatch":'Select-String -Path *.log -Pattern "error" -SimpleMatch',
+  "Where-Object / ForEach-Object|-gt / -lt / -eq / -like":"Get-Process | Where-Object CPU -gt 100",
+  "Where-Object / ForEach-Object|$_":"Get-Process | ForEach-Object { $_.Name }",
+  "Where-Object / ForEach-Object|? { } ו־% { }":"Get-Process | ? { $_.CPU -gt 100 }",
+  "Select-Object / Sort-Object|-First N / -Last N":"Get-Process | Select-Object -First 10",
+  "Select-Object / Sort-Object|-Descending":"Get-Process | Sort-Object CPU -Descending",
+  "Select-Object / Sort-Object|-Unique":"Get-Process | Select-Object Name -Unique",
+  "Set-DnsClientServerAddress|-ServerAddresses":"Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 8.8.8.8,1.1.1.1",
+  "Set-DnsClientServerAddress|-ResetServerAddresses":"Set-DnsClientServerAddress -InterfaceAlias Ethernet -ResetServerAddresses",
+  "Get-NetTCPConnection|-LocalPort":"Get-NetTCPConnection -State Listen -LocalPort 443",
+  "Get-NetTCPConnection|OwningProcess":"Get-NetTCPConnection -State Listen | Select-Object LocalPort, OwningProcess",
+  "Get-WinEvent|-MaxEvents N":"Get-WinEvent -LogName System -MaxEvents 20",
+  "Get-WinEvent|Level=2":"Get-WinEvent -FilterHashtable @{LogName='System'; Level=2}",
+  "Get-ComputerInfo|Select-Object":"Get-ComputerInfo | Select-Object WindowsProductName, OsBuildNumber",
+  "Get-ComputerInfo|OsUptime":"(Get-ComputerInfo).OsUptime",
+  "Get-Disk / Get-Volume / Get-PSDrive|HealthStatus":"Get-Disk | Select-Object FriendlyName, HealthStatus",
+  "Get-Acl / Set-Acl|Access":"(Get-Acl C:\\Data).Access",
+  "Get-Acl / Set-Acl|Owner":"(Get-Acl C:\\Data).Owner",
+  "scp / rsync|scp -r":"scp -r folder/ user@192.168.1.10:/home/user/",
+  "nc (netcat)|-l 8080":"nc -l 8080",
+  "tcpdump|-w קובץ":"sudo tcpdump -i eth0 -w capture.pcap",
+  "tcpdump|-n":"sudo tcpdump -i eth0 -n",
+  "openssl|s_client":"openssl s_client -connect example.com:443 -servername example.com",
+  "openssl|x509 -dates":"openssl x509 -in cert.pem -noout -dates",
+  "openssl|req":"openssl req -new -key key.pem -out csr.pem",
+  "ls|-l":"ls -l", "ls|-a":"ls -la", "ls|-h":"ls -lh", "ls|-t":"ls -lt", "ls|-S":"ls -lS",
+  "rm|-r":"rm -r folder/", "cp|-r":"cp -r folder/ /backup/",
+  "ln|בלי -s":"ln file.txt hardlink.txt",
+  "head / tail|tail -n +10":"tail -n +10 /var/log/nginx/error.log",
+  "find|2>/dev/null":'find /var/log -name "*.log" 2>/dev/null',
+  "zip / unzip / gzip|zip -r":"zip -r archive.zip folder/",
+  "sed|s/ישן/חדש/g":"sed 's/old/new/g' file.txt",
+  "sed|-n '5,10p'":"sed -n '5,10p' file.txt",
+  "sed|'/מילה/d'":"sed '/error/d' file.txt",
+  "awk|$1 $2":"awk '{print $1, $2}' access.log",
+  "awk|-F:":"awk -F: '{print $1}' /etc/passwd",
+  "awk|NR":"awk 'END {print NR}' access.log",
+  "awk|END {print sum}":"awk '{sum+=$1} END {print sum}' access.log",
+  "cut|-d:":"cut -d: -f1 /etc/passwd",
+  "cut|-f1,3":"cut -d: -f1,3 /etc/passwd",
+  "sort / uniq|sort -n":"sort -n access.log",
+  "sort / uniq|sort -h":"sort -h sizes.txt",
+  "sort / uniq|sort -r":"sort -r access.log",
+  "sort / uniq|uniq -c":"sort access.log | uniq -c",
+  "sort / uniq|uniq -d":"sort access.log | uniq -d",
+  "source / .|source קובץ או . קובץ":"source ~/.bashrc",
+  "env / export|$HOME $USER $PATH":"echo $HOME $USER $PATH",
+  "ps|-ef":"ps -ef", "ps|--sort=-%cpu":"ps aux --sort=-%cpu",
+  "sysctl|-w שם=ערך":"sudo sysctl -w net.ipv4.ip_forward=1",
+  "sudo / su|sudo פקודה":"sudo systemctl restart nginx",
+  "sudo / su|sudo -i":"sudo -i",
+  "sudo / su|sudo -u משתמש פקודה":"sudo -u dana whoami",
+  "chown / chgrp|chown משתמש:קבוצה":"sudo chown dana:developers file.txt",
+  "chown / chgrp|chgrp קבוצה":"chgrp developers file.txt",
+  "getfacl / setfacl|-m u:משתמש:rwx":"setfacl -m u:dana:rwx /data",
+  "getfacl / setfacl|-x u:משתמש":"setfacl -x u:dana /data",
+  "ssh-keygen|ssh-copy-id":"ssh-copy-id user@192.168.1.10",
+  "snap / flatpak|snap remove":"snap remove vlc",
+  "/etc/fstab|mount -a":"sudo mount -a",
+  "md5sum / sha256sum|-c קובץ":"sha256sum -c checksums.txt",
+  "base64 / gpg|base64 -d":"base64 -d file.b64 > file.bin",
+  "chmod|u/g/o":"chmod u+x,g-w,o-r file.txt",
+  "ntp server / clock set|clock set 10:15:00 28 Dec 2026":"end\nclock set 10:15:00 28 Dec 2026",
+  "access-list — רשימת גישה ACL|remark":"remark Allow-Guest",
+  "ip helper-address|אפשר כמה helper-address לשרתים נוספים | debug ip dhcp server packet":"debug ip dhcp server packet",
+  "set ntp|set ntp server secondary ...":"set ntp server secondary 1.1.1.1",
+  "save config|save configuration ...":"save configuration backup.txt",
+  "add backup local|add backup ftp ...":"add backup ftp ip 192.168.1.100 username backup password Str0ngPass! path /backups",
+  "fw monitor|-o file.cap":'fw monitor -e "accept;" -o file.cap',
+  "tail -f $FWDIR/log/fw.log|grep כתובת":"grep 192.168.1.10 $FWDIR/log/fw.log",
+  "attrib|/s /d":"attrib -h -r -s /s /d",
+  "chmod|-R":"chmod -R 755 folder/",
+  "scp|מקור יעד":"scp file.txt user@192.168.1.10:/home/user/",
+  "telnet|Ctrl+] ואז quit":"telnet mail.example.com 25\nquit",
+  "path|עריכה קבועה דרך setx או הגדרות מערכת":'setx PATH "%PATH%;C:\\Tools"',
+  "systeminfo|שילוב עם findstr לסינון":'systeminfo | findstr /C:"OS" /C:"Memory"',
+  "alias|הוספה ל־~/.bashrc לקביעות":"echo \"alias ll='ls -la'\" >> ~/.bashrc",
+  "sysctl|קבוע ב־/etc/sysctl.conf":'echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf',
+  "fw monitor|מסנן לפי src/dst/port":'fw monitor -e "accept src=192.168.1.50;"',
+  "dd|if=":null, "dd|of=":null, "dd|bs=4M":null, "dd|status=progress":null, "dd|conv=sync,noerror":null
+};
+function buildFlagCmd(c, lhsRaw){
+  var lhs = lhsRaw.trim();
+  if(c.os === "checkpoint" && c.name === "tcpdump" && lhs.indexOf("-w") === 0)
+    return "tcpdump -nni eth1 -w capture.pcap host 192.168.1.50";
+  var key = c.name + "|" + lhs;
+  if(key in FLAG_OVERRIDES){
+    var ov = FLAG_OVERRIDES[key];
+    return ov === null ? baseParts(c).ex1 : ov;
+  }
+  /* notes that are not commands */
+  if(/^(אין|בלי)\s+(דגלים|פרמטרים)/.test(lhs)) return baseParts(c).segs[0];
+  if(/^[\u0590-\u05FF]/.test(lhs)) return null;
+  if(/^(Ctrl\+|Esc$|Tab$|Enter$|Shift\+)/.test(lhs)) return null;
+  if(lhs.indexOf(" ואז ") > -1 || lhs.indexOf(" בתוך ") > -1) return null;
+  if(c.name === "crontab" && /^[\d\*\/@]/.test(lhs)) return null;
+  if(/^(q|i|dd|G|n|M|P|k|1)$/.test(lhs) && c.os !== "cisco") return null;
+  if(/^[:\/][a-zA-Z\u0590-\u05FF]/.test(lhs) && /vim|less|more|man/.test(c.name)) return null;
+  if(/^(Speed|Duplex|Link detected|load average|available|wa |%util|HealthStatus|OwningProcess|OsUptime|Access|Owner|Select-Object|Level=|Win32_|UUID=|\$1|NR$|END |s\/|r=4|u\/g\/o|s במקום|t בסוף|\$HOME)/.test(lhs)) return null;
+  if(lhs.indexOf("~/") === 0 || lhs === "Save All Information") return null;
+  if(c.shell === "PowerShell" && /^[A-Z][A-Za-z]+$/.test(lhs)) return null;
+
+  var s = altChoice(lhs, c);
+  var bp = baseParts(c);
+  var session = c.tags.indexOf("s") > -1;
+  var cmd = null;
+
+  if(c.name === "nslookup" && /^set\s/.test(s))
+    return "nslookup\n" + s + "\ngoogle.com";
+  if(c.name === "ftp" && /^open\b/.test(s))
+    return "open ftp.example.com";
+
+  if(session){
+    cmd = s;
+    if(c.os === "cisco" && /^(show|clear|debug|ping|traceroute)\b/.test(s)) cmd = "do " + s;
+  } else if(/^[-\/\+@]/.test(s) || (c.name === "chmod" && /^\+/.test(s))){
+    /* flag: base command + flag + positional args from the example */
+    var flag = fillPh(s, c, lhs);
+    /* bare parameter that needs a value: borrow it from the example or a default */
+    var bare = { "-Pattern":'"error"', "-Name":"chrome", "-Id":"1234", "-Server":"8.8.8.8",
+      "-LocalPort":"443", "-ComputerName":"PC-01", "-Delay":"2", "-Count":"10",
+      "-Depth":"5", "-Verb":"Get", "-Noun":"Service", "-ArgumentList":"'ipconfig /all'",
+      "-FilterHashtable":"@{LogName='System'; Level=2}",
+      "-Headers":"@{Authorization='Bearer TOKEN'}", "-Body":"'{\"name\":\"test\"}'",
+      "-Port":"443", "-First":"10", "-MaxEvents":"20", "-Algorithm":"SHA256",
+      "-Type":"MX", "-State":"Listen", "-AddressFamily":"IPv4", "-ServerAddresses":"8.8.8.8,1.1.1.1",
+      "-ItemType":"Directory", "-PathType":"Leaf", "-Encoding":"UTF8" };
+    var ft = tokSplit(flag);
+    if(ft.length === 1 && bare[ft[0]]) flag = ft[0] + " " + bare[ft[0]];
+    else if(ft.length > 1 && bare[ft[ft.length-1]] && ft[ft.length-1].charAt(0) === "-")
+      flag = flag + " " + bare[ft[ft.length-1]];
+    if(/\sN$/.test(flag))
+      flag = flag.replace(/\sN$/, " " + (/-Port\sN$/.test(flag) ? "443" : "10"));
+    if(bp.segIdx > 0){
+      /* command lives in a pipeline: insert the flag right after its name */
+      var segToks = tokSplit(bp.seg);
+      if(segToks.indexOf(ft[0]) > -1){
+        cmd = bp.ex1;
+      } else {
+        var segs = bp.segs.slice();
+        var at = bp.sudo ? 2 : 1;
+        segToks.splice(at, 0, flag);
+        segs[bp.segIdx] = segToks.join(" ");
+        cmd = segs.join(" | ");
+      }
+    } else if(c.name === "find" && c.os === "linux"){
+      cmd = (bp.sudo ? "sudo " : "") + bp.cmd + (bp.pos.length ? " " + bp.pos.join(" ") : "") + " " + flag;
+    } else if(c.name === "DISM"){
+      cmd = "DISM /Online /Cleanup-Image " + flag;
+    } else if(c.shell === "PowerShell" || (c.os === "windows" && CMD_POS_FIRST[bp.cmd])){
+      cmd = (bp.sudo ? "sudo " : "") + bp.cmd +
+            (bp.pos.length ? " " + bp.pos.join(" ") : "") + " " + flag;
+    } else {
+      cmd = (bp.sudo ? "sudo " : "") + bp.cmd + " " + flag +
+            (bp.pos.length ? " " + bp.pos.join(" ") : "");
+    }
+  } else {
+    var parents = { route:1, netsh:1, net:1, reg:1, fsutil:1, vssadmin:1, wbadmin:1,
+      winget:1, nmcli:1, openssl:1, "fail2ban-client":1 };
+    var firstTok = tokSplit(s)[0];
+    if(parents[bp.cmd] && firstTok !== bp.cmd)
+      cmd = (bp.sudo ? "sudo " : "") + bp.cmd + " " + s;
+    else
+      cmd = s;
+    cmd = fillPh(cmd, c, lhs);
+    /* fill a trailing bare value placeholder like N */
+    cmd = cmd.replace(/\sN$/, " 10");
+  }
+  cmd = fillPh(cmd, c, lhs);
+  if(/[\u0590-\u05FF]/.test(cmd)) return null;
+  return cmd;
+}
+function flagsHtml(c){
+  if(!c.flags) return "";
+  var items = flagItems(c.flags);
+  var anyClickable = false;
+  var lis = items.map(function(f, i){
     var idx = f.indexOf(" — ");
-    if(idx > -1) return '<li><span class="mono">' + esc(f.slice(0, idx)) + "</span> — " + esc(f.slice(idx + 3)) + "</li>";
-    return "<li>" + esc(f) + "</li>";
+    var lhs = idx > -1 ? f.slice(0, idx) : f;
+    var desc = idx > -1 ? f.slice(idx + 3) : "";
+    var inner = '<span class="mono">' + esc(lhs) + "</span>" + (desc ? " — " + esc(desc) : "");
+    if(buildFlagCmd(c, lhs)){
+      anyClickable = true;
+      return '<li><button class="flag-btn" type="button" data-flag-idx="' + i + '" aria-pressed="false"'
+        + ' title="הצגת הפקודה עם ' + esc(lhs) + ' בטרמינל"'
+        + ' aria-label="הצגת הפקודה עם ' + esc(lhs) + ' בטרמינל">'
+        + "<span>" + inner + '</span><span class="go" aria-hidden="true">↵ בטרמינל</span></button></li>';
+    }
+    return '<li class="plain">' + inner + "</li>";
   }).join("");
-  return '<div class="field"><h4>דגלים ואפשרויות חשובות</h4><ul class="flags">' + lis + "</ul></div>";
+  return '<div class="field"><h4>דגלים ואפשרויות חשובות</h4>'
+    + (anyClickable ? '<p class="flags-hint">לחצו על דגל או אפשרות עם ↵ — הפקודה המלאה תיכתב בטרמינל למעלה, מוכנה להעתקה. פריטים בלי ↵ הם הערות או מקשי מקלדת.</p>' : "")
+    + '<ul class="flags">' + lis + "</ul></div>";
 }
 function cardHtml(c){
   var k = key(c);
@@ -1411,7 +1937,7 @@ function cardHtml(c){
     + '<div class="card-body">'
     +   termHtml(c)
     +   '<div class="field"><h4>מתי משתמשים בה?</h4><p>' + esc(c.when) + "</p></div>"
-    +   flagsHtml(c.flags)
+    +   flagsHtml(c)
     + "</div></article>";
 }
 function syncExpandLabel(){
@@ -1504,12 +2030,111 @@ expandBtn.addEventListener("click", function(){
   });
   syncExpandLabel();
 });
+
+/* ---------- click a flag/example: write the command in the terminal ---------- */
+function nextPrompt(c, prompt, line){
+  var t = line.trim();
+  if(c.os === "cisco"){
+    var m = prompt.match(/^(.+?)(\(config[^)]*\)#|#|>)$/);
+    if(!m) return prompt;
+    var host = m[1], mode = m[2];
+    if(t === "enable") mode = "#";
+    else if(t === "configure terminal" || t === "conf t") mode = "(config)#";
+    else if(/^hostname\s+/.test(t)) host = t.split(/\s+/)[1];
+    else if(/^interface\s/.test(t)) mode = "(config-if)#";
+    else if(/^vlan\s+\d+/.test(t)) mode = "(config-vlan)#";
+    else if(/^line\s/.test(t)) mode = "(config-line)#";
+    else if(/^router\s/.test(t)) mode = "(config-router)#";
+    else if(/^ip dhcp pool/.test(t)) mode = "(config-dhcp)#";
+    else if(/^ip access-list/.test(t)) mode = "(config-ext-nacl)#";
+    else if(t === "end") mode = "#";
+    else if(t === "exit") mode = (mode === "(config)#") ? "#" : (mode === "#") ? ">" : "(config)#";
+    return host + mode;
+  }
+  if(c.os === "checkpoint"){
+    if(t === "expert") return "[Expert@fw1:0]#";
+    if(t === "exit" && prompt.indexOf("Expert@") > -1) return "fw1>";
+    return prompt;
+  }
+  if(c.name === "nslookup") return ">";
+  if(c.name === "telnet") return /^telnet\s/.test(t) ? "Microsoft Telnet>" : basePrompt(c);
+  if(c.name === "diskpart") return t === "exit" ? basePrompt(c) : prompt;
+  if(/^ssh\s/.test(t)) return "user@server:~$";
+  if(c.os === "windows" && /^cd\s/i.test(t)){
+    var arg = t.replace(/^cd\s+(\/d\s+)?/i, "");
+    if(arg === ".."){
+      var pm = prompt.match(/^([A-Za-z]:\\.*)\\[^\\]+>$/);
+      return pm ? pm[1] + ">" : prompt;
+    }
+    if(arg === "\\") return prompt.charAt(0) + ":\\>";
+    if(/^[A-Za-z]:\\/.test(arg)) return arg.replace(/\\$/, "") + ">";
+    return prompt;
+  }
+  if(c.os === "linux" && /^cd\s/.test(t)){
+    var larg = t.replace(/^cd\s+/, "");
+    if(larg === "~") return "liviu@ubuntu:~$";
+    if(larg.charAt(0) === "/") return "liviu@ubuntu:" + larg + "$";
+    return prompt;
+  }
+  return prompt;
+}
+function appendToTerm(cardEl, c, cmdText, clickedBtn){
+  var tw = cardEl.querySelector(".tw");
+  if(!tw) return;
+  var body = tw.querySelector(".tw-body");
+  var prompt = tw.getAttribute("data-append-prompt") || basePrompt(c);
+  body.querySelectorAll(".tl.new").forEach(function(el){ el.classList.remove("new"); });
+  var tls = body.querySelectorAll(".tl");
+  var last = tls[tls.length - 1];
+  if(last && last.querySelector(".cursor")) last.parentNode.removeChild(last);
+  cmdText.split("\n").forEach(function(line){
+    var div = document.createElement("div");
+    div.className = "tl new";
+    var p = document.createElement("span"); p.className = "prompt"; p.textContent = prompt;
+    var cm = document.createElement("span"); cm.className = "cmd"; cm.textContent = line;
+    div.appendChild(p); div.appendChild(document.createTextNode(" ")); div.appendChild(cm);
+    body.appendChild(div);
+    prompt = nextPrompt(c, prompt, line);
+  });
+  var fin = document.createElement("div");
+  fin.className = "tl";
+  var fp = document.createElement("span"); fp.className = "prompt"; fp.textContent = prompt;
+  var cur = document.createElement("span"); cur.className = "cursor";
+  fin.appendChild(fp); fin.appendChild(document.createTextNode(" ")); fin.appendChild(cur);
+  body.appendChild(fin);
+  var copyBtn = tw.querySelector(".copy");
+  if(copyBtn){ copyBtn.setAttribute("data-copy-text", cmdText); copyBtn.textContent = "העתק פקודה"; }
+  cardEl.querySelectorAll(".flag-btn, button.exline").forEach(function(b){
+    b.setAttribute("aria-pressed", b === clickedBtn ? "true" : "false");
+  });
+  var r = tw.getBoundingClientRect();
+  if(r.top < 76 || r.bottom > window.innerHeight)
+    tw.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"center" });
+}
 grid.addEventListener("click", function(e){
+  var flagBtn = e.target.closest(".flag-btn");
+  var exBtn = e.target.closest("button.exline");
+  if(flagBtn || exBtn){
+    var btn = flagBtn || exBtn;
+    var cardEl2 = btn.closest(".card");
+    var cmdObj = DB.filter(function(c){ return key(c) === cardEl2.getAttribute("data-key"); })[0];
+    if(!cmdObj) return;
+    var text = null;
+    if(flagBtn){
+      var item = flagItems(cmdObj.flags)[Number(flagBtn.getAttribute("data-flag-idx"))] || "";
+      text = buildFlagCmd(cmdObj, item.split(" — ")[0].trim());
+    } else {
+      text = cmdObj.ex.split("\n")[Number(exBtn.getAttribute("data-ex-idx"))] || null;
+    }
+    if(text) appendToTerm(cardEl2, cmdObj, text, btn);
+    return;
+  }
   var copyBtn = e.target.closest(".copy");
   if(copyBtn){
     var cardEl = copyBtn.closest(".card");
     var cmd = DB.filter(function(c){ return key(c) === cardEl.getAttribute("data-key"); })[0];
-    var text = cmd ? (cmd.tags.indexOf("s") > -1 ? cmd.ex : cmd.ex.split("\n")[0]) : "";
+    var text = copyBtn.getAttribute("data-copy-text") ||
+      (cmd ? (cmd.tags.indexOf("s") > -1 ? cmd.ex : cmd.ex.split("\n")[0]) : "");
     var done = function(ok){
       copyBtn.textContent = ok ? "הועתק ✓" : "ההעתקה נכשלה";
       setTimeout(function(){ copyBtn.textContent = "העתק פקודה"; }, 1600);
