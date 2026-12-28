@@ -65,6 +65,7 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
   background:var(--panel);border-radius:999px;padding:6px 15px;min-height:38px;display:inline-flex;align-items:center}
 .jumpnav a:hover{color:var(--accent);border-color:var(--accent)}
 .sticky-bar{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;
+  background:var(--bg);
   background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);
   padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}
 .filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
@@ -80,6 +81,8 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
 .search{color:var(--muted);flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
   border-radius:12px;padding:0 14px;min-height:46px}
 .search input{flex:1;border:0;background:transparent;color:var(--ink);outline:none;min-height:44px;font-size:1rem;min-width:0}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{border:0;background:transparent;color:var(--muted);padding:8px 16px;font-weight:600;min-height:46px}
 .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
@@ -111,7 +114,7 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
 .field{margin-top:14px}
 .field h4{margin:0 0 5px;font-size:.86rem;color:var(--accent);font-weight:800}
 .field p{margin:0;font-size:.96rem}
-.tw{background:var(--term-bg);border:1px solid #22314a;border-radius:14px;overflow:hidden;margin-top:6px;direction:ltr}
+.tw{background:var(--term-bg);border:1px solid #22314a;border-radius:14px;overflow:hidden;margin-top:6px;direction:ltr;scroll-margin-top:84px}
 .tw-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#131d2e}
 .tw-bar i{width:11px;height:11px;border-radius:50%;display:block;flex:none}
 .tw-bar i:nth-child(1){background:#ff5f57}.tw-bar i:nth-child(2){background:#febc2e}.tw-bar i:nth-child(3){background:#28c840}
@@ -148,6 +151,7 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
 .flag-btn[aria-pressed="true"]{background:var(--accent-soft)}
 .flag-btn .go{margin-inline-start:auto;flex:none;color:var(--accent);font-weight:800;font-size:.8rem;opacity:0;white-space:nowrap}
 .flag-btn:hover .go,.flag-btn:focus-visible .go,.flag-btn[aria-pressed="true"] .go{opacity:1}
+@media (hover:none){.flag-btn .go{opacity:.75}}
 .tl.new{background:rgba(108,182,255,.16);border-radius:6px;animation:tlflash 1.4s ease-out}
 @keyframes tlflash{from{background:rgba(108,182,255,.45)}to{background:rgba(108,182,255,.16)}}
 button.exline{width:100%;cursor:pointer;color:inherit;text-align:left}
@@ -155,6 +159,7 @@ button.exline:hover{border-color:var(--accent)}
 button.exline:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 button.exline[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 16px;background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius)}
+.empty .tool-btn{margin-top:14px}
 
 /* ---------- sections ---------- */
 section.block{margin-top:52px;scroll-margin-top:84px}
@@ -240,19 +245,19 @@ footer .mono{color:var(--muted)}
 
   <div class="controls" id="commands">
     <div class="os-switch" role="group" aria-label="בחירת מערכת">
-      <button class="os-btn" data-os="windows" aria-pressed="true">
+      <button type="button" class="os-btn" data-os="windows" aria-pressed="true">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--win)" d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 13h7.5v7.1L3 19zM12 13h9v8.5l-9-1.2z"/></svg></span>
         <span><b>Windows</b><small>CMD + PowerShell · <span id="winCount"></span> פקודות</small></span>
       </button>
-      <button class="os-btn" data-os="linux" aria-pressed="false">
+      <button type="button" class="os-btn" data-os="linux" aria-pressed="false">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="var(--lin)" stroke-width="2"/><path d="m6.5 9 3.5 3-3.5 3M12.5 15.5H17" fill="none" stroke="var(--lin)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span><b>Linux</b><small>טרמינל ובאש · <span id="linCount"></span> פקודות</small></span>
       </button>
-      <button class="os-btn" data-os="cisco" aria-pressed="false">
+      <button type="button" class="os-btn" data-os="cisco" aria-pressed="false">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--cisco)"><rect x="3" y="10" width="2.4" height="8" rx="1.2"/><rect x="7.2" y="6" width="2.4" height="12" rx="1.2"/><rect x="11.4" y="3" width="2.4" height="15" rx="1.2"/><rect x="15.6" y="6" width="2.4" height="12" rx="1.2"/><rect x="19.8" y="10" width="2.4" height="8" rx="1.2" transform="translate(-1.2 0)"/></g></svg></span>
         <span><b>Cisco</b><small>מתגים ונתבים IOS · <span id="ciscoCount"></span> פקודות</small></span>
       </button>
-      <button class="os-btn" data-os="checkpoint" aria-pressed="false">
+      <button type="button" class="os-btn" data-os="checkpoint" aria-pressed="false">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 5.6v6c0 5-3.4 8.3-8 9.6C7.4 19.9 4 16.6 4 11.6v-6z" fill="none" stroke="var(--cp)" stroke-width="2" stroke-linejoin="round"/><path d="m8.6 11.8 2.4 2.4 4.4-4.8" fill="none" stroke="var(--cp)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span><b>Check Point</b><small>Gaia: clish + expert · <span id="cpCount"></span> פקודות</small></span>
       </button>
@@ -261,15 +266,15 @@ footer .mono{color:var(--muted)}
 
   <div class="sticky-bar">
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="חיפוש פקודה או נושא… ping, VLAN, DNS, סיסמה" aria-label="חיפוש פקודה"></label>
-    <button class="tool-btn" id="essBtn" aria-pressed="false">★ חיוניות</button>
-    <button class="tool-btn" id="expandBtn">פתח הכול</button>
+    <button type="button" class="tool-btn" id="essBtn" aria-pressed="false">★ חיוניות</button>
+    <button type="button" class="tool-btn" id="expandBtn">פתח הכול</button>
   </div>
 
   <div class="filter-row">
     <div class="seg" id="shellSeg" role="group" aria-label="סינון לפי מעטפת"></div>
     <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
   </div>
-  <p class="result-line" id="resultLine"></p>
+  <p class="result-line" id="resultLine" aria-live="polite"></p>
 
   <main class="grid" id="grid"></main>
 
@@ -449,7 +454,7 @@ add("windows","CMD","מערכת, תהליכים ושירותים",[
 ["tzutil","אזור זמן של המחשב","מציגה ומגדירה את אזור הזמן. שעה שגויה שוברת התחברות לדומיין, תעודות ויומנים.","tzutil /g\ntzutil /s \"Israel Standard Time\"","כששעון המחשב שגוי למרות סנכרון — לרוב אזור זמן לא נכון.","/g — האזור הנוכחי | /l — רשימת כל האזורים | /s שם — הגדרה",""],
 ["date / time","תאריך ושעה נוכחיים","מציגות ומאפשרות לשנות תאריך ושעה. בלי /t הן שואלות לערך חדש.","date /t\ntime /t","בדיקה מהירה בסקריפט או לפני תיעוד תקלה.","/t — הצגה בלבד, בלי שאלה",""],
 ["start","פתיחת תוכנית או קובץ","פותחת תוכנית, קובץ או אתר בתוכנית ברירת המחדל, בחלון חדש, בלי לחסום את הטרמינל.","start notepad\nstart https://example.com\nstart .","פתיחת תיקייה נוכחית בסייר, הפעלת תוכנה מתוך סקריפט בלי לחכות שתיסגר.","start . — התיקייה הנוכחית בסייר | start \"\" \"נתיב עם רווחים\" — כותרת ריקה חובה | /min — ממוזער | /wait — לחכות לסיום","e"],
-["help","עזרה מובנית לפקודות CMD","מציגה רשימת פקודות פנימיות או עזרה לפקודה ספיפית. לכל פקודה יש גם /? משלה.","help\nhelp robocopy","כשלא זוכרים תחביר מדויק של פקודה.","help פקודה — עזרה מפורטת | פקודה /? — אותו דבר","e"],
+["help","עזרה מובנית לפקודות CMD","מציגה רשימת פקודות פנימיות או עזרה לפקודה ספציפית. לכל פקודה יש גם /? משלה.","help\nhelp robocopy","כשלא זוכרים תחביר מדויק של פקודה.","help פקודה — עזרה מפורטת | פקודה /? — אותו דבר","e"],
 ["exit","סגירת חלון הפקודה","סוגרת את חלון CMD או מסיימת סקריפט עם קוד יציאה.","exit","סיום עבודה או סקריפט.","exit /b קוד — יציאה מסקריפט בלבד",""],
 ["color / title / prompt","התאמת חלון הפקודה","color משנה צבעי טקסט ורקע, title את כותרת החלון, prompt את צורת שורת הפקודה. שימושי להבחין בין חלונות.","color 0A\ntitle Server - Production","כשפתוחים כמה חלונות לשרתים שונים — כותרת וצבע מונעים טעות במחשב הלא נכון.","color 0A — ירוק על שחור (קלאסי) | color — חזרה לברירת מחדל",""]
 ]);
@@ -537,8 +542,8 @@ add("linux","Linux","רשת ואינטרנט",[
 ["ping","בדיקת חיבור וזמני תגובה","שולחת חבילות ICMP ליעד ומודדת זמן תגובה ואיבוד. בלינוקס היא רצה בלי סוף עד Ctrl+C — שימו לב!","ping 8.8.8.8\nping -c 4 google.com","בדיקת הגעה ל־Gateway, לאינטרנט ולשם דומיין — לאבחן אם הבעיה ברשת או ב־DNS.","-c 4 — רק 4 חבילות | -i 0.2 — מרווח בין חבילות | -s 1000 — גודל חבילה | -I eth0 — דרך כרטיס ספציפי","e"],
 ["traceroute","מעקב מסלול ליעד","מציגה את התחנות בדרך ליעד וזמני תגובה. המקבילה של tracert ב־Windows.","traceroute google.com\ntraceroute -n 8.8.8.8","איתור היכן המסלול נשבר או מתעכב — מקומי, ספק או עולם.","-n — בלי פתרון שמות, מהיר | -I — ICMP במקום UDP | -T -p 443 — בדיקת מסלול TCP לפורט","e"],
 ["mtr","ping + traceroute בזמן אמת","משלבת מעקב מסלול עם סטטיסטיקת איבוד חבילות חיה לכל תחנה. הכלי הטוב ביותר להוכיח תקלת רשת לספק.","mtr google.com\nmtr --report google.com","ניתוקים לסירוגין ואיטיות: רואים בדיוק איזו תחנה מאבדת חבילות ובאיזה אחוז.","--report — דוח חד־פעמי לשליחה | -n — בלי שמות | q — יציאה מהתצוגה החיה","e"],
-["ss","חיבורים ופורטים פתוחים","המחליפה המודרנית של netstat: מהירה ומפורטת. מציגה פורטים מאזינים, חיבורים פעילים והתהליך שמאחוריהם.","ss -tulpn\nss -tn state established","איזה שירות מאזין על איזה פורט, האם השירות בכלל עלה, מי מחובר לשרת כרגע.","-t — TCP | -u — UDP | -l — רק מאזינים | -p — תהליך (sudo לכולם) | -n — מספרים בלי שמות | ss -tlnp | grep 443 — פורט ספציפי","e"],
-["netstat","חיבורים ופורטים (כלי ותיק)","הכלי הקלאסי שהוחלף ב־ss, אבל עדיין קיים בשרתים ישנים. אותם דגלים כמעט.","netstat -tulpn","כש־ss לא מותקנת או בשרת ותיק. בשרת חדש מעדיפים ss.","-tulpn — TCP+UDP מאזינים עם תהליך | -r — טבלת ניתוב | -i — סטטיסטיקת כרטיסים",""],
+["ss","חיבורים ופורטים פתוחים","המחליפה המודרנית של netstat: מהירה ומפורטת. מציגה פורטים מאזינים, חיבורים פעילים והתהליך שמאחוריהם.","sudo ss -tulpn\nss -tn state established","איזה שירות מאזין על איזה פורט, האם השירות בכלל עלה, מי מחובר לשרת כרגע.","-t — TCP | -u — UDP | -l — רק מאזינים | -p — תהליך (sudo לכולם) | -n — מספרים בלי שמות | ss -tlnp | grep 443 — פורט ספציפי","e"],
+["netstat","חיבורים ופורטים (כלי ותיק)","הכלי הקלאסי שהוחלף ב־ss, אבל עדיין קיים בשרתים ישנים. אותם דגלים כמעט.","sudo netstat -tulpn","כש־ss לא מותקנת או בשרת ותיק. בשרת חדש מעדיפים ss.","-tulpn — TCP+UDP מאזינים עם תהליך | -r — טבלת ניתוב | -i — סטטיסטיקת כרטיסים",""],
 ["dig","שאילתת DNS מקצועית","הכלי המדויק ביותר לבדיקת DNS: כל סוגי הרשומות, שרת ספציפי, וזמן תשובה. חובה לכל מי שמטפל בדומיינים ומייל.","dig google.com\ndig example.com MX\ndig @8.8.8.8 example.com +short","בדיקת רשומות מייל ו־SPF/DKIM, השוואת DNS מקומי מול חיצוני, אימות שינוי DNS התפשט.","+short — תשובה קצרה | @8.8.8.8 — שרת DNS ספציפי | MX/TXT/NS/CNAME — סוג רשומה | dig -x 8.8.8.8 — חיפוש הפוך (PTR)","e"],
 ["nslookup / host","בדיקת DNS מהירה","nslookup מוכרת מ־Windows; host קצרה ונקייה ממנה. שתיהן מתרגמות שם ל־IP ולהפך.","nslookup google.com\nhost google.com\nhost 8.8.8.8","בדיקה מהירה ששם מתורגם, ומה שם המחשב מאחורי IP.","host שם — תרגום | host IP — הפוך | nslookup שם 8.8.8.8 — שרת ספציפי","e"],
 ["curl","בקשות HTTP ו־API מהטרמינל","שולחת בקשות לאתרים ו־API, מורידה קבצים, בודקת כותרות וקודי סטטוס. כלי חובה בכל שרת.","curl -I https://example.com\ncurl -o file.tar.gz https://example.com/file.tar.gz","האתר עונה? מה קוד הסטטוס? הורדת קבצים וסקריפטי התקנה, בדיקת API.","-I — רק כותרות | -o קובץ — שמירה | -L — מעקב הפניות | -v — פירוט חיבור | -X POST -d 'data' — שליחת נתונים | -H 'Header: value' — כותרת מותאמת","e"],
@@ -549,7 +554,7 @@ add("linux","Linux","רשת ואינטרנט",[
 ["nmap","סריקת פורטים ושירותים ברשת","ממפה מכשירים ברשת: אילו פורטים פתוחים, איזה שירות וגרסה רצים. כלי אבחון ואבטחה מרכזי — לסרוק רק רשתות שבבעלותכם/באישור.","nmap 192.168.1.10\nnmap -sV 192.168.1.0/24","מיפוי מכשירים ברשת הביתית/משרדית, בדיקת פורטים פתוחים בשרת, איתור שירותים לא מוכרים.","-sV — זיהוי גרסאות שירות | -p 22,80,443 — פורטים ספציפיים | -sn — רק גילוי מכשירים חיים | -A — סריקה מקיפה (איטית ורועשת)",""],
 ["tcpdump","לכידת תעבורת רשת (Packet Capture)","מקליטה חבילות רשת בזמן אמת לניתוח: מי מדבר עם מי, על איזה פורט, ומה עובר. הגרסה הטרמינלית של Wireshark.","sudo tcpdump -i eth0 port 53\nsudo tcpdump -i any host 8.8.8.8 -w capture.pcap","תקלות רשת עמוקות: בקשות DNS לא יוצאות? חבילות מגיעות לשרת? הוכחה מה באמת עובר על הקו.","-i eth0 — כרטיס | port 53 — סינון פורט | host IP — סינון כתובת | -w קובץ — שמירה ל־Wireshark | -n — בלי תרגום שמות","a"],
 ["ethtool","מצב ומהירות כרטיס רשת","מציגה מהירות חיבור, Duplex, מצב קישור ופרטי כרטיס. מגלה כבל שמגביל ל־100Mbps במקום גיגה.","ethtool eth0","חיבור איטי למרות הכול תקין — בודקים אם הקישור נפל למהירות נמוכה בגלל כבל/מתג.","Speed — מהירות בפועל | Link detected: yes — יש קישור | Duplex — מלא/חצי","a"],
-["nmcli","ניהול חיבורי רשת (NetworkManager)","שולטת בחיבורי רשת ו־Wi-Fi מהטרמינל בהפצות עם NetworkManager (אובונטו, פדורה ועוד).","nmcli device status\nnmcli device wifi list\nnmcli device wifi connect \"SSID\" password \"סיסמה\"","חיבור Wi-Fi משרת/מחשב בלי ממשק גרפי, בדיקת מצב חיבורים, הגדרת IP קבוע.","device status — מצב כרטיסים | connection show — חיבורים מוגדרים | device wifi list — רשתות זמינות",""],
+["nmcli","ניהול חיבורי רשת (NetworkManager)","שולטת בחיבורי רשת ו־Wi-Fi מהטרמינל בהפצות עם NetworkManager (אובונטו, פדורה ועוד).","nmcli device status\nnmcli device wifi list\nnmcli device wifi connect \"HomeWiFi\" password \"MyWiFiPass\"","חיבור Wi-Fi משרת/מחשב בלי ממשק גרפי, בדיקת מצב חיבורים, הגדרת IP קבוע.","device status — מצב כרטיסים | connection show — חיבורים מוגדרים | device wifi list — רשתות זמינות",""],
 ["hostname / hostnamectl","שם המחשב","hostname מציגה את שם המחשב; hostnamectl מציגה ומשנה שם, מערכת הפעלה וגרעין בצורה מסודרת.","hostname\nhostnamectl\nsudo hostnamectl set-hostname server1","זיהוי שרת, שינוי שם אחרי התקנה או שכפול מכונה.","hostname -I — כתובות ה־IP של המחשב | set-hostname — שינוי שם קבוע","e"],
 ["iptables / ufw / firewall-cmd","חומת אש של לינוקס","iptables היא הבסיס הוותיק; ufw היא הממשק הפשוט באובונטו; firewall-cmd בפדורה/RHEL. שלושתן שולטות באותה חומת אש של הגרעין.","sudo ufw status\nsudo ufw allow 22/tcp\nsudo firewall-cmd --list-all","פתיחת פורט לשירות חדש, בדיקה למה חיבור נחסם, הקשחת שרת.","ufw status — מצב וכללים | ufw allow/deny פורט — פתיחה/חסימה | ufw enable — הפעלה (זהירות: לא לנעול SSH!) | iptables -L -n -v — כללים גולמיים","a"],
 ["openssl","תעודות SSL, הצפנה ובדיקת חיבור מאובטח","בודקת תעודת אתר ותוקפה, יוצרת מפתחות ותעודות, מחשבת גיבובים ומצפינה קבצים.","openssl s_client -connect example.com:443 -servername example.com\nopenssl x509 -in cert.pem -noout -dates","תעודת SSL פגה? שרשרת תעודות תקינה? בדיקת תוקף לפני שהאתר נופל.","s_client — בדיקת חיבור TLS | x509 -dates — תאריכי תוקף | req — יצירת בקשת תעודה | dgst -sha256 קובץ — גיבוב",""]
@@ -585,7 +590,7 @@ add("linux","Linux","טקסט, חיפוש ועיבוד",[
 ["sort / uniq","מיון והסרת כפילויות","sort ממיינת שורות; uniq מסירה כפילויות צמודות וסופרת חזרות. יחד: ״מה מופיע הכי הרבה?״","sort access.log | uniq -c | sort -nr | head","הכתובות שתוקפות הכי הרבה בלוג, שגיאות נפוצות, ניקוי רשימות.","sort -n — מיון מספרי | sort -h — גדלים קריאים | sort -r — הפוך | uniq -c — ספירת חזרות | uniq -d — רק כפילויות","e"],
 ["wc","ספירת שורות, מילים ותווים","סופרת שורות (-l), מילים (-w) ובתים (-c) בקובץ או בפלט.","wc -l /var/log/syslog\ngrep -c error app.log","כמה שורות בלוג, כמה משתמשים במערכת, גודל פלט.","-l — שורות | -w — מילים | -c — בתים",""],
 ["diff / cmp","השוואת קבצים","diff מציגה הבדלים שורה־שורה בין קבצי טקסט; cmp משווה בתים ומדווחת אם זהים.","diff config.old config.new\ndiff -u a.txt b.txt","מה השתנה בהגדרות אחרי עדכון, השוואת גיבוי למקור.","-u — פורמט מאוחד קריא | -r — השוואת תיקיות | -y — זה לצד זה",""],
-["tee","כתיבה לקובץ והצגה במסך יחד","מפצלת פלט: גם למסך וגם לקובץ. עם sudo מאפשרת לכתוב לקבצי מערכת בלי עורך.","echo \"nameserver 8.8.8.8\" | sudo tee -a /etc/resolv.conf\ncommand | tee output.log","הוספת שורת הגדרה לקובץ מערכת, תיעוד פלט אבחון לקובץ תוך כדי צפייה.","-a — הוספה לסוף בלי לדרוס","e"],
+["tee","כתיבה לקובץ והצגה במסך יחד","מפצלת פלט: גם למסך וגם לקובץ. עם sudo מאפשרת לכתוב לקבצי מערכת בלי עורך.","echo \"nameserver 8.8.8.8\" | sudo tee -a /etc/resolv.conf\nls -la | tee output.log","הוספת שורת הגדרה לקובץ מערכת, תיעוד פלט אבחון לקובץ תוך כדי צפייה.","-a — הוספה לסוף בלי לדרוס","e"],
 ["xargs","הפיכת פלט לפרמטרים","לוקחת שורות מהקלט והופכת אותן לפרמטרים לפקודה הבאה. השותפה של find למשימות המוניות.","find /tmp -name \"*.tmp\" | xargs rm -f\ncat users.txt | xargs -n1 echo User:","מחיקת קבצים שנמצאו בחיפוש, ביצוע פעולה על רשימה מקובץ.","-n1 — פרמטר אחד בכל הרצה | -I{} — מציין מקום | -0 — בטוח לשמות עם רווחים (עם find -print0)",""],
 ["echo / printf","הדפסת טקסט ומשתנים","echo מדפיסה טקסט ומשתנים; printf מעצבת במדויק כמו בשפת C. בסיס לכל סקריפט.","echo \"Hello $USER, home is $HOME\"\nprintf \"%s: %d\\n\" \"Users\" 42","הודעות בסקריפט, בדיקת ערך משתנה, כתיבה לקובץ עם הפניה.","echo $PATH — ערך משתנה | echo טקסט > file — כתיבה | echo טקסט >> file — הוספה | -n — בלי שורה חדשה","e"],
 ["nano","עורך טקסט פשוט בטרמינל","עורך ידידותי למתחילים: קיצורים בתחתית המסך, Ctrl+O שמירה, Ctrl+X יציאה. נמצא כמעט בכל הפצה.","nano /etc/hosts\nsudo nano /etc/ssh/sshd_config","עריכת קבצי הגדרות בשרת בלי ללמוד vim. הבחירה הבטוחה לעריכה מהירה.","Ctrl+O — שמירה | Ctrl+X — יציאה | Ctrl+W — חיפוש | Ctrl+K — גזירת שורה","e"],
@@ -598,10 +603,10 @@ add("linux","Linux","טקסט, חיפוש ועיבוד",[
 add("linux","Linux","מערכת, תהליכים ושירותים",[
 ["uname / lsb_release","גרסת מערכת וגרעין","uname -a מציגה גרעין וארכיטקטורה; lsb_release או /etc/os-release מציגים הפצה וגרסה.","uname -a\ncat /etc/os-release","זיהוי שרת לפני התקנת חבילות: איזו הפצה, איזו גרסה, 64 ביט?","uname -r — גרסת גרעין בלבד | uname -m — ארכיטקטורה | lsb_release -a — פרטי הפצה","e"],
 ["uptime","כמה זמן השרת פועל ועומס","זמן מאז אתחול, משתמשים מחוברים, וממוצע עומס (Load Average) ל־1/5/15 דקות. עומס גבוה ממספר הליבות = עומס יתר.","uptime","בדיקת בריאות מהירה: השרת אותחל לבד? העומס חריג?","load average — השוואה למספר הליבות (nproc)","e"],
-["ps","רשימת תהליכים","תמונת מצב של תהליכים רצים עם PID, משתמש, מעבד וזיכרון. ps aux היא הצורה הקלאסית המלאה.","ps aux | grep nginx\nps aux --sort=-%mem | head","מי טוחן זיכרון/מעבד, האם שירות רץ, מה ה־PID שלו.","aux — כל התהליכים בפירוט | -ef — תצוגת עץ הורים | --sort=-%cpu — מיון לפי מעבד | ps -p PID — תהליך ספיפי","e"],
+["ps","רשימת תהליכים","תמונת מצב של תהליכים רצים עם PID, משתמש, מעבד וזיכרון. ps aux היא הצורה הקלאסית המלאה.","ps aux | grep nginx\nps aux --sort=-%mem | head","מי טוחן זיכרון/מעבד, האם שירות רץ, מה ה־PID שלו.","aux — כל התהליכים בפירוט | -ef — תצוגת עץ הורים | --sort=-%cpu — מיון לפי מעבד | ps -p PID — תהליך ספציפי","e"],
 ["top / htop","ניטור חי של מעבד וזיכרון","תצוגה חיה מתעדכנת של תהליכים, עומס, זיכרון ו־Swap. htop צבעונית ונוחה יותר אם מותקנת.","top\nhtop","שרת איטי עכשיו — מי אשם? מעקב חי בזמן תקלה.","q — יציאה | M — מיון לפי זיכרון | P — מיון לפי מעבד | k — סגירת תהליך מתוך top | 1 — פירוק לפי ליבה","e"],
 ["kill / killall / pkill","סגירת תהליכים","kill שולחת אות לתהליך לפי PID: ברירת מחדל בקשה מנומסת לסגור (TERM), ‏-9 כפייה מיידית (KILL). killall/pkill לפי שם.","kill 1234\nkill -9 1234\npkill -f stuck-script","תהליך תקוע, שירות שלא מגיב, שחרור פורט תפוס. תמיד לנסות בלי -9 קודם.","kill PID — סגירה מנומסת | kill -9 PID — כפייה (בלי ניקוי) | pkill שם — לפי שם | pgrep שם — מציאת PID לפי שם","ed"],
-["jobs / bg / fg / nohup","עבודה ברקע","& מריץ ברקע, jobs מציגה, fg מחזירה לחזית, bg ממשיכה ברקע. nohup מנתקת מהטרמינל כדי שהתהליך ישרוד ניתוק SSH.","long-task &\njobs\nnohup ./script.sh > out.log 2>&1 &","הרצת משימה ארוכה בלי לחסום טרמינל, תהליך שימשיך אחרי סגירת החיבור.","Ctrl+Z — הקפאה לרקע | fg — חזרה לחזית | bg — המשך ברקע | nohup ... & — שורד ניתוק","e"],
+["jobs / bg / fg / nohup","עבודה ברקע","& מריץ ברקע, jobs מציגה, fg מחזירה לחזית, bg ממשיכה ברקע. nohup מנתקת מהטרמינל כדי שהתהליך ישרוד ניתוק SSH.","./long-task.sh &\njobs\nnohup ./script.sh > out.log 2>&1 &","הרצת משימה ארוכה בלי לחסום טרמינל, תהליך שימשיך אחרי סגירת החיבור.","Ctrl+Z — הקפאה לרקע | fg — חזרה לחזית | bg — המשך ברקע | nohup ... & — שורד ניתוק","e"],
 ["free","זיכרון RAM ו־Swap","כמה זיכרון יש, כמה בשימוש וכמה זמין באמת. שורת available היא החשובה — לינוקס משתמשת בזיכרון פנוי למטמון וזה תקין.","free -h","שרת איטי — נגמר הזיכרון? שימוש כבד ב־Swap מסביר איטיות קשה.","-h — קריא | available — זמין באמת ליישומים | Swap used גבוה — לחץ זיכרון","e"],
 ["vmstat / iostat","ביצועי מערכת ודיסק לאורך זמן","vmstat מראה מעבד, זיכרון, Swap וקלט/פלט כל שנייה; iostat מתמקדת בדיסקים. מגלות צוואר בקבוק.","vmstat 1 5\niostat -xz 1 3","אבחון איטיות: מעבד? דיסק? החלפות זיכרון? דגימה לאורך זמן במקום תמונה אחת.","vmstat 1 — דגימה כל שנייה | wa בעמודה — המתנה לדיסק | %util ב־iostat — עומס דיסק",""],
 ["lscpu / lsusb / lspci / lsmod","חומרה: מעבד, USB, PCI, מודולים","lscpu מפרט מעבד וליבות, lsusb התקני USB, lspci כרטיסים פנימיים, lsmod מודולי גרעין טעונים.","lscpu\nlsusb\nlspci | grep -i network","מפרט שרת, זיהוי כרטיס רשת/מסך, התקן USB שלא מזוהה.","nproc — מספר ליבות בלבד | lspci -k — דרייבר בשימוש",""],
@@ -911,7 +916,7 @@ var OUT = {
 "windows|Get-WinEvent": "   ProviderName: Microsoft-Windows-Kernel-General\n\nTimeCreated                     Id LevelDisplayName Message\n-----------                     -- ---------------- -------\n28/12/2026 09:15:02              12 Information      The operating system started\n28/12/2026 09:14:40            6006 Information      The Event log service was stopped",
 "windows|Get-ComputerInfo": "WindowsProductName      : Windows 11 Pro\nOsBuildNumber           : 26100\nCsTotalPhysicalMemory   : 17179869184",
 "windows|Get-CimInstance": "Name                      NumberOfCores\n----                      -------------\nIntel(R) Core(TM) i7-12700            12",
-"windows|Get-Disk / Get-Volume / Get-PSDrive": "Name Used (GB) Free (GB) Provider   Root\n---- --------- --------- --------   ----\nC       210.45    255.25 FileSystem C:\\\nD        80.12    385.58 FileSystem D:\\\"",
+"windows|Get-Disk / Get-Volume / Get-PSDrive": "Name Used (GB) Free (GB) Provider   Root\n---- --------- --------- --------   ----\nC       210.45    255.25 FileSystem C:\\\nD        80.12    385.58 FileSystem D:\\",
 "windows|Get-LocalUser / New-LocalUser": "Name          Enabled Description\n----          ------- -----------\nAdministrator False   Built-in account for administering\nLiviu         True\nTech          True",
 "windows|Get-HotFix": "Source        Description      HotFixID      InstalledOn\n------        -----------      --------      -----------\nDESKTOP-PC    Security Update  KB5048667     20/12/2026\nDESKTOP-PC    Update           KB5048778     12/12/2026",
 "windows|Get-FileHash": "Algorithm       Hash                                                                   Path\n---------       ----                                                                   ----\nSHA256          9F86D081884C7D659A2FEAA0C55AD015A3BF4F1B2B0B822CD15D6C15B0F00A08       C:\\file.iso",
@@ -1199,7 +1204,7 @@ function categories(){
   });
   return out;
 }
-var chipsSig = "", segSig = "";
+var chipsSig = "", segSig = "", autoOpened = "";
 function renderChips(){
   var cats = categories();
   if(state.cat !== "all" && cats.indexOf(state.cat) === -1) state.cat = "all";
@@ -1207,9 +1212,9 @@ function renderChips(){
   if(sig === chipsSig) return;
   chipsSig = sig;
   var focused = chipsEl.contains(document.activeElement) ? document.activeElement.getAttribute("data-cat") : null;
-  var html = '<button class="chip" data-cat="all" aria-pressed="' + (state.cat==="all") + '">כל הקטגוריות</button>';
+  var html = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.cat==="all") + '">כל הקטגוריות</button>';
   cats.forEach(function(cat){
-    html += '<button class="chip" data-cat="' + esc(cat) + '" aria-pressed="' + (state.cat===cat) + '">' + esc(cat) + "</button>";
+    html += '<button type="button" class="chip" data-cat="' + esc(cat) + '" aria-pressed="' + (state.cat===cat) + '">' + esc(cat) + "</button>";
   });
   chipsEl.innerHTML = html;
   if(focused){
@@ -1225,9 +1230,9 @@ function renderShellSeg(){
   if(!shells.length){ segEl.style.display = "none"; segEl.innerHTML = ""; return; }
   segEl.style.display = "";
   var focused = segEl.contains(document.activeElement) ? document.activeElement.getAttribute("data-shell") : null;
-  var html = '<button data-shell="all" aria-pressed="' + (state.shell==="all") + '">הכול</button>';
+  var html = '<button type="button" data-shell="all" aria-pressed="' + (state.shell==="all") + '">הכול</button>';
   shells.forEach(function(sh){
-    html += '<button data-shell="' + esc(sh) + '" aria-pressed="' + (state.shell===sh) + '">' + esc(sh) + "</button>";
+    html += '<button type="button" data-shell="' + esc(sh) + '" aria-pressed="' + (state.shell===sh) + '">' + esc(sh) + "</button>";
   });
   segEl.innerHTML = html;
   if(focused){
@@ -1235,14 +1240,19 @@ function renderShellSeg(){
     if(btn) btn.focus();
   }
 }
+function normQ(t){
+  return String(t).toLowerCase().replace(/[\u05BE\u2010-\u2015]/g, " ")
+    .replace(/[\u05F3\u05F4"']/g, "").replace(/\u05DA/g, "\u05DB").replace(/\u05DD/g, "\u05DE")
+    .replace(/\u05DF/g, "\u05E0").replace(/\u05E3/g, "\u05E4").replace(/\u05E5/g, "\u05E6");
+}
 function matches(c, anyOs){
   if(!anyOs && c.os !== state.os) return false;
   if(!anyOs && shellFilterOn() && state.shell !== "all" && c.shell !== state.shell) return false;
   if(!anyOs && state.cat !== "all" && c.cat !== state.cat) return false;
-  if(!anyOs && state.ess && c.tags.indexOf("e") === -1) return false;
+  if(state.ess && c.tags.indexOf("e") === -1) return false;
   if(state.q){
-    var hay = (c.name + " " + c.title + " " + c.desc + " " + c.when + " " + c.cat + " " + c.shell + " " + c.ex + " " + c.flags).toLowerCase();
-    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var hay = normQ(c.name + " " + c.title + " " + c.desc + " " + c.when + " " + c.cat + " " + c.shell + " " + c.ex + " " + c.flags);
+    var words = normQ(state.q).split(/\s+/).filter(Boolean);
     for(var i=0;i<words.length;i++){ if(hay.indexOf(words[i]) === -1) return false; }
   }
   return true;
@@ -1299,6 +1309,8 @@ function ciscoPrompts(lines){
     if(t === "enable") mode = "#";
     else if(t === "configure terminal" || t === "conf t") mode = "(config)#";
     else if(/^hostname\s+/.test(t)) host = t.split(/\s+/)[1];
+    else if(t === "no hostname") host = "Switch";
+    else if(/^interface\s+range\s/.test(t)) mode = "(config-if-range)#";
     else if(/^interface\s/.test(t)) mode = "(config-if)#";
     else if(/^vlan\s+\d+/.test(t)) mode = "(config-vlan)#";
     else if(/^line\s/.test(t)) mode = "(config-line)#";
@@ -1306,7 +1318,7 @@ function ciscoPrompts(lines){
     else if(/^ip dhcp pool/.test(t)) mode = "(config-dhcp)#";
     else if(/^ip access-list/.test(t)) mode = "(config-ext-nacl)#";
     else if(t === "end") mode = "#";
-    else if(t === "exit") mode = (mode === "(config)#") ? "#" : (mode === "#") ? ">" : "(config)#";
+    else if(t === "exit") mode = (mode === "(config)#") ? "#" : (mode === "#") ? ">" : (mode === ">") ? ">" : "(config)#";
   });
   return { prompts:prompts, final:host + mode };
 }
@@ -1615,7 +1627,7 @@ var FLAG_OVERRIDES = {
   "systemctl|is-active":"systemctl is-active nginx",
   "systemctl|daemon-reload":"sudo systemctl daemon-reload",
   "service|start/stop/restart/status":"sudo service nginx start",
-  "fail2ban-client|unbanip":"sudo fail2ban-client unbanip 192.168.1.10",
+  "fail2ban-client|unbanip":"sudo fail2ban-client set sshd unbanip 192.168.1.10",
   "fail2ban-client|status":"sudo fail2ban-client status",
   "fail2ban-client|status sshd":"sudo fail2ban-client status sshd",
   "apt|install שם":"sudo apt install nginx", "apt|update":"sudo apt update",
@@ -1653,7 +1665,7 @@ var FLAG_OVERRIDES = {
   "date / timedatectl|set-ntp true":"sudo timedatectl set-ntp true",
   "useradd / usermod / userdel|usermod -aG קבוצה משתמש":"sudo usermod -aG sudo dana",
   "useradd / usermod / userdel|userdel -r":"sudo userdel -r dana",
-  "useradd / usermod / userdel|passwd משתמש":"passwd dana",
+  "useradd / usermod / userdel|passwd משתמש":"sudo passwd dana",
   "sudo / su|visudo":"sudo visudo", "locate|updatedb":"sudo updatedb",
   "mount / umount / lsblk|umount /mnt":"sudo umount /mnt",
   "iptables / ufw / firewall-cmd|ufw status":"sudo ufw status",
@@ -1804,7 +1816,59 @@ var FLAG_OVERRIDES = {
   "alias|הוספה ל־~/.bashrc לקביעות":"echo \"alias ll='ls -la'\" >> ~/.bashrc",
   "sysctl|קבוע ב־/etc/sysctl.conf":'echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf',
   "fw monitor|מסנן לפי src/dst/port":'fw monitor -e "accept src=192.168.1.50;"',
-  "dd|if=":null, "dd|of=":null, "dd|bs=4M":null, "dd|status=progress":null, "dd|conv=sync,noerror":null
+  "dd|if=":null, "dd|of=":null, "dd|bs=4M":null, "dd|status=progress":null, "dd|conv=sync,noerror":null,
+  "set|set X=Y":"set MY_VAR=Hello",
+  "set|setx X Y":'setx JAVA_HOME "C:\\Java"',
+  "set|setx X Y /m":'setx JAVA_HOME "C:\\Java" /m',
+  "env / export|export X=Y":"export EDITOR=nano",
+  "env / export|unset X":"unset EDITOR",
+  "echo|echo טקסט > file":"echo Hello > file.txt",
+  "echo|echo טקסט >> file":"echo Hello >> file.txt",
+  "echo / printf|echo טקסט > file":"echo Hello > file.txt",
+  "echo / printf|echo טקסט >> file":"echo Hello >> file.txt",
+  "cat|cat > file":"cat > file.txt",
+  "robocopy|/log:file":"robocopy C:\\Data D:\\Backup /log:backup.log",
+  "mklink|/h":"mklink /h C:\\Data\\copy.txt C:\\Data\\file.txt",
+  "findstr|/s":'findstr /s /i "failed" C:\\Logs\\*.log',
+  "sc|sc config שם start= auto":"sc config MyService start= auto",
+  "sc|sc delete שם":"sc delete MyService",
+  "Get-Command|-Verb / -Noun":"Get-Command -Verb Get -Noun *Service*",
+  "Export-Csv / Import-Csv|-NoTypeInformation":"Get-Service | Export-Csv services.csv -NoTypeInformation",
+  "Export-Csv / Import-Csv|-Encoding UTF8":"Get-Service | Export-Csv services.csv -Encoding UTF8",
+  "Restart-Computer / Stop-Computer|-Wait":"Restart-Computer -ComputerName PC-01 -Wait -For PowerShell",
+  "ip|ip link set eth0 up/down":"sudo ip link set eth0 up",
+  "ip|ip addr add 192.168.1.50/24 dev eth0":"sudo ip addr add 192.168.1.50/24 dev eth0",
+  "ss|-l":"ss -tln", "ss|-p":"sudo ss -tlnp",
+  "wget|-r":"wget -r https://example.com/",
+  "ln|-f":"ln -sf /data/big-folder ~/link",
+  "find|-exec rm {} \\;":'find /var/log -name "*.log" -mtime +30 -exec rm {} \\;',
+  "grep|-r":'grep -rn "error" /var/log/',
+  "diff / cmp|-r":"diff -r /etc/nginx /etc/nginx.bak",
+  "xargs|-I{}":'find /tmp -name "*.tmp" | xargs -I{} rm -f {}',
+  "xargs|-0":'find /tmp -name "*.tmp" -print0 | xargs -0 rm -f',
+  "mkdir|-m 755":"mkdir -m 755 backup",
+  "who / w / last|lastb":"sudo lastb",
+  "dmesg|-T":"sudo dmesg -T", "dmesg|-w":"sudo dmesg -w",
+  "dmesg|--level=err":"sudo dmesg --level=err",
+  "journalctl|-u שירות":"sudo journalctl -u nginx",
+  "journalctl|-f":"sudo journalctl -u nginx -f",
+  "journalctl|-p err":"sudo journalctl -p err",
+  "journalctl|--since \"1 hour ago\"":'sudo journalctl --since "1 hour ago"',
+  "journalctl|-b":"sudo journalctl -b",
+  "passwd|passwd -l משתמש":"sudo passwd -l dana",
+  "passwd|passwd -S משתמש":"sudo passwd -S dana",
+  "rpm|-ivh":"sudo rpm -ivh package.rpm",
+  "dpkg|-l":"dpkg -l | grep nginx",
+  "dpkg|-L חבילה":"dpkg -L nginx",
+  "dpkg|-S קובץ":"dpkg -S /bin/ls",
+  "pacman|-Ss מילה":"pacman -Ss nginx",
+  "pacman|-Q":"pacman -Q",
+  "snap / flatpak|snap refresh":"sudo snap refresh",
+  "snap / flatpak|snap remove":"sudo snap remove vlc",
+  "etherchannel — חיבור פורטים|mode on":"interface range GigabitEthernet0/23-24\nchannel-group 1 mode on",
+  "vlan — יצירת VLAN|no vlan 10":"exit\nno vlan 10",
+  "spanning-tree portfast|spanning-tree portfast default":"exit\nspanning-tree portfast default",
+  "ip helper-address|אפשר כמה helper-address לשרתים נוספים | debug ip dhcp server packet":"end\ndebug ip dhcp server packet"
 };
 function buildFlagCmd(c, lhsRaw){
   var lhs = lhsRaw.trim();
@@ -1928,13 +1992,14 @@ function cardHtml(c){
   if(c.tags.indexOf("e") > -1) badges += '<span class="badge ess">★ חיונית</span>';
   if(c.tags.indexOf("a") > -1) badges += '<span class="badge admin">' + adminLabel + "</span>";
   if(c.tags.indexOf("d") > -1) badges += '<span class="badge admin">⚠️ זהירות</span>';
+  var bodyId = "cb-" + k.replace(/[^A-Za-z0-9]+/g, "-");
   return '<article class="card' + (open ? " open" : "") + '" data-key="' + esc(k) + '">'
-    + '<button class="card-head" aria-expanded="' + open + '">'
+    + '<button type="button" class="card-head" aria-expanded="' + open + '" aria-controls="' + bodyId + '">'
     +   '<span class="card-top"><span class="cmd-name">' + esc(c.name) + "</span>" + badges + '<span class="chev">▾</span></span>'
     +   '<span class="card-title" style="display:block">' + esc(c.title) + "</span>"
     +   '<span class="card-desc" style="display:block">' + esc(c.desc) + "</span>"
     + "</button>"
-    + '<div class="card-body">'
+    + '<div class="card-body" id="' + bodyId + '">'
     +   termHtml(c)
     +   '<div class="field"><h4>מתי משתמשים בה?</h4><p>' + esc(c.when) + "</p></div>"
     +   flagsHtml(c)
@@ -1950,9 +2015,9 @@ function render(){
   renderChips();
   var list = DB.filter(function(c){ return matches(c); });
   if(state.q){
-    var q = state.q.toLowerCase();
+    var q = normQ(state.q);
     var rank = function(c){
-      var n = c.name.toLowerCase();
+      var n = normQ(c.name);
       if(n === q) return 0;
       if(n.indexOf(q) === 0) return 1;
       if(n.indexOf(q) > -1) return 2;
@@ -1962,7 +2027,12 @@ function render(){
       .sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; })
       .map(function(x){ return x[2]; });
   }
-  if(state.q && list.length === 1) state.open = (function(){ var o = {}; o[key(list[0])] = true; return o; })();
+  if(state.q && list.length === 1){
+    if(autoOpened !== key(list[0])){
+      autoOpened = key(list[0]);
+      state.open = (function(){ var o = {}; o[key(list[0])] = true; return o; })();
+    }
+  } else autoOpened = "";
   resultLine.innerHTML = "מציג <b>" + list.length + "</b> פקודות " + OS[state.os].name
     + (shellFilterOn() && state.shell !== "all" ? " · " + esc(state.shell) : "")
     + (state.cat !== "all" ? " בקטגוריית <b>" + esc(state.cat) + "</b>" : "")
@@ -1975,7 +2045,8 @@ function render(){
     var others = state.q ? DB.filter(function(c){ return c.os !== state.os && matches(c, true); }).length : 0;
     grid.innerHTML = '<div class="empty">לא נמצאו פקודות שמתאימות לחיפוש ב־' + OS[state.os].name + '.<br>'
       + (others ? 'אבל נמצאו <b>' + others + '</b> במערכות אחרות — החליפו מערכת בכפתורים למעלה.<br>' : '')
-      + 'נסו מילה אחרת, או נקו את הסינון.</div>';
+      + 'נסו מילה אחרת, או נקו את הסינון.<br>'
+      + '<button type="button" class="tool-btn clear-filters">ניקוי חיפוש וסינון</button></div>';
   }
   syncExpandLabel();
 }
@@ -1985,6 +2056,8 @@ document.querySelectorAll(".os-btn").forEach(function(btn){
   btn.addEventListener("click", function(){
     state.os = btn.getAttribute("data-os");
     state.shell = "all"; state.cat = "all"; state.q = ""; state.ess = false; state.multi = false;
+    state.open = {}; autoOpened = "";
+    if(typeof searchTimer !== "undefined") clearTimeout(searchTimer);
     document.getElementById("search").value = "";
     document.getElementById("essBtn").setAttribute("aria-pressed", "false");
     document.querySelectorAll(".os-btn").forEach(function(b){
@@ -2008,6 +2081,11 @@ chipsEl.addEventListener("click", function(e){
   render();
 });
 var searchTimer;
+document.getElementById("search").addEventListener("keydown", function(e){
+  if(e.key === "Escape" && this.value){
+    this.value = ""; clearTimeout(searchTimer); state.q = ""; render();
+  }
+});
 document.getElementById("search").addEventListener("input", function(e){
   clearTimeout(searchTimer);
   var v = e.target.value.trim();
@@ -2020,6 +2098,7 @@ document.getElementById("essBtn").addEventListener("click", function(){
 });
 expandBtn.addEventListener("click", function(){
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  if(!cards.length) return;
   var allOpen = cards.length > 0 && cards.every(function(card){ return card.classList.contains("open"); });
   state.multi = !allOpen;
   cards.forEach(function(card){
@@ -2041,6 +2120,8 @@ function nextPrompt(c, prompt, line){
     if(t === "enable") mode = "#";
     else if(t === "configure terminal" || t === "conf t") mode = "(config)#";
     else if(/^hostname\s+/.test(t)) host = t.split(/\s+/)[1];
+    else if(t === "no hostname") host = "Switch";
+    else if(/^interface\s+range\s/.test(t)) mode = "(config-if-range)#";
     else if(/^interface\s/.test(t)) mode = "(config-if)#";
     else if(/^vlan\s+\d+/.test(t)) mode = "(config-vlan)#";
     else if(/^line\s/.test(t)) mode = "(config-line)#";
@@ -2048,7 +2129,7 @@ function nextPrompt(c, prompt, line){
     else if(/^ip dhcp pool/.test(t)) mode = "(config-dhcp)#";
     else if(/^ip access-list/.test(t)) mode = "(config-ext-nacl)#";
     else if(t === "end") mode = "#";
-    else if(t === "exit") mode = (mode === "(config)#") ? "#" : (mode === "#") ? ">" : "(config)#";
+    else if(t === "exit") mode = (mode === "(config)#") ? "#" : (mode === "#") ? ">" : (mode === ">") ? ">" : "(config)#";
     return host + mode;
   }
   if(c.os === "checkpoint"){
@@ -2056,25 +2137,37 @@ function nextPrompt(c, prompt, line){
     if(t === "exit" && prompt.indexOf("Expert@") > -1) return "fw1>";
     return prompt;
   }
-  if(c.name === "nslookup") return ">";
+  if(c.name === "nslookup") return t === "exit" ? basePrompt(c) : ">";
   if(c.name === "telnet") return /^telnet\s/.test(t) ? "Microsoft Telnet>" : basePrompt(c);
+  if(c.name === "ftp") return (t === "bye" || t === "quit") ? basePrompt(c) : "ftp>";
   if(c.name === "diskpart") return t === "exit" ? basePrompt(c) : prompt;
   if(/^ssh\s/.test(t)) return "user@server:~$";
-  if(c.os === "windows" && /^cd\s/i.test(t)){
-    var arg = t.replace(/^cd\s+(\/d\s+)?/i, "");
-    if(arg === ".."){
-      var pm = prompt.match(/^([A-Za-z]:\\.*)\\[^\\]+>$/);
-      return pm ? pm[1] + ">" : prompt;
-    }
-    if(arg === "\\") return prompt.charAt(0) + ":\\>";
-    if(/^[A-Za-z]:\\/.test(arg)) return arg.replace(/\\$/, "") + ">";
-    return prompt;
+  if(c.os === "windows" && /^cd(\s|$)/i.test(t)){
+    var arg = t.replace(/^cd\s*(\/d\s+)?/i, "").replace(/^"|"$/g, "");
+    var ps = prompt.indexOf("PS ") === 0;
+    var cur = prompt.replace(/^PS /, "").replace(/>$/, "");
+    if(!arg || arg === "-") return prompt;
+    if(arg === "\\") return (ps ? "PS " : "") + cur.charAt(0) + ":\\>";
+    if(/^[A-Za-z]:/.test(arg) || /^[A-Za-z]+:/.test(arg))
+      return (ps ? "PS " : "") + arg.replace(/\\$/, "") + ">";
+    var parts = cur.split("\\").filter(Boolean);
+    if(arg === ".."){ if(parts.length > 1) parts.pop(); }
+    else if(arg !== ".") parts.push(arg);
+    return (ps ? "PS " : "") + parts.join("\\") + (parts.length === 1 ? "\\" : "") + ">";
   }
-  if(c.os === "linux" && /^cd\s/.test(t)){
-    var larg = t.replace(/^cd\s+/, "");
-    if(larg === "~") return "liviu@ubuntu:~$";
-    if(larg.charAt(0) === "/") return "liviu@ubuntu:" + larg + "$";
-    return prompt;
+  if(c.os === "linux" && /^cd(\s|$)/.test(t)){
+    var larg = t.replace(/^cd\s*/, "");
+    if(!larg || larg === "~" || larg === "-") return larg === "-" ? prompt : "liviu@ubuntu:~$";
+    var lm = prompt.match(/^liviu@ubuntu:(.*)\$$/);
+    var lcur = lm ? lm[1] : "~";
+    if(larg.charAt(0) === "/") return "liviu@ubuntu:" + larg.replace(/\/$/, "") + "$";
+    if(larg === ".."){
+      if(lcur === "~" || lcur === "/") return prompt;
+      var lp = lcur.split("/").filter(Boolean); lp.pop();
+      return "liviu@ubuntu:" + (lp.length ? "/" + lp.join("/") : "/") + "$";
+    }
+    if(larg === ".") return prompt;
+    return "liviu@ubuntu:" + (lcur === "~" ? "~/" + larg : lcur.replace(/\/$/, "") + "/" + larg) + "$";
   }
   return prompt;
 }
@@ -2102,16 +2195,26 @@ function appendToTerm(cardEl, c, cmdText, clickedBtn){
   var cur = document.createElement("span"); cur.className = "cursor";
   fin.appendChild(fp); fin.appendChild(document.createTextNode(" ")); fin.appendChild(cur);
   body.appendChild(fin);
+  tw.setAttribute("data-append-prompt", prompt);
   var copyBtn = tw.querySelector(".copy");
   if(copyBtn){ copyBtn.setAttribute("data-copy-text", cmdText); copyBtn.textContent = "העתק פקודה"; }
   cardEl.querySelectorAll(".flag-btn, button.exline").forEach(function(b){
     b.setAttribute("aria-pressed", b === clickedBtn ? "true" : "false");
   });
   var r = tw.getBoundingClientRect();
-  if(r.top < 76 || r.bottom > window.innerHeight)
-    tw.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"center" });
+  if(r.top < 76 || r.top > window.innerHeight - 140)
+    tw.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"start" });
 }
 grid.addEventListener("click", function(e){
+  if(e.target.closest(".clear-filters")){
+    state.q = ""; state.shell = "all"; state.cat = "all"; state.ess = false;
+    document.getElementById("search").value = "";
+    document.getElementById("essBtn").setAttribute("aria-pressed", "false");
+    if(typeof searchTimer !== "undefined") clearTimeout(searchTimer);
+    render();
+    document.getElementById("search").focus();
+    return;
+  }
   var flagBtn = e.target.closest(".flag-btn");
   var exBtn = e.target.closest("button.exline");
   if(flagBtn || exBtn){
@@ -2137,7 +2240,8 @@ grid.addEventListener("click", function(e){
       (cmd ? (cmd.tags.indexOf("s") > -1 ? cmd.ex : cmd.ex.split("\n")[0]) : "");
     var done = function(ok){
       copyBtn.textContent = ok ? "הועתק ✓" : "ההעתקה נכשלה";
-      setTimeout(function(){ copyBtn.textContent = "העתק פקודה"; }, 1600);
+      clearTimeout(copyBtn._copyTimer);
+      copyBtn._copyTimer = setTimeout(function(){ copyBtn.textContent = "העתק פקודה"; }, 1600);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){ done(true); },
@@ -2173,8 +2277,10 @@ grid.addEventListener("click", function(e){
 });
 function fallbackCopy(text){
   var ta = document.createElement("textarea");
-  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-  document.body.appendChild(ta); ta.select();
+  ta.value = text; ta.readOnly = true;
+  ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.fontSize = "16px";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ ta.setSelectionRange(0, text.length); }catch(err){}
   var ok = false;
   try{ ok = document.execCommand("copy"); }catch(err){}
   document.body.removeChild(ta);
@@ -2183,9 +2289,9 @@ function fallbackCopy(text){
 
 /* back to top */
 var backTop = document.getElementById("backTop");
-window.addEventListener("scroll", function(){
-  backTop.hidden = window.scrollY <= 900;
-}, { passive:true });
+function syncBackTop(){ backTop.hidden = window.scrollY <= 900; }
+window.addEventListener("scroll", syncBackTop, { passive:true });
+syncBackTop();
 backTop.addEventListener("click", function(){
   window.scrollTo({ top:0, behavior: reducedMotion ? "auto" : "smooth" });
 });
