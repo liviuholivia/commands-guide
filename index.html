@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>מדריך פקודות Windows ו-Linux</title>
+<title>מדריך פקודות Windows, Linux, Cisco ו-Check Point</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
 :root{
   --bg:#eef1f6; --panel:#ffffff; --panel2:#f4f6fa; --ink:#131a26; --muted:#5b6a7f;
   --line:#dbe2ec; --win:#0b6fd6; --win-soft:#e3f0fc; --lin:#e07b12; --lin-soft:#fdf0e0;
+  --cisco:#0477a8; --cisco-soft:#e0f2fa; --cp:#c8102e; --cp-soft:#fde8ec;
   --accent:var(--win); --accent-soft:var(--win-soft);
   --term-bg:#0d1420; --term-ink:#c9e7c9; --term-dim:#7d93ad; --code-bg:#0d1420; --code-ink:#a7e8b0;
   --danger:#c62f3b; --danger-soft:#fde9ea; --ok:#12805c; --shadow:0 10px 30px rgba(19,32,54,.10);
@@ -22,6 +23,7 @@
   :root{
     --bg:#0b0f16; --panel:#141b27; --panel2:#1a2333; --ink:#e8eef7; --muted:#9db0c7;
     --line:#26334a; --win:#4aa8ff; --win-soft:#12293f; --lin:#ffa94d; --lin-soft:#33220f;
+    --cisco:#38b6e8; --cisco-soft:#0e2a3a; --cp:#ff6b81; --cp-soft:#3a141c;
     --danger:#ff7b86; --danger-soft:#3a161b; --ok:#3fd6a4; --shadow:0 10px 30px rgba(0,0,0,.45);
   }
 }
@@ -37,54 +39,62 @@ button{min-height:40px;cursor:pointer}
 /* ---------- hero ---------- */
 .hero{padding:34px 0 10px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:center}
 .credit{font-size:.82rem;color:var(--muted);letter-spacing:.04em;direction:ltr;text-align:right}
-h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;margin:.15em 0 .3em;font-weight:900}
-h1 .w{color:var(--win)} h1 .l{color:var(--lin)}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.12;margin:.15em 0 .3em;font-weight:900}
+h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{color:var(--cp)}
 .lead{color:var(--muted);font-size:1.06rem;max-width:56ch;margin:0 0 18px}
 .stats{display:flex;flex-wrap:wrap;gap:10px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow)}
-.stat b{font-size:1.45rem;display:block;line-height:1.1}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 13px;box-shadow:var(--shadow)}
+.stat b{font-size:1.3rem;display:block;line-height:1.1}
 .stat span{color:var(--muted);font-size:.85rem}
 .term{min-width:0;background:var(--term-bg);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;border:1px solid #22314a}
 .term-bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#131d2e;direction:ltr}
 .term-bar i{width:12px;height:12px;border-radius:50%;display:block}
 .term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
 .term-bar span{color:var(--term-dim);font-size:.8rem;margin-left:8px;font-family:"JetBrains Mono",monospace}
-.term-body{padding:16px 18px 20px;font-family:"JetBrains Mono",monospace;font-size:.86rem;color:var(--term-ink);direction:ltr;text-align:left;line-height:1.85;min-height:196px;white-space:pre-wrap;word-break:break-word}
+.term-body{padding:16px 18px 20px;font-family:"JetBrains Mono",monospace;font-size:.86rem;color:var(--term-ink);direction:ltr;text-align:left;line-height:1.8;height:254px;overflow:hidden;white-space:pre-wrap;word-break:break-word}
 .term-body .p{color:#6cb6ff}.term-body .d{color:var(--term-dim)}.term-body .o{color:#ffb86b}
 .cursor{display:inline-block;width:9px;height:1.05em;background:var(--term-ink);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}html{scroll-behavior:auto}}
 
 /* ---------- controls ---------- */
-.controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
-  padding:14px 0 10px;margin-top:18px;border-bottom:1px solid var(--line)}
-.os-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.controls{margin-top:18px;scroll-margin-top:76px}
+.os-switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.jumpnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jumpnav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--line);
+  background:var(--panel);border-radius:999px;padding:6px 15px;min-height:38px;display:inline-flex;align-items:center}
+.jumpnav a:hover{color:var(--accent);border-color:var(--accent)}
+.sticky-bar{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);
+  padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .os-btn{min-width:0;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:14px 16px;
   display:flex;align-items:center;gap:14px;text-align:right;transition:border-color .15s,background .15s}
-.os-btn .ic{font-size:1.9rem;line-height:1;flex:none}
+.os-btn .ic{flex:none;display:inline-flex}.os-btn .ic svg{width:32px;height:32px;display:block}
 .os-btn b{font-size:1.22rem;display:block;line-height:1.25}
 .os-btn small{color:var(--muted);font-size:.86rem}
 .os-btn[aria-pressed="true"][data-os="windows"]{border-color:var(--win);background:var(--win-soft)}
 .os-btn[aria-pressed="true"][data-os="linux"]{border-color:var(--lin);background:var(--lin-soft)}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
-.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+.os-btn[aria-pressed="true"][data-os="cisco"]{border-color:var(--cisco);background:var(--cisco-soft)}
+.os-btn[aria-pressed="true"][data-os="checkpoint"]{border-color:var(--cp);background:var(--cp-soft)}
+.search{color:var(--muted);flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
   border-radius:12px;padding:0 14px;min-height:46px}
 .search input{flex:1;border:0;background:transparent;color:var(--ink);outline:none;min-height:44px;font-size:1rem;min-width:0}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .seg button{border:0;background:transparent;color:var(--muted);padding:8px 16px;font-weight:600;min-height:46px}
 .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
-.tool-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 16px;font-weight:600;min-height:46px}
+.tool-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 16px;font-weight:600;min-height:46px;white-space:nowrap;flex:none}
 .tool-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 15px;font-weight:600;font-size:.9rem;min-height:38px}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .result-line{color:var(--muted);font-size:.92rem;margin:14px 2px 0}
 .result-line b{color:var(--ink)}
 
 /* ---------- cards ---------- */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.card.open{border-color:var(--accent);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
+.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;scroll-margin-top:84px}
+.card.open{border-color:var(--accent);box-shadow:var(--shadow);grid-column:1/-1}
 .card-head{width:100%;border:0;background:transparent;color:var(--ink);text-align:right;padding:16px 18px 14px;display:block}
 .card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cmd-name{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.18rem;direction:ltr;unicode-bidi:isolate;color:var(--accent)}
@@ -101,22 +111,40 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)}
 .field{margin-top:14px}
 .field h4{margin:0 0 5px;font-size:.86rem;color:var(--accent);font-weight:800}
 .field p{margin:0;font-size:.96rem}
-.code{position:relative;background:var(--code-bg);border-radius:12px;padding:13px 15px;padding-inline-end:52px;margin-top:6px}
-.code code{font-family:"JetBrains Mono",monospace;color:var(--code-ink);font-size:.9rem;direction:ltr;display:block;text-align:left;white-space:pre-wrap;word-break:break-word;line-height:1.7}
-.copy{position:absolute;top:8px;inset-inline-end:8px;border:1px solid #2c3e5c;background:#16223a;color:#bcd2ee;
-  border-radius:8px;padding:4px 11px;font-size:.78rem;font-weight:700;min-height:36px;min-width:44px}
+.tw{background:var(--term-bg);border:1px solid #22314a;border-radius:14px;overflow:hidden;margin-top:6px;direction:ltr}
+.tw-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#131d2e}
+.tw-bar i{width:11px;height:11px;border-radius:50%;display:block;flex:none}
+.tw-bar i:nth-child(1){background:#ff5f57}.tw-bar i:nth-child(2){background:#febc2e}.tw-bar i:nth-child(3){background:#28c840}
+.tw-title{color:var(--term-dim);font-size:.78rem;margin-left:6px;font-family:"JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy{margin-left:auto;flex:none;border:1px solid #2c3e5c;background:#16223a;color:#bcd2ee;
+  border-radius:8px;padding:4px 11px;font-size:.78rem;font-weight:700;min-height:36px;min-width:44px;font-family:"Heebo",sans-serif}
 .copy:hover{background:#1d2e4d}
+.tw-body{padding:14px 16px 16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.82rem;line-height:1.75;text-align:left}
+.tl{padding-left:1.3em;text-indent:-1.3em;overflow-wrap:anywhere}
+.tl .prompt{color:var(--prompt,#6cb6ff);font-weight:600}
+.tl .cmd{color:#eaf6ea;font-weight:600}
+.tw-win{--prompt:#6cb6ff}.tw-lin{--prompt:#ffb86b}.tw-cisco{--prompt:#4fd1c5}.tw-cp{--prompt:#ff8fa3}
+.tout{color:#a9bfd6;margin:2px 0 8px}
+.tout span{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.tout span.heb{direction:rtl;text-align:right;unicode-bidi:plaintext;color:#8fa8c4}
+.tnote{color:var(--muted);font-size:.86rem;margin-top:8px}
+.more-ex{margin-top:12px}
+.more-ex h5{margin:0 0 6px;font-size:.84rem;color:var(--muted);font-weight:700}
+.more-ex .exline{direction:ltr;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:.82rem;overflow-wrap:anywhere}
+.more-ex .exline .prompt{color:var(--accent);font-weight:600}
+.more-ex .exline.comment{color:var(--muted)}
 .flags{margin:0;padding:0;list-style:none}
 .flags li{padding:5px 0;border-bottom:1px dotted var(--line);font-size:.93rem}
 .flags li:last-child{border-bottom:0}
-.flags .mono{color:var(--accent);font-weight:600;font-size:.88rem}
+.flags .mono{color:var(--accent);font-weight:600;font-size:.88rem;overflow-wrap:anywhere}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 16px;background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius)}
 
 /* ---------- sections ---------- */
-section.block{margin-top:52px}
+section.block{margin-top:52px;scroll-margin-top:84px}
 section.block>h2{font-size:1.7rem;font-weight:900;margin:0 0 6px}
 section.block>p.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
-.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .howto article{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .howto h3{margin:0 0 8px;font-size:1.05rem}
 .howto p,.howto li{color:var(--muted);font-size:.95rem}
@@ -130,16 +158,38 @@ table.cmp .mono{overflow-wrap:anywhere;color:var(--accent);font-weight:600;font-
 .warn{background:var(--danger-soft);border:1px solid var(--danger);border-radius:var(--radius);padding:18px 20px;margin-top:14px}
 .warn h3{margin:0 0 6px;color:var(--danger)}
 .warn p{margin:0;font-size:.96rem}
+#backTop{position:fixed;inset-inline-end:16px;z-index:40;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:var(--shadow);min-height:46px;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+#backTop[hidden]{display:none}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 footer .mono{color:var(--muted)}
 
 @media (max-width:860px){
   .hero{grid-template-columns:minmax(0,1fr);padding-top:22px}
-  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .howto{grid-template-columns:minmax(0,1fr)}
-  .os-btn b{font-size:1.05rem}
-  .os-btn .ic{font-size:1.5rem}
-  table.cmp th:nth-child(3),table.cmp td:nth-child(3){display:none}
+  .os-switch{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .os-btn{padding:12px;gap:10px}
+  .os-btn b{font-size:1rem}
+  .os-btn small{font-size:.78rem}
+  .os-btn .ic svg{width:26px;height:26px}
+  .term-body{height:292px;font-size:.78rem}
+  .tw-body{font-size:.72rem;padding:12px 12px 14px}
+  .more-ex .exline{font-size:.74rem}
+  .tool-btn{padding:8px 11px;font-size:.88rem}
+  .search{flex:1 1 auto;min-width:0;padding:0 10px}
+  .card-head{padding:14px 15px 12px}
+  .card-body{padding:0 15px 16px}
+}
+@media (max-width:680px){
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}
+  table.cmp thead{display:none}
+  table.cmp tr{border-bottom:1px solid var(--line);padding:8px 0}
+  table.cmp tr:last-child{border-bottom:0}
+  table.cmp td{border-bottom:0;padding:5px 14px}
+  table.cmp td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:800;color:var(--muted);margin-bottom:1px}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"></head>
@@ -149,50 +199,67 @@ footer .mono{color:var(--muted)}
   <header class="hero">
     <div>
       <div class="credit">Created by Liviu Holivia</div>
-      <h1>מדריך פקודות<br><span class="w">Windows</span> ו־<span class="l">Linux</span></h1>
-      <p class="lead">כל הפקודות החשובות של CMD, PowerShell ולינוקס במקום אחד — מה כל פקודה עושה, איך משתמשים בה נכון, אילו דגלים חשוב להכיר, ומתי בדיוק שולפים אותה בתמיכה טכנית ובניהול רשתות. לחצו על פקודה כדי לפתוח את ההסבר המלא, והעתיקו דוגמה בלחיצה אחת.</p>
+      <h1>מדריך פקודות<br><span class="w">Windows</span> ו־<span class="l">Linux</span><br><span class="c">Cisco</span> ו־<span class="p">Check Point</span></h1>
+      <p class="lead">כל הפקודות החשובות של CMD, PowerShell, לינוקס, מתגי ונתבי Cisco IOS וחומת האש Check Point במקום אחד — מה כל פקודה עושה, איך כותבים אותה בטרמינל, איזה פלט מקבלים, ומתי בדיוק שולפים אותה בתמיכה טכנית ובניהול רשתות. לחצו על פקודה כדי לראות אותה כמו במסך CMD/טרמינל אמיתי: שורת קלט ופלט לדוגמה.</p>
       <div class="stats">
         <div class="stat"><b id="statWin">–</b><span>פקודות Windows</span></div>
         <div class="stat"><b id="statLin">–</b><span>פקודות Linux</span></div>
+        <div class="stat"><b id="statCisco">–</b><span>פקודות Cisco</span></div>
+        <div class="stat"><b id="statCp">–</b><span>פקודות Check Point</span></div>
         <div class="stat"><b id="statEss">–</b><span>פקודות חובה למתחילים</span></div>
       </div>
     </div>
     <div class="term" aria-hidden="true">
-      <div class="term-bar"><i></i><i></i><i></i><span>cmd — ipconfig / ping</span></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>CMD · Cisco IOS · Gaia clish</span></div>
       <div class="term-body" id="termBody"></div>
     </div>
   </header>
 
-  <div class="controls" id="controls">
-    <div class="os-switch" role="group" aria-label="בחירת מערכת הפעלה">
+  <nav class="jumpnav" aria-label="ניווט בעמוד">
+    <a href="#commands">הפקודות</a>
+    <a href="#howto">איך מתחברים?</a>
+    <a href="#compare">אותה פעולה, שתי מערכות</a>
+    <a href="#shortcuts">קיצורי מקלדת</a>
+  </nav>
+
+  <div class="controls" id="commands">
+    <div class="os-switch" role="group" aria-label="בחירת מערכת">
       <button class="os-btn" data-os="windows" aria-pressed="true">
-        <span class="ic">🪟</span>
-        <span><b>Windows</b><small>CMD + PowerShell — <span id="winCount"></span> פקודות</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--win)" d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 13h7.5v7.1L3 19zM12 13h9v8.5l-9-1.2z"/></svg></span>
+        <span><b>Windows</b><small>CMD + PowerShell · <span id="winCount"></span> פקודות</small></span>
       </button>
       <button class="os-btn" data-os="linux" aria-pressed="false">
-        <span class="ic">🐧</span>
-        <span><b>Linux</b><small>טרמינל ובאש — <span id="linCount"></span> פקודות</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="var(--lin)" stroke-width="2"/><path d="m6.5 9 3.5 3-3.5 3M12.5 15.5H17" fill="none" stroke="var(--lin)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><b>Linux</b><small>טרמינל ובאש · <span id="linCount"></span> פקודות</small></span>
+      </button>
+      <button class="os-btn" data-os="cisco" aria-pressed="false">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--cisco)"><rect x="3" y="10" width="2.4" height="8" rx="1.2"/><rect x="7.2" y="6" width="2.4" height="12" rx="1.2"/><rect x="11.4" y="3" width="2.4" height="15" rx="1.2"/><rect x="15.6" y="6" width="2.4" height="12" rx="1.2"/><rect x="19.8" y="10" width="2.4" height="8" rx="1.2" transform="translate(-1.2 0)"/></g></svg></span>
+        <span><b>Cisco</b><small>מתגים ונתבים IOS · <span id="ciscoCount"></span> פקודות</small></span>
+      </button>
+      <button class="os-btn" data-os="checkpoint" aria-pressed="false">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 5.6v6c0 5-3.4 8.3-8 9.6C7.4 19.9 4 16.6 4 11.6v-6z" fill="none" stroke="var(--cp)" stroke-width="2" stroke-linejoin="round"/><path d="m8.6 11.8 2.4 2.4 4.4-4.8" fill="none" stroke="var(--cp)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><b>Check Point</b><small>Gaia: clish + expert · <span id="cpCount"></span> פקודות</small></span>
       </button>
     </div>
-    <div class="toolbar">
-      <label class="search">🔍<input id="search" type="search" placeholder="חיפוש פקודה או נושא… למשל: ping, DNS, סיסמה, פורטים" aria-label="חיפוש פקודה"></label>
-      <div class="seg" id="shellSeg" role="group" aria-label="סינון לפי מעטפת">
-        <button data-shell="all" aria-pressed="true">הכול</button>
-        <button data-shell="CMD" aria-pressed="false">CMD</button>
-        <button data-shell="PowerShell" aria-pressed="false">PowerShell</button>
-      </div>
-      <button class="tool-btn" id="essBtn" aria-pressed="false">⭐ רק חיוניות</button>
-      <button class="tool-btn" id="expandBtn">פתח הכול</button>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
-    <p class="result-line" id="resultLine"></p>
   </div>
+
+  <div class="sticky-bar">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="חיפוש פקודה או נושא… ping, VLAN, DNS, סיסמה" aria-label="חיפוש פקודה"></label>
+    <button class="tool-btn" id="essBtn" aria-pressed="false">★ חיוניות</button>
+    <button class="tool-btn" id="expandBtn">פתח הכול</button>
+  </div>
+
+  <div class="filter-row">
+    <div class="seg" id="shellSeg" role="group" aria-label="סינון לפי מעטפת"></div>
+    <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+  </div>
+  <p class="result-line" id="resultLine"></p>
 
   <main class="grid" id="grid"></main>
 
-  <section class="block">
-    <h2>איך פותחים טרמינל?</h2>
-    <p class="sub">לפני שמריצים פקודות צריך לדעת איפה כותבים אותן, ומתי חייבים הרשאות מנהל.</p>
+  <section class="block" id="howto">
+    <h2>איך מתחברים ופותחים טרמינל?</h2>
+    <p class="sub">לפני שמריצים פקודות צריך לדעת איפה כותבים אותן, איך נכנסים למצב ניהול, ומתי חייבים הרשאות גבוהות.</p>
     <div class="howto">
       <article>
         <h3>🪟 Windows — CMD</h3>
@@ -220,23 +287,42 @@ footer .mono{color:var(--muted)}
           <li>הכול רגיש לאותיות גדולות/קטנות: <span class="mono">File</span> ו־<span class="mono">file</span> הם שני דברים שונים.</li>
         </ul>
       </article>
+      <article>
+        <h3>Cisco — מתגים ונתבים (IOS)</h3>
+        <p>מתחברים בכבל קונסול (Console) או ב־SSH לכתובת הניהול של המכשיר. הפרומפט מספר באיזה מצב אתם: <span class="mono">Switch&gt;</span> משתמש, <span class="mono">Switch#</span> מנהל, <span class="mono">Switch(config)#</span> הגדרות.</p>
+        <ul>
+          <li><span class="mono">enable</span> — מעבר למצב מנהל. <span class="mono">configure terminal</span> — כניסה להגדרות.</li>
+          <li><span class="mono">?</span> בכל שלב מציגה פקודות אפשריות, <span class="mono">Tab</span> משלימה פקודה, ואפשר לקצר: <span class="mono">sh ip int br</span>.</li>
+          <li>בסוף כל שינוי: <span class="mono">copy running-config startup-config</span> — אחרת ההגדרות ייעלמו באתחול.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Check Point — Gaia (clish ו־expert)</h3>
+        <p>מתחברים ב־SSH לחומת האש ומגיעים ל־<b>clish</b> — מעטפת מוגבלת להגדרות מערכת ההפעלה (ממשקים, ניתוב, DNS). הפרומפט: <span class="mono">fw1&gt;</span>.</p>
+        <ul>
+          <li><span class="mono">expert</span> — מעבר ל־Linux מלא כ־root לאבחון מתקדם (סיסמה נפרדת), <span class="mono">exit</span> חוזר ל־clish.</li>
+          <li>בסוף שינוי ב־clish: <span class="mono">save config</span> — אחרת ההגדרות לא ישרדו אתחול.</li>
+          <li>מדיניות האבטחה עצמה (חוקי חומת האש) מנוהלת ב־SmartConsole, לא ב־CLI. ב־CLI בודקים שהיא טעונה: <span class="mono">fw stat</span>.</li>
+        </ul>
+      </article>
     </div>
     <div class="warn">
       <h3>⚠️ כללי זהירות לפני שמריצים</h3>
-      <p>פקודות מחיקה ועיצוב (<span class="mono">del</span>, <span class="mono">rm -rf</span>, <span class="mono">format</span>, <span class="mono">dd</span>, <span class="mono">diskpart</span>) לא שואלות "אתה בטוח?" ולא שולחות לסל המחזור — מה שנמחק, נמחק. קראו את הפקודה פעמיים לפני Enter, במיוחד כשיש בה נתיב או כוכבית. במדריך פקודות מסוכנות מסומנות בתג אדום.</p>
+      <p>פקודות מחיקה ועיצוב (<span class="mono">del</span>, <span class="mono">rm -rf</span>, <span class="mono">format</span>, <span class="mono">dd</span>, <span class="mono">diskpart</span>) לא שואלות "אתה בטוח?" ולא שולחות לסל המחזור — מה שנמחק, נמחק. בציוד רשת, <span class="mono">reload</span>, <span class="mono">erase startup-config</span>, <span class="mono">fw unloadlocal</span> ו־<span class="mono">cpstop</span> מנתקים תעבורה לכל הארגון. קראו את הפקודה פעמיים לפני Enter, במיוחד כשיש בה נתיב או כוכבית. במדריך פקודות מסוכנות מסומנות בתג אדום, והפלטים הם לדוגמה — הערכים אצלכם יהיו שונים.</p>
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="compare">
     <h2>אותה פעולה, שתי מערכות</h2>
     <p class="sub">המקבילות הנפוצות ביותר בין Windows ללינוקס — שימושי כשעוברים בין סביבות בתמיכה.</p>
     <table class="cmp">
       <thead><tr><th>פעולה</th><th>Windows</th><th>Linux</th><th>הערה</th></tr></thead>
       <tbody id="cmpBody"></tbody>
     </table>
+    <p class="sub" style="margin-top:14px">בציוד רשת: ב־Cisco בודקים ממשקים עם <span class="mono" style="color:var(--cisco);font-weight:600">show ip interface brief</span> וניתוב עם <span class="mono" style="color:var(--cisco);font-weight:600">show ip route</span>; ב־Check Point ב־clish עם <span class="mono" style="color:var(--cp);font-weight:600">show interface</span> ו־<span class="mono" style="color:var(--cp);font-weight:600">show route</span>, ובמצב expert עם <span class="mono" style="color:var(--cp);font-weight:600">fw stat</span> ו־<span class="mono" style="color:var(--cp);font-weight:600">cpview</span>.</p>
   </section>
 
-  <section class="block">
+  <section class="block" id="shortcuts">
     <h2>קיצורי מקלדת שעובדים בכל טרמינל</h2>
     <p class="sub">ההרגלים שמבדילים בין מי שמקליד הכול ידנית למי שעובד מהר ובטוח.</p>
     <div class="howto">
@@ -262,10 +348,11 @@ footer .mono{color:var(--muted)}
   </section>
 
   <footer>
-    <span>מדריך פקודות Windows ו־Linux — הסברים בעברית, דוגמאות מוכנות להעתקה.</span>
-    <span class="mono">ping · ipconfig · netsh · ip a · ss · systemctl</span>
+    <span>מדריך פקודות Windows, Linux, Cisco ו־Check Point — הסברים בעברית, קלט ופלט כמו בטרמינל אמיתי, דוגמאות מוכנות להעתקה.</span>
+    <span class="mono">ping · ipconfig · ip a · show vlan brief · fw stat · cpview</span>
   </footer>
 </div>
+<button id="backTop" type="button" aria-label="חזרה למעלה" hidden>↑ למעלה</button>
 
 <script>
 "use strict";
@@ -302,7 +389,7 @@ add("windows","CMD","רשת ואינטרנט",[
 ]);
 add("windows","CMD","קבצים ותיקיות",[
 ["dir","הצגת תוכן תיקייה","הפקודה הבסיסית ביותר: רשימת הקבצים והתיקיות במיקום הנוכחי או בנתיב נתון, עם גודל ותאריך שינוי.","dir\ndir C:\\Users /a /s | more","לראות מה יש בתיקייה, לחפש קובץ, לבדוק גודל ותאריך. שילוב עם findstr מסנן תוצאות.","/a — כולל קבצים מוסתרים ומערכת | /s — כולל תת־תיקיות | /b — שמות בלבד (לסקריפטים) | /o:d — מיון לפי תאריך | /o:-s — מיון לפי גודל, גדול קודם | dir *.log — רק קבצים מסוג מסוים","e"],
-["cd","מעבר בין תיקיות","משנה את התיקייה הנוכחית. cd .. עולה רמה, cd \\ קופץ לשורש הכונן. שימו לב: מעבר כונן דורש /d או הקלדת אות הכונן.","cd C:\\Users\\Liviu\\Documents\ncd ..\ncd /d D:\\Backup","ניווט במערכת הקבצים לפני כל פעולה על קבצים. הנתיב הנוכחי מופיע בתחילת שורת הפקודה.","cd .. — רמה אחת למעלה | cd \\ — לשורש הכונן | cd /d D:\\path — מעבר כונן ותיקייה יחד | cd בלי פרמטר — הצגת המיקום הנוכחי","e"],
+["cd","מעבר בין תיקיות","משנה את התיקייה הנוכחית. cd .. עולה רמה, cd \\ קופץ לשורש הכונן. שימו לב: מעבר כונן דורש /d או הקלדת אות הכונן.","cd C:\\Users\\Liviu\\Documents\ncd ..\ncd /d D:\\Backup","ניווט במערכת הקבצים לפני כל פעולה על קבצים. הנתיב הנוכחי מופיע בתחילת שורת הפקודה.","cd .. — רמה אחת למעלה | cd \\ — לשורש הכונן | cd /d D:\\path — מעבר כונן ותיקייה יחד | cd בלי פרמטר — הצגת המיקום הנוכחי","es"],
 ["mkdir / md","יצירת תיקייה חדשה","יוצרת תיקייה אחת או שרשרת תיקיות בבת אחת. md הוא קיצור זהה לחלוטין.","mkdir C:\\Backup\\2026\\December","הכנת מבנה תיקיות לגיבוי, לוגים או פרויקט — גם מתוך סקריפט.","mkdir a\\b\\c — יצירת כל השרשרת בבת אחת","e"],
 ["rmdir / rd","מחיקת תיקייה","מוחקת תיקייה. בלי דגלים רק תיקייה ריקה; עם /s מוחקת הכול בפנים — בלי סל מחזור.","rmdir /s /q C:\\Temp\\OldFiles","ניקוי תיקיות זמניות או ישנות. הזהירות: /s /q מוחק בשקט ולצמיתות — לוודא נתיב פעמיים.","/s — מחיקה רקורסיבית של כל התוכן | /q — בלי שאלת אישור","d"],
 ["copy","העתקת קבצים","מעתיקה קובץ או קבצים ממקום למקום. פשוטה ומהירה לקבצים בודדים; לתיקיות שלמות עדיף robocopy.","copy report.pdf D:\\Backup\\\ncopy *.txt C:\\Archive\\","גיבוי מהיר של קובץ, העתקת קבצי הגדרות, שכפול קובץ לפני עריכה.","/y — דריסה בלי שאלה | /-y — שאלה לפני דריסה | copy a.txt + b.txt c.txt — חיבור קבצים","e"],
@@ -321,7 +408,7 @@ add("windows","CMD","קבצים ותיקיות",[
 ["where","איפה נמצאת פקודה או קובץ","מחפשת קובץ בנתיבי ה־PATH ומציגה את מיקומו המלא. עונה על ״איזה python בעצם רץ כאן?״","where python\nwhere /r C:\\ *.log","כשיש כמה גרסאות של תוכנה ולא ברור איזו רצה, או לחיפוש קובץ בכל הכונן.","where שם — חיפוש ב־PATH | /r נתיב דפוס — חיפוש רקורסיבי מנקודה","e"],
 ["mklink","יצירת קישור סמלי (Symlink)","יוצרת קישור שמצביע לתיקייה או קובץ במקום אחר, כך שתוכנות חושבות שהנתונים כאן אבל הם שם. דורש מנהל בדרך כלל.","mklink /d C:\\Data D:\\BigDrive\\Data","כשכונן C מלא ורוצים להעביר תיקייה לכונן אחר בלי לשבור נתיבים של תוכנות.","/d — קישור לתיקייה | /j — Junction (בלי הרשאות מיוחדות לרוב) | /h — קישור קשיח לקובץ","a"],
 ["subst","הפיכת תיקייה לכונן וירטואלי","ממפה תיקייה לאות כונן, למשל Z: שמצביע לתיקיית פרויקט עמוקה. נעלם באתחול אלא אם מגדירים מחדש.","subst Z: C:\\Users\\Liviu\\Projects\\BigProject","קיצור גישה לתיקייה עמוקה, או תאימות לתוכנה ישנה שמצפה לכונן.","subst — רשימת מיפויים | subst Z: /d — ביטול מיפוי",""],
-["pushd / popd","קפיצה לתיקייה וחזרה","pushd שומרת את המיקום הנוכחי ועוברת לתיקייה חדשה; popd חוזרת. עובד גם עם נתיבי רשת UNC (ממפה כונן זמני).","pushd \\\\192.168.1.10\\share\npopd","כשצריך לקפוץ לתיקיית רשת, לעשות משהו, ולחזור בדיוק למקום שהיינו — במיוחד בסקריפטים.","pushd נתיב — שמירה ומעבר | popd — חזרה למיקום השמור",""],
+["pushd / popd","קפיצה לתיקייה וחזרה","pushd שומרת את המיקום הנוכחי ועוברת לתיקייה חדשה; popd חוזרת. עובד גם עם נתיבי רשת UNC (ממפה כונן זמני).","pushd \\\\192.168.1.10\\share\npopd","כשצריך לקפוץ לתיקיית רשת, לעשות משהו, ולחזור בדיוק למקום שהיינו — במיוחד בסקריפטים.","pushd נתיב — שמירה ומעבר | popd — חזרה למיקום השמור","s"],
 ["cls","ניקוי המסך","מנקה את חלון שורת הפקודה. פשוט, אבל שימושי לפני צילום מסך ללקוח או תחילת אבחון נקי.","cls","לפני הרצת פקודות אבחון כדי שהפלט יהיה קריא וברור.","אין דגלים","e"],
 ["echo","הדפסת טקסט וכתיבה לקבצים","מדפיסה טקסט למסך, ובשילוב עם > כותבת לקובץ. אבן בניין של סקריפטים ובדיקות מהירות.","echo Hello\necho 192.168.1.50 server.local >> C:\\Windows\\System32\\drivers\\etc\\hosts","יצירת קובץ טקסט מהיר, הוספת שורה ל־hosts (כמנהל), הודעות בסקריפטים.","echo טקסט > file — כתיבה (דורס) | echo טקסט >> file — הוספה לסוף | echo %PATH% — הצגת משתנה סביבה | echo. — שורה ריקה","e"],
 ["set","משתני סביבה","מציגה את כל משתני הסביבה, או מגדירה משתנה להפעלה הנוכחית. setx שומרת לצמיתות.","set\nset PATH\nsetx JAVA_HOME \"C:\\Java\"","לבדוק PATH, להגדיר משתנה לתוכנה שדורשת אותו, לאבחון ״הפקודה לא נמצאה״.","set — הכול | set שם — משתנה ספציפי | set X=Y — הגדרה זמנית | setx X Y — הגדרה קבועה למשתמש | setx X Y /m — קבועה לכל המחשב (מנהל)",""],
@@ -332,7 +419,7 @@ add("windows","CMD","מערכת, תהליכים ושירותים",[
 ["ver / winver","גרסת Windows","ver מדפיסה גרסה בשורת הפקודה; winver פותחת חלון גרפי עם הגרסה והבנייה המדויקת.","ver\nwinver","לוודא גרסת מערכת לפני התקנת תוכנה או בדיקת תאימות עדכון.","אין דגלים","e"],
 ["tasklist","רשימת תהליכים רצים","מציגה את כל התהליכים עם PID, שם וצריכת זיכרון. הגרסה הטקסטואלית של מנהל המשימות.","tasklist\ntasklist /fi \"imagename eq chrome.exe\"","לראות מה רץ, למצוא PID של תוכנה תקועה, לבדוק צריכת זיכרון חריגה.","/fi \"סינון\" — סינון לפי שם/מצב | /svc — שירותים בכל תהליך | /m — קבצי DLL טעונים","e"],
 ["taskkill","סגירת תהליך בכוח","סוגרת תהליך לפי שם או PID, גם כשהוא תקוע ולא מגיב. /f כופה סגירה מיידית.","taskkill /im notepad.exe /f\ntaskkill /pid 1234 /f","תוכנה קפואה שלא נסגרת, תהליך שתופס פורט או קובץ, ניקוי לפני התקנה.","/im שם — לפי שם תוכנית | /pid מספר — לפי מזהה | /f — כפייה | /t — כולל תהליכי־בנים","ed"],
-["sc","ניהול שירותי Windows","שולטת בשירותים: מצב, הפעלה, עצירה, שינוי מצב הפעלה (אוטומטי/ידני/מושבת), יצירה ומחיקה. דורשת מנהל לרוב הפעולות.","sc query spooler\nsc stop spooler\nsc config spooler start= auto","כששירות הדפסה תקוע, כשצריך להפעיל שירות מרחוק, או להשבית שירות בעייתי. שימו לב לרווח אחרי start= — חובה!","query שם — מצב שירות | start / stop שם — הפעלה/עצירה | config שם start= auto|demand|disabled — מצב הפעלה | qc שם — הגדרות השירות | delete שם — מחיקת שירות (זהירות)","a"],
+["sc","ניהול שירותי Windows","שולטת בשירותים: מצב, הפעלה, עצירה, שינוי מצב הפעלה (אוטומטי/ידני/מושבת), יצירה ומחיקה. דורשת מנהל לרוב הפעולות.","sc query spooler\nsc stop spooler\nsc config spooler start= auto","כששירות הדפסה תקוע, כשצריך להפעיל שירות מרחוק, או להשבית שירות בעייתי. שימו לב לרווח אחרי start= — חובה!","sc query שם — מצב שירות | sc start / sc stop שם — הפעלה/עצירה | sc config שם start= auto — הפעלה אוטומטית (demand = ידני, disabled = מושבת; שימו לב לרווח אחרי =) | sc qc שם — הגדרות השירות | sc delete שם — מחיקת שירות (זהירות)","a"],
 ["shutdown","כיבוי, אתחול והתנתקות","מכבה, מאתחלת או מנתקת את המחשב — מקומית או מרחוק, מיידית או עם השהיה והודעה למשתמשים.","shutdown /r /t 0\nshutdown /s /t 60 /c \"תחזוקה\"","אתחול מהיר אחרי עדכון, כיבוי מתוזמן, אתחול מחשב מרוחק ברשת.","/r — אתחול | /s — כיבוי | /l — התנתקות | /t שניות — השהיה | /a — ביטול כיבוי מתוזמן | /f — כפיית סגירת תוכניות | /m \\\\מחשב — מחשב מרוחק","ed"],
 ["whoami","באיזה משתמש אני מחובר","מציגה את שם המשתמש והדומיין הנוכחיים, ועם דגלים גם קבוצות והרשאות.","whoami\nwhoami /groups","לוודא זהות לפני פעולה רגישה, לבדוק חברות בקבוצת מנהלים, בתמיכה מרחוק.","/groups — קבוצות המשתמש | /priv — הרשאות | /all — הכול","e"],
 ["runas","הרצת תוכנית כמשתמש אחר","מריצה תוכנית תחת חשבון אחר, למשל מנהל מקומי, בלי להתנתק מהמשתמש הנוכחי.","runas /user:Administrator cmd","כשמשתמש רגיל צריך לבצע פעולת מנהל אחת, או לבדוק איך תוכנה מתנהגת תחת חשבון אחר.","/user:שם — המשתמש | /savecred — שמירת סיסמה לפעמים הבאות (זהירות אבטחה)",""],
@@ -355,7 +442,7 @@ add("windows","CMD","דיסק, תיקון ואבחון",[
 ["sfc","בדיקת קבצי מערכת מוגנים","System File Checker סורקת קבצי מערכת של Windows ומחליפה קבצים פגומים או חסרים בעותקים תקינים מהמטמון.","sfc /scannow","אחרי עדכון כושל, וירוס, או כשפונקציות מערכת מתנהגות מוזר. מריצים כמנהל, לוקח 10–20 דקות.","/scannow — סריקה ותיקון מלאים | /verifyonly — בדיקה בלבד","ea"],
 ["DISM","תיקון תמונת המערכת של Windows","מתקנת את מאגר הרכיבים שממנו sfc לוקחת קבצים. כש־sfc נכשל — DISM היא הצעד הבא, ואז מריצים sfc שוב.","DISM /Online /Cleanup-Image /RestoreHealth","עדכוני Windows נכשלים, sfc מדווח על קבצים שלא תוקנו, תכונות מערכת לא מותקנות.","/CheckHealth — בדיקה מהירה | /ScanHealth — סריקה מעמיקה | /RestoreHealth — תיקון (מוריד קבצים מ־Windows Update)","ea"],
 ["defrag","איחוי ואופטימיזציית דיסק","מאחה דיסק מכני (HDD) לביצועים, ומבצעת TRIM ל־SSD. ב־Windows מודרני זה רץ אוטומטית, אבל אפשר ידנית.","defrag C: /O\ndefrag C: /A","דיסק מכני איטי, או בדיקת מצב איחוי לפני החלטה על שדרוג ל־SSD.","/A — ניתוח בלבד | /O — אופטימיזציה מתאימה לסוג הדיסק | /U /V — התקדמות ופירוט","a"],
-["diskpart","ניהול מחיצות ודיסקים","כלי אינטראקטיבי חזק לניהול דיסקים: רשימה, יצירת/מחיקת מחיצות, הקצאת אותיות, ניקוי דיסק. טעות כאן מוחקת דיסק שלם — זהירות מרבית.","diskpart\nlist disk\nselect disk 1\nlist partition","כשדיסק חדש לא מופיע, כשצריך לנקות דיסק־און־קי שמסרב להתפרמט, או להרחיב מחיצה.","list disk / list volume — מה קיים | select disk N — בחירת דיסק | clean — מחיקת כל המחיצות בדיסק הנבחר! | assign letter=E — הקצאת אות | exit — יציאה","ad"],
+["diskpart","ניהול מחיצות ודיסקים","כלי אינטראקטיבי חזק לניהול דיסקים: רשימה, יצירת/מחיקת מחיצות, הקצאת אותיות, ניקוי דיסק. טעות כאן מוחקת דיסק שלם — זהירות מרבית.","diskpart\nlist disk\nselect disk 1\nlist partition","כשדיסק חדש לא מופיע, כשצריך לנקות דיסק־און־קי שמסרב להתפרמט, או להרחיב מחיצה.","list disk / list volume — מה קיים | select disk N — בחירת דיסק | clean — מחיקת כל המחיצות בדיסק הנבחר! | assign letter=E — הקצאת אות | exit — יציאה","ads"],
 ["format","פרמוט כונן","מפרמטת מחיצה למערכת קבצים (NTFS/FAT32/exFAT). מוחקת את כל התוכן.","format E: /fs:NTFS /q /v:Backup","הכנת דיסק חיצוני או דיסק־און־קי, מעבר מ־FAT32 ל־NTFS לקבצים גדולים מ־4GB.","/fs:NTFS — סוג מערכת קבצים | /q — פרמוט מהיר | /v:שם — תווית כונן","ad"],
 ["label / vol","שם ותווית כונן","vol מציגה את שם הכונן ומספר הסידורי; label משנה את השם.","vol C:\nlabel E: BackupDrive","זיהוי כוננים, מתן שם ברור לדיסק גיבוי.","vol אות: — הצגה | label אות: שם — שינוי",""],
 ["fsutil","כלי מערכת קבצים מתקדם","אוסף כלי NTFS: בדיקת ״דגל מלוכלך״ של כונן, יצירת קובץ בגודל מדויק, מידע על נפח, ניהול קישורים קשיחים.","fsutil dirty query C:\nfsutil file createnew test.bin 104857600","כש־chkdsk רץ בכל אתחול — בודקים אם הכונן מסומן dirty. גם לבדיקות מהירות כתיבה עם קובץ מבחן.","dirty query — האם הכונן מסומן לבדיקה | volume diskfree C: — מקום פנוי | file createnew — יצירת קובץ בגודל נתון","a"],
@@ -387,7 +474,7 @@ add("windows","PowerShell","PowerShell — יסודות",[
 ["Get-Help","עזרה מלאה לכל פקודה","מציגה תיעוד, תחביר ודוגמאות לכל פקודת PowerShell. עם -Examples מקבלים דוגמאות שימוש מוכנות — הדרך המהירה ללמוד פקודה חדשה.","Get-Help Test-NetConnection -Examples\nUpdate-Help","לפני שימוש בפקודה לא מוכרת, או כששוכחים פרמטר. Update-Help מורידה את התיעוד העדכני (פעם אחת, כמנהל).","-Examples — דוגמאות | -Detailed — פירוט מלא | -Online — פתיחה בדפדפן","e"],
 ["Get-Command","חיפוש פקודות קיימות","מחפשת פקודות לפי שם או דפוס. לא זוכרים איך קוראים לפקודה? חפשו חלק מהשם עם כוכביות.","Get-Command *net*\nGet-Command -Verb Get -Noun *Service*","גילוי פקודות חדשות, בדיקה אם מודול מותקן, מציאת הפקודה הנכונה למשימה.","*מילה* — חיפוש חלקי | -Verb / -Noun — לפי פעולה או שם","e"],
 ["Get-ChildItem (ls / dir)","רשימת קבצים ותיקיות","המקבילה של dir, אבל מחזירה אובייקטים שאפשר לסנן, למיין ולהעביר בצינור. הכינויים ls ו־dir עובדים גם הם.","Get-ChildItem C:\\Users -Recurse -Filter *.log\nls | Sort-Object Length -Descending","חיפוש קבצים גדולים, רשימת קבצים לפי סוג או תאריך, בסיס לכל סקריפט קבצים.","-Recurse — תת־תיקיות | -Filter *.log — סינון סוג | -Force — כולל מוסתרים | -File / -Directory — רק קבצים/תיקיות","e"],
-["Set-Location (cd)","מעבר תיקייה","כמו cd ב־CMD, עם תמיכה בהשלמת Tab מצוינת ובנתיבי רישום (HKLM:) כמו תיקיות.","cd C:\\Users\\$env:USERNAME\\Documents\ncd HKLM:\\SOFTWARE","ניווט ב־PowerShell, כולל כניסה לרישום כאילו היה תיקייה.","cd .. / cd \\ — כמו CMD | cd - — חזרה למיקום הקודם","e"],
+["Set-Location (cd)","מעבר תיקייה","כמו cd ב־CMD, עם תמיכה בהשלמת Tab מצוינת ובנתיבי רישום (HKLM:) כמו תיקיות.","cd C:\\Users\\$env:USERNAME\\Documents\ncd HKLM:\\SOFTWARE","ניווט ב־PowerShell, כולל כניסה לרישום כאילו היה תיקייה.","cd .. / cd \\ — כמו CMD | cd - — חזרה למיקום הקודם","es"],
 ["Get-Content (cat / type)","קריאת תוכן קובץ","קוראת קובץ טקסט שורה־שורה. עם -Tail עוקבת אחרי לוג חי כמו tail -f בלינוקס.","Get-Content app.log -Tail 50 -Wait\ncat C:\\Windows\\System32\\drivers\\etc\\hosts","מעקב חי אחרי לוג בזמן תקלה, קריאת קבצי הגדרות, שליפת שורות אחרונות.","-Tail 50 — 50 שורות אחרונות | -Wait — מעקב חי | -Raw — כל הקובץ כמחרוזת אחת","e"],
 ["Set-Content / Add-Content","כתיבה והוספה לקובץ","Set-Content כותבת קובץ חדש/דורסת; Add-Content מוסיפה לסוף. מקבילות ל־> ו־>> אבל עם שליטה בקידוד.","\"hello\" | Set-Content file.txt\nAdd-Content log.txt \"$(Get-Date) started\"","יצירת קבצי הגדרות וסקריפטים, כתיבת לוגים מתוך סקריפט.","-Encoding UTF8 — קידוד (חשוב לעברית!) | -NoNewline — בלי שורה חדשה",""],
 ["New-Item / Remove-Item","יצירה ומחיקה","New-Item יוצרת קובץ או תיקייה; Remove-Item מוחקת — רקורסיבית עם -Recurse, בכוח עם -Force. מחיקה בלי סל מחזור.","New-Item -ItemType Directory C:\\Backup\nRemove-Item C:\\Temp\\* -Recurse -Force","הכנת תיקיות בסקריפט, ניקוי קבצים זמניים. זהירות עם כוכביות ו־-Recurse.","-ItemType Directory/File — סוג | -Recurse — הכול בפנים | -Force — כולל מוסתרים/קריאה־בלבד | -WhatIf — תצוגה מקדימה בלי לבצע!","ed"],
@@ -415,12 +502,12 @@ add("windows","PowerShell","PowerShell — רשת ומערכת",[
 ["Get-NetRoute","טבלת ניתוב","מציגה נתיבים עם מדד (Metric) וכרטיס. שימושית עם VPN וכמה כרטיסי רשת.","Get-NetRoute -AddressFamily IPv4 | Sort-Object RouteMetric","הבנה לאן תעבורה יוצאת כשיש VPN + רשת מקומית, אבחון Gateway שגוי.","-AddressFamily IPv4 — סינון | New-NetRoute — הוספת נתיב (מנהל)",""],
 ["Invoke-WebRequest / Invoke-RestMethod","בקשות HTTP ו־API","Invoke-WebRequest מורידה דף עם כותרות וסטטוס; Invoke-RestMethod קוראת API ומחזירה אובייקט מוכן לעבודה. מקבילות curl משוכללות.","Invoke-WebRequest https://example.com -UseBasicParsing\nInvoke-RestMethod https://api.example.com/users","בדיקת אתר/API מהטרמינל, הורדת קובץ, אוטומציה מול שירותי ענן.","-OutFile קובץ — שמירה לדיסק | -Method Post -Body — שליחת נתונים | -Headers — כותרות מותאמות","e"],
 ["Get-Process / Stop-Process","תהליכים: הצגה וסגירה","Get-Process מציגה תהליכים עם מעבד וזיכרון; Stop-Process סוגרת. שילוב עם Sort-Object נותן את הכבדים ביותר מיד.","Get-Process | Sort-Object CPU -Descending | Select-Object -First 10\nStop-Process -Name notepad -Force","מחשב איטי — מי טוחן מעבד? תוכנה תקועה — סוגרים בכוח.","-Name — לפי שם | -Id — לפי PID | -Force — כפייה","ed"],
-["Get-Service / Restart-Service","ניהול שירותים","הצגת שירותים ומצבם, הפעלה, עצירה ואתחול — כולל שירותים תקועים שצריך לאתחל.","Get-Service | Where-Object Status -eq Running\nRestart-Service Spooler -Force","שירות הדפסה/עדכונים תקוע, בדיקה אילו שירותים אמורים לרוץ ולא רצים.","Start-Service / Stop-Service / Restart-Service | -Force — כולל תלויים | Set-Service -StartupType Automatic — מצב הפעלה","ea"],
+["Get-Service / Restart-Service","ניהול שירותים","הצגת שירותים ומצבם, הפעלה, עצירה ואתחול — כולל שירותים תקועים שצריך לאתחל.","Get-Service | Where-Object Status -eq Running\nRestart-Service Spooler -Force","שירות הדפסה/עדכונים תקוע, בדיקה אילו שירותים אמורים לרוץ ולא רצים.","Start-Service / Stop-Service — הפעלה ועצירה של שירות | -Force — כולל תלויים | Set-Service -StartupType Automatic — מצב הפעלה","ea"],
 ["Get-WinEvent","קריאת יומני אירועים","שולפת אירועים מיומני Windows עם סינון לפי זמן, חומרה ומזהה — בלי לפתוח את מציג האירועים.","Get-WinEvent -LogName System -MaxEvents 20\nGet-WinEvent -FilterHashtable @{LogName='System'; Level=2; StartTime=(Get-Date).AddDays(-1)}","״מה קרה אתמול בלילה?״ — שגיאות מערכת אחרונות, כיבויים לא צפויים, כשל שירותים.","-MaxEvents N — כמות | Level=2 — רק שגיאות | -FilterHashtable — סינון מתקדם","e"],
 ["Get-ComputerInfo","מפרט מחשב מלא","גרסת Windows, חומרה, BIOS, דומיין, זמן אתחול אחרון — הכול באובייקט אחד שאפשר לסנן.","Get-ComputerInfo | Select-Object WindowsProductName, OsBuildNumber, CsTotalPhysicalMemory","מפרט מהיר לתמיכה, בדיקת גרסה ובנייה מדויקת.","Select-Object — בחירת שדות | OsUptime — זמן מאז אתחול",""],
 ["Get-CimInstance","מידע חומרה ומערכת (WMI מודרני)","המחליפה של wmic שהוצאה משימוש: שולפת מידע על מעבד, דיסקים, לוח אם, תוכנות מותקנות ועוד.","Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores\nGet-CimInstance Win32_LogicalDisk | Select-Object DeviceID, Size, FreeSpace","מפרט חומרה מדויק, מקום פנוי בדיסקים, מספר סידורי של מחשב.","Win32_ComputerSystem — מחשב | Win32_BIOS — BIOS וסידורי | Win32_Product — תוכנות (איטי!)",""],
 ["Get-Disk / Get-Volume / Get-PSDrive","דיסקים, מחיצות ומקום פנוי","Get-Disk מציגה דיסקים פיזיים ובריאותם, Get-Volume מחיצות, Get-PSDrive מקום פנוי בכל כונן.","Get-PSDrive -PSProvider FileSystem\nGet-Disk | Select-Object Number, FriendlyName, HealthStatus, Size","״הדיסק מלא״ — איפה ומה תופס, בריאות SSD, זיהוי דיסק חדש.","HealthStatus — תקין/אזהרה | Get-Volume — אותיות ומערכות קבצים","e"],
-["Get-LocalUser / New-LocalUser","משתמשים מקומיים","רשימת חשבונות מקומיים, יצירת משתמש, איפוס סיסמה והוספה לקבוצת מנהלים — בצורה נקייה מ־net user.","Get-LocalUser\nNew-LocalUser -Name Tech -Password (Read-Host -AsSecureString)\nAdd-LocalGroupMember -Group Administrators -Member Tech","יצירת חשבון טכנאי, בדיקת חשבונות קיימים ומושבתים, ניהול הרשאות מקומי.","Enable-LocalUser / Disable-LocalUser | Set-LocalUser -Password — איפוס","a"],
+["Get-LocalUser / New-LocalUser","משתמשים מקומיים","רשימת חשבונות מקומיים, יצירת משתמש, איפוס סיסמה והוספה לקבוצת מנהלים — בצורה נקייה מ־net user.","Get-LocalUser\nNew-LocalUser -Name Tech -Password (Read-Host -AsSecureString)\nAdd-LocalGroupMember -Group Administrators -Member Tech","יצירת חשבון טכנאי, בדיקת חשבונות קיימים ומושבתים, ניהול הרשאות מקומי.","Enable-LocalUser / Disable-LocalUser — הפעלה והשבתת משתמש | Set-LocalUser -Password — איפוס","a"],
 ["Get-HotFix","עדכוני Windows מותקנים","רשימת עדכוני האבטחה והתיקונים שהותקנו, עם תאריכים — לבדיקה אם עדכון מסוים כבר בפנים.","Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10","לוודא שעדכון אבטחה הותקן, לבדוק מה השתנה לפני שהתקלה התחילה.","-Id KBxxxx — עדכון ספציפי",""],
 ["Get-FileHash","גיבוב קובץ (SHA256)","מחשבת טביעת אצבע דיגיטלית של קובץ לאימות שלמות והשוואה לערך רשמי.","Get-FileHash file.iso -Algorithm SHA256","אימות קובץ התקנה שהורד, בדיקה ששני קבצים זהים.","-Algorithm MD5/SHA1/SHA256",""],
 ["Compress-Archive / Expand-Archive","דחיסת ZIP ופתיחתה","יצירת קובץ ZIP מתיקייה ופתיחת ZIP — מובנה, בלי WinRAR.","Compress-Archive C:\\Logs\\* logs.zip\nExpand-Archive logs.zip C:\\Logs\\Extracted","אריזת לוגים לשליחה לתמיכה, פתיחת קובץ שהתקבל.","-Update — עדכון ZIP קיים | -Force — דריסה","e"],
@@ -453,7 +540,7 @@ add("linux","Linux","רשת ואינטרנט",[
 ]);
 add("linux","Linux","קבצים ותיקיות",[
 ["ls","הצגת תוכן תיקייה","הפקודה הראשונה בלינוקס: רשימת קבצים ותיקיות. עם -la רואים הכול — מוסתרים, הרשאות, בעלים וגודל.","ls -la\nls -lh /var/log","מה יש כאן, מי הבעלים, מה ההרשאות, מה הגודל — לפני כל פעולה על קבצים.","-l — תצוגה מפורטת | -a — כולל מוסתרים (נקודה בהתחלה) | -h — גדלים קריאים (KB/MB) | -t — מיון לפי זמן | -S — מיון לפי גודל | ls -ltr — ישן לחדש, נוח ללוגים","e"],
-["cd / pwd","ניווט ומיקום נוכחי","cd עוברת תיקייה, pwd מדפיסה איפה אנחנו. cd לבד חוזרת הביתה, cd - חוזרת למיקום הקודם.","cd /var/log\npwd\ncd ~","ניווט במערכת הקבצים. ~ הוא תיקיית הבית, .. רמה למעלה, / שורש המערכת.","cd ~ — הביתה | cd - — מיקום קודם | cd .. — למעלה | נתיב מוחלט מתחיל ב־/ , יחסי לא","e"],
+["cd / pwd","ניווט ומיקום נוכחי","cd עוברת תיקייה, pwd מדפיסה איפה אנחנו. cd לבד חוזרת הביתה, cd - חוזרת למיקום הקודם.","cd /var/log\npwd\ncd ~","ניווט במערכת הקבצים. ~ הוא תיקיית הבית, .. רמה למעלה, / שורש המערכת.","cd ~ — הביתה | cd - — מיקום קודם | cd .. — למעלה | נתיב מוחלט מתחיל ב־/ , יחסי לא","es"],
 ["mkdir","יצירת תיקיות","יוצרת תיקייה, ועם -p שרשרת שלמה בבת אחת בלי שגיאה אם חלק קיים.","mkdir -p /data/backup/2026","הכנת מבנה תיקיות, גם בסקריפטים.","-p — שרשרת + בלי שגיאה אם קיים | -m 755 — עם הרשאות מוגדרות","e"],
 ["touch","יצירת קובץ ריק / עדכון זמן","יוצרת קובץ ריק אם לא קיים, או מעדכנת את זמן השינוי של קובץ קיים בלי לגעת בתוכן.","touch newfile.txt","יצירת קובץ הגדרות לפני עריכה, הפעלת תהליכים שמחכים לקובץ דגל.","touch קובץ — יצירה/עדכון זמן","e"],
 ["cp","העתקת קבצים ותיקיות","מעתיקה קבצים; לתיקייה צריך -r. עם -a שומרת הרשאות, בעלים ותאריכים — לגיבוי נאמן.","cp file.txt /backup/\ncp -a /etc/nginx /backup/nginx-backup","גיבוי קובץ הגדרות לפני שינוי (הרגל חובה!), שכפול תיקייה.","-r — תיקייה רקורסיבית | -a — שימור הכול | -i — שאלה לפני דריסה | -v — הצגת מה מועתק | cp file{,.bak} — גיבוי מהיר באותה תיקייה","e"],
@@ -553,6 +640,483 @@ add("linux","Linux","חבילות, דיסק ותחזוקה",[
 ["exit / logout","סיום הפעלה","סוגרת את המעטפת/חיבור ה־SSH. ב־tmux/screen זה סוגר חלון, לא את ההפעלה.","exit","סיום עבודה בשרת.","Ctrl+D — סיום מהיר",""]
 ]);
 
+/* ================= CISCO IOS ================= */
+add("cisco","IOS","בדיקות ומידע (show)",[
+["show version","גרסת IOS, דגם וזמן פעולה","הפקודה הראשונה בכל בדיקת ציוד Cisco: דגם המכשיר, גרסת IOS, כמות זיכרון, מספר סידורי וכמה זמן המכשיר עובד בלי אתחול (uptime).","show version","כשמגיעים למתג/נתב לא מוכר, לפני שדרוג IOS, וכשלקוח מדווח על אתחולים — uptime קצר מספר את הסיפור.","show version | include uptime — רק זמן הפעולה | show version | include IOS — רק הגרסה","e"],
+["show running-config","ההגדרות הפעילות כרגע","מציגה את כל ההגדרות שרצות כרגע בזיכרון (RAM). כל שינוי שעושים נכנס לכאן מיד — אבל נמחק באתחול אם לא שומרים ל־startup-config.","show running-config","לבדוק מה מוגדר בפועל, לחפש הגדרה ספציפית עם include/section, ולתעד לפני שינוי.","show running-config | include hostname — חיפוש שורה | show running-config interface Gi0/1 — רק ממשק אחד | show running-config | section router — רק קטע הניתוב","ea"],
+["show startup-config","ההגדרות השמורות לאתחול הבא","מציגה את ההגדרות ששמורות ב־NVRAM ויטענו באתחול הבא. השוואה מול running-config מגלה שינויים שלא נשמרו.","show startup-config","אחרי שינוי הגדרות — לוודא שנשמר. אם startup ריק, המכשיר יעלה בלי הגדרות אחרי הפסקת חשמל.","show startup-config | include hostname — בדיקה מהירה","a"],
+["show ip interface brief","מצב כל הממשקים וכתובות IP","טבלה קצרה וברורה: כל ממשק, כתובת IP שלו, והאם הוא up/down בשתי שכבות (Status ו־Protocol). הפקודה הכי שימושית לאבחון מהיר.","show ip interface brief","כשפורט או חיבור לא עובד: רואים מיד אם הממשק כבוי (administratively down), בלי כבל (down/down) או תקין (up/up).","show ip interface brief | exclude unassigned — רק ממשקים עם IP","e"],
+["show interfaces status","מצב פורטי המתג ו־VLAN","במתגים: כל פורט, האם מחובר (connected/notconnect/disabled), באיזה VLAN, מהירות ודופלקס. תמונת מצב של כל הפורטים במבט אחד.","show interfaces status","כשמחשב לא מקבל רשת: בודקים אם הפורט connected, באיזה VLAN הוא, והאם המהירות תקינה (1000 ולא 100).","show interfaces status | include connected — רק פורטים מחוברים","e"],
+["show interfaces","פרטים ושגיאות של ממשק","פרטי ממשק מלאים: מהירות, דופלקס, חבילות, ושגיאות (CRC, input errors, collisions). שגיאות CRC עולות = כבל פגום או בעיית דופלקס.","show interfaces GigabitEthernet0/1","כשחיבור איטי או מתנתק: בודקים שגיאות CRC ו־input errors. מונה שעולה מצביע על כבל או פורט בעייתי.","show interfaces Gi0/1 | include error — רק שורות שגיאה | clear counters Gi0/1 — איפוס מונים לפני בדיקה","e"],
+["show vlan brief","רשימת VLAN ופורטים","מציגה את כל ה־VLANs במתג ואילו פורטים שייכים לכל אחד. בודקים שפורט נמצא ב־VLAN הנכון.","show vlan brief","כשמחשב לא מגיע לרשת שלו או קיבל IP מרשת אחרת — לרוב הפורט ב־VLAN הלא נכון.","show vlan id 10 — פרטי VLAN ספציפי","e"],
+["show mac address-table","טבלת כתובות MAC","מציגה איזו כתובת MAC נלמדה על איזה פורט ובאיזה VLAN. כך מוצאים פיזית לאן מחובר מכשיר לפי ה־MAC שלו.","show mac address-table\nshow mac address-table address aabb.ccdd.eeff","לאתר מכשיר ברשת: יודעים MAC ממחשב/מדפסת ומחפשים על איזה פורט במתג הוא יושב.","show mac address-table interface Gi0/1 — מה מחובר לפורט | show mac address-table vlan 10 — לפי VLAN | clear mac address-table dynamic — ניקוי הטבלה","e"],
+["show ip route","טבלת הניתוב של הנתב/מתג L3","מציגה את כל הנתיבים: רשתות מחוברות (C), סטטיות (S), OSPF ‏(O) וברירת מחדל (S*). כך רואים לאן התעבורה תישלח.","show ip route","כשאין גישה לרשת מרוחקת או לאינטרנט: בודקים שיש נתיב ברירת מחדל ושהרשת היעד קיימת בטבלה.","show ip route 10.0.0.0 — נתיב לרשת ספציפית | show ip route | include 0.0.0.0 — נתיב ברירת מחדל","e"],
+["show arp","טבלת ARP — IP מול MAC","מציגה מיפוי כתובות IP לכתובות MAC שהמכשיר מכיר, עם הממשק שדרכו הגיעו. עוזרת לזהות כפילות IP ומכשירים.","show arp","כשכתובת IP לא עונה או יש חשד לכפילות: רואים איזה MAC עונה ל־IP ומאיזה ממשק.","show arp | include 192.168.1.50 — חיפוש IP ספציפי | clear arp-cache — ניקוי הטבלה",""],
+["show spanning-tree","מצב Spanning Tree ומניעת לולאות","מציגה את שורש ה־STP (Root Bridge), תפקיד כל פורט (Root/Designated/Blocked) ומצבו. פורט Blocked מעיד על לולאה שזוהתה.","show spanning-tree\nshow spanning-tree vlan 10","כשרשת קופאת או פורט לא מעביר תעבורה: בודקים אם STP חסם אותו בגלל לולאה (כבל מחובר פעמיים).","show spanning-tree summary — סיכום | show spanning-tree detail — פרטי שינויים (TCN)",""],
+["show etherchannel summary","מצב חיבור פורטים (Port-Channel)","מציגה קבוצות EtherChannel: אילו פורטים חברים, האם הקבוצה פעילה (SU) ואילו פורטים נפלו מהקבוצה (D/suspended).","show etherchannel summary","כשקישור בין מתגים איטי או נפל חלקית: בודקים שכל פורטי הקבוצה פעילים (P) ולא מושעים.","show etherchannel 1 detail — פרטי קבוצה",""],
+["show cdp neighbors","שכני Cisco המחוברים ישירות","פרוטוקול CDP מגלה מכשירי Cisco שכנים: שם, פורט מקומי, דגם ופורט מרוחק. מפת החיבורים הפיזית בלי לעקוב אחרי כבלים.","show cdp neighbors\nshow cdp neighbors detail","לתעד טופולוגיה, למצוא לאיזה מתג/פורט מחובר המכשיר, ולגלות כתובת IP של שכן.","show cdp neighbors detail — כולל IP וגרסת IOS של השכן","e"],
+["show lldp neighbors","שכנים בפרוטוקול LLDP","כמו CDP אבל תקן פתוח שעובד גם עם ציוד לא־Cisco (טלפוני IP, מתגים אחרים, שרתים).","show lldp neighbors\nshow lldp neighbors detail","כשמחובר ציוד שאינו Cisco ורוצים לזהות אותו ואת הפורט שלו. דורש lldp run מופעל.","lldp run — הפעלת LLDP (במצב config)",""],
+["show logging","יומן אירועי המכשיר","מציגה את ה־log המקומי: עליית/נפילת פורטים, שגיאות, התחברויות ושינויי הגדרות עם חותמת זמן. ההיסטוריה של מה קרה במכשיר.","show logging","כשפורט מתנתק לסירוגין או המכשיר אותחל: מחפשים ב־log את האירועים והזמן שלהם.","show logging | include Gi0/1 — אירועי פורט | show logging | include %LINK — שינויי מצב קישור","e"],
+["show processes cpu","עומס מעבד של המכשיר","אחוזי ניצול CPU בחמש שניות/דקה/חמש דקות והתהליכים הכבדים. CPU גבוה קבוע = עומס, לולאה או תקלה.","show processes cpu sorted","כשהמכשיר איטי או לא מגיב ל־CLI: בודקים עומס ואיזה תהליך אוכל אותו.","show processes cpu history — גרף היסטורי | show processes memory — ניצול זיכרון",""],
+["show flash:","קבצים בזיכרון הפלאש","רשימת הקבצים ב־flash: קבצי IOS, גיבויי הגדרות, וכמה מקום פנוי. בודקים לפני שדרוג או העתקת קובץ.","show flash:\ndir flash:","לפני שדרוג IOS: לוודא שיש מקום לקובץ החדש ומה שם הקובץ הנוכחי.","dir — אותו דבר | delete flash:קובץ — מחיקת קובץ ישן (זהירות)",""],
+["show inventory","מספרים סידוריים של החומרה","מציגה דגם ומספר סידורי של השלדה והמודולים. נדרש לפתיחת קריאת שירות ולרישום מלאי.","show inventory","כשצריך מספר סידורי לתמיכה/אחריות בלי לגשת פיזית למכשיר.","show inventory | include SN — רק מספרים סידוריים",""],
+["show users","מי מחובר למכשיר כרגע","מציגה הפעלות CLI פעילות: קו (console/vty), כתובת מקור וזמן חוסר פעילות. רואים אם מישהו אחר מחובר.","show users","לפני שינוי הגדרות — לוודא שאין טכנאי אחר באמצע עבודה על אותו מכשיר.","clear line vty 0 — ניתוק הפעלה תקועה",""],
+["show clock","שעון המכשיר","מציגה תאריך ושעה של המכשיר. שעון שגוי משבש לוגים, תעודות ו־NTP.","show clock","כשחותמות הזמן בלוגים לא הגיוניות — בודקים שעון ומגדירים NTP.","show ntp status — מצב סנכרון NTP",""],
+]);
+add("cisco","IOS","חיבוריות ובדיקת רשת",[
+["ping","בדיקת חיבור מהמכשיר עצמו","שולחת ICMP מהמתג/נתב ליעד ומדווחת הצלחה באחוזים (!!!) וזמני תגובה. נקודה (.) = אין תשובה. אפשר לבחור כתובת מקור כדי לבדוק מ־VLAN ספציפי.","ping 192.168.1.1\nping 8.8.8.8 source vlan 10","לבדוק מהמכשיר עצמו אם ה־Gateway, שרת או אתר מגיבים — מבודד אם הבעיה במכשיר או במחשב הקצה.","ping כתובת repeat 100 — 100 חבילות | ping כתובת size 1500 — גודל חבילה (בדיקת MTU) | Ctrl+Shift+6 — עצירת פינג","e"],
+["traceroute","מעקב מסלול מהמכשיר","מציגה את התחנות בדרך ליעד מהמכשיר עצמו, עם זמני תגובה לכל תחנה.","traceroute 8.8.8.8","כשאין גישה החוצה: רואים באיזו תחנה המסלול נעצר — מקומי, ספק או מעבר.","traceroute כתובת numeric — בלי פתרון שמות","e"],
+["ssh / telnet (מהמכשיר)","חיבור למכשיר אחר מתוך ה־CLI","מהמכשיר עצמו אפשר להתחבר ב־SSH או Telnet למכשיר אחר ברשת — קפיצה ממתג למתג בלי לחזור למחשב. Telnet לא מוצפן, מעדיפים SSH.","ssh -l admin 192.168.1.2\ntelnet 192.168.1.3","כשיש גישה למכשיר אחד בלבד וצריך להגיע לשכן שלו, או לבדוק אם פורט ניהול פתוח.","Ctrl+Shift+6 ואז x — חזרה למכשיר המקורי בלי לנתק | show sessions — חיבורים פתוחים",""],
+["debug","אבחון חי של תהליכים (זהירות!)","מדפיסה אירועים בזמן אמת (למשל חבילות שנחסמות, משא ומתן DHCP). חזקה מאוד אבל עלולה להעמיס CPU ולהציף מסך — תמיד לכבות בסוף עם undebug all.","terminal monitor\ndebug ip dhcp server events\nundebug all","כשצריך לראות בדיוק מה קורה: למה לקוח לא מקבל IP, למה חבילה נחסמת. רק לזמן קצר ובזהירות.","undebug all — כיבוי כל ה־debug (חובה בסוף!) | no debug all — אותו דבר | terminal no monitor — הפסקת הצגה ב־SSH","ad"],
+]);
+add("cisco","IOS","הגדרות בסיס וממשקים",[
+["enable / configure terminal","כניסה למצב ניהול והגדרות","enable עובר ממצב משתמש (>) למצב privileged (#). configure terminal נכנס למצב הגדרות (config)# שבו משנים את המכשיר. exit/end חוזרים אחורה.","enable\nconfigure terminal","כל שינוי הגדרות מתחיל כאן. סימן ה־# בפרומפט אומר שיש הרשאות מלאות.","end — חזרה ישירה למצב # | exit — רמה אחת אחורה | ? — עזרה בכל מצב, מציגה פקודות אפשריות | Tab — השלמת פקודה","eas"],
+["hostname","שם המכשיר","קובעת את שם המכשיר שמופיע בפרומפט ובלוגים. שם ברור (SW-Floor2) חוסך בלבול כשיש הרבה מתגים.","configure terminal\nhostname SW-Floor2","בהתקנה ראשונית של כל מכשיר, ולסדר ברשת עם כמה מתגים.","no hostname — חזרה לשם ברירת מחדל (Switch/Router)","as"],
+["interface — כתובת IP והפעלה","הגדרת ממשק: IP, תיאור והפעלה","נכנסים לממשק, נותנים כתובת IP (בנתב או ב־SVI של מתג), תיאור, וחשוב: no shutdown כדי להפעיל — ממשקים בנתב כבויים כברירת מחדל.","configure terminal\ninterface GigabitEthernet0/0\nip address 192.168.1.1 255.255.255.0\ndescription LAN-Gateway\nno shutdown","הגדרת Gateway לרשת, כתובת ניהול למתג (interface vlan 1), או הפעלת פורט כבוי.","shutdown — כיבוי ממשק | no ip address — הסרת כתובת | speed 1000 / duplex full — קביעה ידנית (עדיף auto) | interface vlan 10 — ממשק ניהול/SVI של VLAN","eas"],
+["ip default-gateway","Gateway ברירת מחדל למתג","במתג L2: לאן המתג עצמו שולח תעבורה מחוץ לרשת שלו (לניהול, NTP, syslog). בלי זה אי אפשר להגיע למתג מרשת אחרת.","configure terminal\nip default-gateway 192.168.1.1","כשאי אפשר להתחבר למתג ב־SSH מרשת אחרת למרות שיש לו IP ניהול.","במתג L3 עם ip routing משתמשים ב־ip route 0.0.0.0 במקום","as"],
+["banner motd","הודעת פתיחה בהתחברות","מציגה הודעה לכל מי שמתחבר למכשיר — למשל אזהרה משפטית או שם האתר. הטקסט בין שני תווי #.","configure terminal\nbanner motd #Authorized access only#","באתרים שדורשים אזהרת גישה, או לזיהוי מהיר של המכשיר בכניסה.","no banner motd — הסרת ההודעה","as"],
+["ntp server / clock set","סנכרון שעון מול שרת זמן","מגדירה שרת NTP כדי ששעון המכשיר יהיה מדויק תמיד. clock set קובעת ידנית כשאין NTP. שעון מדויק קריטי ללוגים ולאבטחה.","configure terminal\nntp server 0.pool.ntp.org\nclock timezone IST 2","אחרי התקנה, וכשחותמות זמן בלוגים שגויות ומקשות על חקירת תקלה.","show ntp status — בדיקת סנכרון | clock set 10:15:00 28 Dec 2026 — קביעה ידנית (במצב #)","as"],
+["logging host","שליחת לוגים לשרת Syslog","שולחת את אירועי המכשיר לשרת syslog מרכזי, כך שהלוג נשמר גם אם המכשיר אותחל או נפל.","configure terminal\nlogging host 192.168.1.100\nlogging trap informational","בכל רשת מסודרת: לוג מרכזי לחקירת תקלות ואבטחה.","logging buffered 64000 — גודל לוג מקומי | service timestamps log datetime msec — חותמת זמן מלאה","as"],
+]);
+add("cisco","IOS","VLAN ומיתוג",[
+["vlan — יצירת VLAN","יצירת רשת וירטואלית ומתן שם","יוצרת VLAN חדש במתג ונותנת לו שם מזהה. אחר כך משייכים אליו פורטים או מעבירים אותו ב־Trunk.","configure terminal\nvlan 10\nname Management\nvlan 20\nname Users","הפרדת רשתות: ניהול, משתמשים, מדפסות, אורחים — כל אחת ב־VLAN משלה.","no vlan 10 — מחיקת VLAN (פורטים יחזרו ל־VLAN 1) | show vlan brief — בדיקה","eas"],
+["switchport access vlan","שיוך פורט ל־VLAN","מגדירה פורט כ־access (למחשב/מדפסת) ומשייכת אותו ל־VLAN אחד. זו ההגדרה הנפוצה ביותר לפורטי קצה.","configure terminal\ninterface GigabitEthernet0/5\nswitchport mode access\nswitchport access vlan 20","חיבור מחשב לרשת המשתמשים, מדפסת לרשת מדפסות, וכדומה.","switchport access vlan 1 — החזרה לברירת מחדל | show interfaces Gi0/5 switchport — בדיקת הגדרת פורט","eas"],
+["switchport mode trunk","קישור Trunk בין מתגים","מגדירה פורט כ־trunk שמעביר כמה VLANs בין מתגים (או לנתב/שרת). allowed vlan מגבילה אילו VLANs עוברים.","configure terminal\ninterface GigabitEthernet0/24\nswitchport mode trunk\nswitchport trunk allowed vlan 10,20,30","חיבור מתג־מתג, מתג־נתב (Router on a Stick), או שרת עם כמה רשתות.","switchport trunk native vlan 99 — VLAN מקורי | show interfaces trunk — בדיקת trunks פעילים","eas"],
+["spanning-tree portfast","הפעלה מהירה לפורט קצה","פורט access למחשב עובר מיד ל־forwarding בלי לחכות 30 שניות של STP. עם bpduguard: אם יחובר מתג לפורט, הוא ייכבה מיד — הגנה מלולאות.","configure terminal\ninterface GigabitEthernet0/5\nspanning-tree portfast\nspanning-tree bpduguard enable","כשמחשב מתעכב בקבלת IP בעלייה, וכהגנה מפני חיבור מתג לא מורשה לפורט משתמש.","spanning-tree portfast default — לכל פורטי access | show spanning-tree interface Gi0/5 — מצב הפורט","as"],
+["etherchannel — חיבור פורטים","איחוד כמה פורטים לקישור אחד","מאחדת 2-8 פורטים לקישור לוגי אחד (Port-Channel) לרוחב פס ויתירות. LACP (active) הוא התקן המומלץ; חייב הגדרה זהה בשני הצדדים.","configure terminal\ninterface range GigabitEthernet0/23-24\nchannel-group 1 mode active\ninterface Port-channel1\nswitchport mode trunk","קישור בין מתגים שצריך יותר מ־1Gbps או שרידות לנפילת כבל.","mode on — בלי משא ומתן (מסוכן אם הצד השני שונה) | show etherchannel summary — בדיקה","as"],
+]);
+add("cisco","IOS","ניתוב ו־DHCP",[
+["ip route — נתיב סטטי","ניתוב ידני לרשת מרוחקת","מוסיפה נתיב סטטי: לרשת X שולחים דרך Gateway Y. נתיב ברירת מחדל (0.0.0.0 0.0.0.0) שולח הכול החוצה — לרוב לספק/חומת אש.","configure terminal\nip route 0.0.0.0 0.0.0.0 192.168.1.254\nip route 10.10.0.0 255.255.0.0 192.168.1.2","כשאין פרוטוקול ניתוב דינמי, או לנתיב ברירת מחדל לאינטרנט.","no ip route ... — הסרת נתיב | ip routing — הפעלת ניתוב במתג L3 | show ip route static — רק סטטיים","eas"],
+["router ospf","פרוטוקול ניתוב דינמי OSPF","מפעילה OSPF: הנתבים מחליפים ביניהם מפת רשתות אוטומטית. network מגדירה אילו ממשקים משתתפים ובאיזה area.","configure terminal\nrouter ospf 1\nnetwork 192.168.1.0 0.0.0.255 area 0\nnetwork 10.0.0.0 0.0.255.255 area 0","ברשתות עם כמה נתבים/מתגי L3 שצריכים ללמוד נתיבים אוטומטית ולהתאושש מנפילת קישור.","show ip ospf neighbor — שכנים | show ip route ospf — נתיבים שנלמדו | passive-interface Gi0/1 — בלי HELLO ללקוחות","as"],
+["ip dhcp pool","שרת DHCP על הנתב/מתג","מגדירה מאגר כתובות DHCP: רשת, Gateway, DNS וזמן חכירה. excluded-address מוציאה כתובות קבועות מהמאגר.","configure terminal\nip dhcp excluded-address 192.168.1.1 192.168.1.20\nip dhcp pool LAN\nnetwork 192.168.1.0 255.255.255.0\ndefault-router 192.168.1.1\ndns-server 8.8.8.8","כשאין שרת DHCP ייעודי ורוצים שהנתב/מתג יחלק כתובות.","show ip dhcp binding — חכירות פעילות | show ip dhcp pool — מצב המאגר | lease 7 — חכירה ל־7 ימים","as"],
+["ip helper-address","העברת בקשות DHCP לשרת מרוחק","ב־VLAN בלי שרת DHCP מקומי: מעבירה בקשות DHCP (ו־broadcast נוספים) לשרת ברשת אחרת. מוגדרת על ממשק ה־SVI של ה־VLAN.","configure terminal\ninterface vlan 20\nip helper-address 192.168.1.100","כששרת DHCP אחד משרת כמה VLANs — בלי זה לקוחות ב־VLAN אחר לא יקבלו כתובת.","אפשר כמה helper-address לשרתים נוספים | debug ip dhcp server packet — בדיקה חיה","as"],
+["show ip dhcp binding","מי קיבל איזו כתובת DHCP","מציגה חכירות DHCP פעילות: כתובת IP, MAC, זמן תפוגה וסוג. מוצאים איזה מכשיר קיבל איזו כתובת.","show ip dhcp binding","לאתר מכשיר לפי IP, לבדוק אם המאגר התמלא, ולזהות מכשיר לא מוכר.","clear ip dhcp binding * — ניקוי כל החכירות (זהירות)","a"],
+]);
+add("cisco","IOS","אבטחה וגישה",[
+["enable secret","סיסמת מצב privileged","קובעת סיסמה לכניסה למצב # (enable). secret שומרת אותה מוצפנת ב־MD5, בניגוד ל־enable password הישנה והגלויה.","configure terminal\nenable secret Str0ngPass!","חובה בכל מכשיר: בלי זה כל מי שמחובר יכול לשנות הגדרות.","no enable secret — הסרה | service password-encryption — הצפנת שאר הסיסמאות בקובץ","eas"],
+["username — משתמש מקומי","יצירת משתמש ניהול עם הרשאות","יוצרת משתמש מקומי עם סיסמה ורמת הרשאה. privilege 15 = מנהל מלא. נדרש לכניסת SSH עם שם משתמש.","configure terminal\nusername admin privilege 15 secret Str0ngPass!","גישת SSH אישית לכל טכנאי במקום סיסמה משותפת אחת.","show running-config | include username — בדיקה | no username admin — מחיקה","as"],
+["line vty / console","הגדרת גישת ניהול מרחוק וקונסול","line vty 0 4 מגדירה חיבורי SSH/Telnet; line console 0 את חיבור הקונסול הפיזי. login local דורש שם משתמש, transport input ssh חוסם Telnet.","configure terminal\nline vty 0 4\nlogin local\ntransport input ssh\nline console 0\nlogin local","הקשחת גישה: רק SSH, רק משתמשים מוגדרים, וסגירת Telnet הלא מוצפן.","exec-timeout 10 0 — ניתוק אחרי 10 דקות חוסר פעילות | access-class 10 in — הגבלת כתובות מקור","eas"],
+["ip ssh — הפעלת SSH","הפעלת שרת SSH במכשיר","שלושה שלבים: שם דומיין, יצירת מפתח RSA, והפעלת SSH גרסה 2. בלי מפתח ה־SSH לא יעבוד.","configure terminal\nip domain-name example.local\ncrypto key generate rsa modulus 2048\nip ssh version 2","ניהול מאובטח מרחוק במקום Telnet. חובה בכל התקנה.","show ip ssh — מצב שרת SSH | show crypto key mypubkey rsa — המפתח","as"],
+["access-list — רשימת גישה ACL","סינון תעבורה לפי כתובות ופורטים","ACL מורחבת מסננת לפי מקור, יעד ופורט. סדר השורות חשוב: הראשונה שמתאימה קובעת, ובסוף יש deny משתמע להכול.","configure terminal\nip access-list extended BLOCK-GUEST\npermit tcp 192.168.20.0 0.0.0.255 any eq 80\npermit tcp 192.168.20.0 0.0.0.255 any eq 443\ndeny ip 192.168.20.0 0.0.0.255 192.168.1.0 0.0.0.255\npermit ip any any","חסימת רשת אורחים מהרשת הפנימית, הגבלת גישה לשרת, או סינון בסיסי בנתב.","show access-lists — רשימות ומוני התאמות | remark — הערה בתוך ACL | שימו לב: wildcard mask הפוכה ממסכת רשת","as"],
+["ip access-group","הצמדת ACL לממשק","מצמידה ACL לממשק בכיוון in (נכנס) או out (יוצא). בלי הצמדה ה־ACL לא עושה כלום.","configure terminal\ninterface vlan 20\nip access-group BLOCK-GUEST in","הפעלת סינון שהוגדר ב־ACL על התעבורה של VLAN/ממשק מסוים.","no ip access-group BLOCK-GUEST in — הסרה מהממשק","as"],
+["service password-encryption","הצפנת סיסמאות בקובץ ההגדרות","מצפינה סיסמאות גלויות ב־running-config (הצפנה חלשה Type 7, אבל עדיף מגלוי). enable secret ו־username secret מוצפנים ממילא.","configure terminal\nservice password-encryption","הקשחה בסיסית: מי שרואה את קובץ ההגדרות לא יראה סיסמאות בגלוי.","הצפנת Type 7 ניתנת לפיצוח בקלות — לא תחליף ל־secret","as"],
+]);
+add("cisco","IOS","שמירה, אתחול ותחזוקה",[
+["copy running-config startup-config","שמירת הגדרות לצמיתות","מעתיקה את ההגדרות הפעילות ל־NVRAM כדי שישרדו אתחול והפסקת חשמל. הצעד שהכי שוכחים — ואז כל השינויים נעלמים.","copy running-config startup-config","אחרי כל שינוי הגדרות שעובד. בלי זה, אתחול אחד מחזיר הכול אחורה.","write memory — קיצור ישן לאותו דבר | copy running-config tftp: — גיבוי לשרת TFTP","ea"],
+["copy tftp — גיבוי ושחזור קבצים","העתקת קבצים מ/אל שרת TFTP","מעתיקה הגדרות או קבצי IOS בין המכשיר לשרת TFTP. הדרך הקלאסית לגיבוי הגדרות ולשדרוג IOS.","copy running-config tftp:\ncopy tftp: flash:","גיבוי הגדרות לפני שינוי גדול, הורדת IOS חדש לשדרוג.","copy flash: tftp: — גיבוי קובץ IOS | verify /md5 flash:קובץ — בדיקת שלמות אחרי העתקה","a"],
+["reload","אתחול המכשיר","מאתחלת את המכשיר. אם יש שינויים שלא נשמרו, תישאל אם לשמור. אפשר לתזמן אתחול לשעה שקטה.","reload","אחרי שדרוג IOS, או כשהמכשיר תקוע. בזהירות: מנתק את כל המחוברים.","reload in 10 — אתחול בעוד 10 דקות | reload cancel — ביטול אתחול מתוזמן | reload at 02:00 — אתחול בשעה קבועה","ad"],
+["erase startup-config","מחיקת הגדרות שמורות","מוחקת את ה־startup-config; באתחול הבא המכשיר יעלה נקי כמו חדש. משמש להחזרת ציוד או התקנה מחדש.","erase startup-config\nreload","לפני החזרת מכשיר, מכירה, או בניית הגדרות מאפס. מוחק הכול — לגבות קודם!","write erase — אותו דבר | delete vlan.dat — מחיקת בסיס VLAN במתג (נדרש לאיפוס מלא)","ad"],
+["boot system","קביעת קובץ IOS לאתחול","קובעת מאיזה קובץ IOS המכשיר יעלה באתחול הבא. אחרי שדרוג מצביעים לקובץ החדש ושומרים.","configure terminal\nboot system flash:c2960x-universalk9-mz.152-7.E7.bin","שדרוג IOS: מעלים קובץ חדש, מצביעים אליו, שומרים ומאתחלים.","show boot — הגדרות אתחול נוכחיות | no boot system — חזרה לאיתור אוטומטי","as"],
+]);
+
+/* ================= CHECK POINT GAIA ================= */
+add("checkpoint","clish","clish — מידע ובדיקות",[
+["show version all","גרסת Gaia ומוצרי Check Point","מציגה גרסת מערכת ההפעלה Gaia, גרסת מוצרי Check Point (R81.20 וכדומה), מספר build וזמן פעולה. נקודת הפתיחה לכל בדיקה.","show version all","כשמגיעים לחומת אש לא מוכרת, לפני שדרוג, ולפתיחת קריאת תמיכה.","show version product — רק גרסת מוצר | show uptime — זמן פעולה","e"],
+["show hostname","שם חומת האש","מציגה את שם המכשיר (hostname) כפי שמוגדר ב־Gaia ומופיע בפרומפט.","show hostname","לוודא על איזו חומת אש עובדים, במיוחד כשיש כמה (ראשית/משנית בקלאסטר).","show hostname — הצגת השם הנוכחי | set hostname שם — שינוי שם (בכרטיס ההגדרות)",""],
+["show interface","מצב ממשקי רשת וכתובות","מציגה ממשקים, כתובות IP, מצב link ומהירות. עם שם ממשק מקבלים פירוט מלא כולל סטטיסטיקות.","show interface eth0\nshow interface all","כשאין תעבורה: בודקים שהממשק up, עם IP נכון ומהירות תקינה.","show interface eth0 link-state — רק מצב קישור","e"],
+["show route","טבלת הניתוב של Gaia","מציגה נתיבים: מחוברים, סטטיים ודינמיים, כולל נתיב ברירת מחדל. כך רואים לאן חומת האש שולחת תעבורה.","show route","כשאין גישה לרשת או לאינטרנט דרך חומת האש: בודקים שיש default route תקין.","show route static — רק סטטיים | show route destination 8.8.8.8 — נתיב ליעד ספציפי","e"],
+["show arp","טבלת ARP של חומת האש","מציגה מיפוי IP ל־MAC של שכנים שחומת האש מכירה, לפי ממשק.","show arp dynamic all","לזהות מכשיר ברשת, חשד לכפילות IP, או לוודא שה־Gateway נלמד.","show arp static all — רשומות סטטיות",""],
+["show configuration","כל הגדרות Gaia ב־clish","מדפיסה את כל הגדרות מערכת ההפעלה בפורמט פקודות clish — ממשקים, ניתוב, DNS, משתמשים. מצוין לגיבוי ותיעוד.","show configuration","לפני שינוי או שדרוג: שומרים פלט כגיבוי הגדרות מערכת. שימו לב: זה לא כולל את מדיניות האבטחה (rules) שב־SmartConsole.","show configuration interface — רק ממשקים | show configuration route — רק ניתוב","e"],
+["show asset all","פרטי חומרה ומספר סידורי","מציגה דגם המכשיר (למשל 6200), מספר סידורי, מעבד, זיכרון ודיסקים.","show asset all","לפתיחת קריאת תמיכה, בדיקת אחריות ומלאי.","show diag — אבחון חומרה",""],
+["show dns","שרתי DNS מוגדרים","מציגה שרתי DNS ראשוני/משני וסיומת חיפוש של חומת האש עצמה.","show dns","כשחומת האש לא פותרת שמות (עדכונים, NTP, שמות ב־rules).","set dns primary 8.8.8.8 — שינוי שרת ראשי",""],
+["show ntp","מצב סנכרון זמן","מציגה שרתי NTP ומצב הסנכרון. שעון מדויק קריטי ללוגים, תעודות ו־VPN.","show ntp","כשזמני הלוגים שגויים או חיבורי VPN נכשלים בגלל שעון.","show ntp servers — רשימת שרתים",""],
+["show ssh server","מצב שרת SSH","מציגה האם SSH פעיל ועל איזה פורט חומת האש מאזינה לניהול.","show ssh server","כשאי אפשר להתחבר ב־SSH: בודקים שהשירות פעיל ומה הפורט.","set ssh server on — הפעלה | set ssh server port 2222 — שינוי פורט",""],
+]);
+add("checkpoint","clish","clish — הגדרות",[
+["set hostname","קביעת שם חומת האש","משנה את שם המכשיר. השם מופיע בפרומפט ובלוגים; בקלאסטר חשוב שמות מבדילים (fw1/fw2).","set hostname fw1\nsave config","בהתקנה ראשונית ולסדר כשיש כמה חומות אש.","אחרי שינוי hostname כדאי לאתחל כדי שייקלט בכל השירותים","s"],
+["set interface — כתובת IP","הגדרת כתובת IP לממשק","קובעת כתובת IPv4 ומסכה (mask-length = CIDR) לממשק, ומפעילה אותו. זו הגדרת הרשת הבסיסית של חומת האש.","set interface eth1 ipv4-address 192.168.1.1 mask-length 24\nset interface eth1 state on\nsave config","הגדרת ממשק פנימי/חיצוני בהתקנה, או שינוי כתובת בעקבות מעבר רשת.","set interface eth1 state off — כיבוי ממשק | set interface eth1 comments \"LAN\" — תיאור","es"],
+["add interface vlan","ממשק VLAN (802.1Q)","יוצרת ממשק וירטואלי על גבי ממשק פיזי עם תג VLAN, ואז נותנים לו כתובת IP. כך חומת אש אחת משרתת כמה רשתות על כבל אחד.","add interface eth1 vlan 20\nset interface eth1.20 ipv4-address 192.168.20.1 mask-length 24\nset interface eth1.20 state on\nsave config","הפרדת רשתות (משתמשים/אורחים/שרתים) ב־Trunk מהמתג לחומת האש.","delete interface eth1.20 — מחיקת ממשק VLAN","s"],
+["set static-route","נתיב סטטי וברירת מחדל","מוסיפה נתיב סטטי דרך Gateway. נתיב default שולח את כל התעבורה הלא מוכרת לאינטרנט/ספק.","set static-route default nexthop gateway address 203.0.113.1 on\nset static-route 10.10.0.0/16 nexthop gateway address 192.168.1.2 on\nsave config","הגדרת יציאה לאינטרנט, או נתיב לרשת פנימית דרך נתב נוסף.","set static-route ... off — כיבוי נתיב בלי למחוק | delete static-route 10.10.0.0/16 — מחיקה","es"],
+["set dns","שרתי DNS לחומת האש","מגדירה שרתי DNS ראשוני ומשני שחומת האש עצמה משתמשת בהם לעדכונים, NTP ופתרון שמות.","set dns primary 8.8.8.8\nset dns secondary 1.1.1.1\nsave config","בהתקנה, וכשעדכוני חתימות נכשלים בגלל DNS.","delete dns primary — הסרה","s"],
+["set ntp","סנכרון זמן מול NTP","מפעילה NTP ומגדירה שרת זמן. שעון מדויק הכרחי ללוגים, תעודות ומנהרות VPN.","set ntp active on\nset ntp server primary 0.pool.ntp.org version 4\nsave config","בהתקנה ראשונית וכששעון חומת האש סוטה.","set ntp server secondary ... — שרת גיבוי","s"],
+["add user / set user password","משתמש ניהול מקומי","יוצרת משתמש Gaia, קובעת לו סיסמה ותפקיד (role) adminRole לניהול מלא. בלי role המשתמש לא יוכל להגדיר.","add user tech uid 1050 homedir /home/tech\nset user tech password\nadd rba user tech roles adminRole\nsave config","גישת ניהול אישית לטכנאי במקום חשבון admin משותף.","show user tech — פרטי משתמש | set user tech shell /bin/bash — מעטפת ברירת מחדל","as"],
+["set ssh server","הפעלת SSH ושינוי פורט","מפעילה/מכבה שרת SSH לניהול מרחוק ומשנה פורט. שינוי פורט מפחית סריקות אוטומטיות.","set ssh server on\nset ssh server port 2222\nsave config","הקשחת גישת ניהול והפעלת SSH בהתקנה.","set ssh server off — כיבוי SSH (זהירות: עלול לנעול גישה מרחוק)","s"],
+["set syslog","שליחת לוגי מערכת לשרת Syslog","שולחת לוגי מערכת הפעלה לשרת syslog מרכזי (SIEM) לשמירה וניתוח.","set syslog cplogs on\nadd syslog log-remote-address 192.168.1.100 level info\nsave config","חיבור חומת האש למערכת ניטור/SIEM מרכזית.","show syslog all — הגדרות נוכחיות","s"],
+["set snmp","ניטור SNMP","מפעילה סוכן SNMP לניטור חומת האש ממערכת NMS (מצב ממשקים, CPU, זיכרון).","set snmp agent on\nset snmp community public read-only\nsave config","חיבור לניטור מרכזי (Zabbix/PRTG וכדומה). עדיף SNMPv3 מוצפן על community.","set snmp contact \"IT\" — איש קשר | show snmp all — הגדרות","s"],
+["save config","שמירת הגדרות clish לצמיתות","שומרת את הגדרות Gaia כך שישרדו אתחול. בלי save config השינויים קיימים רק עד האתחול הבא.","save config","אחרי כל שינוי הגדרות ב־clish. הצעד שהכי שוכחים.","save configuration ... — גרסה מלאה של אותה פקודה","e"],
+["lock database / unlock database","נעילת הגדרות לעריכה","ב־Gaia רק משתמש אחד יכול לערוך הגדרות בכל רגע. lock database override לוקח את הנעילה בכוח אם מישהו שכח לשחרר.","lock database override\nunlock database","כשמקבלים הודעה שההגדרות נעולות על ידי משתמש אחר.","show locks — מי מחזיק בנעילה",""],
+["add backup local","גיבוי הגדרות מקומי","יוצרת גיבוי מלא של הגדרות Gaia (מערכת + מוצרים) לקובץ מקומי, שאפשר להוריד ולשחזר.","add backup local\nshow backup-scheduled","לפני שדרוג או שינוי גדול — נקודת חזרה בטוחה.","set backup-scheduled on — גיבוי מתוזמן | add backup ftp ... — גיבוי לשרת חיצוני","a"],
+["add snapshot / set snapshot revert","צילום מערכת ושחזור","Snapshot הוא צילום מלא של המערכת (כמו image) שאפשר לחזור אליו אם שדרוג נכשל. תופס מקום דיסק, לכן מוחקים ישנים.","add snapshot BeforeUpgrade description \"Before R82 upgrade\"\nshow snapshot","לפני כל שדרוג גרסה — חובה. שחזור מחזיר את המכשיר בדיוק למצב הצילום.","set snapshot revert BeforeUpgrade — שחזור (מאתחל!) | delete snapshot BeforeUpgrade — מחיקה","ad"],
+["reboot / halt","אתחול וכיבוי חומת האש","reboot מאתחלת את המכשיר, halt מכבה. לפני כן לוודא ששמרנו הגדרות (save config) ושיש חלון תחזוקה.","reboot","אחרי שדרוג, שינוי hostname, או תקיעה. מנתק את כל התעבורה דרך חומת האש.","halt — כיבוי מלא | בשני המקרים תישאל שאלת אישור","ad"],
+]);
+add("checkpoint","expert","expert — אבחון חומת אש",[
+["expert","כניסה למצב expert (Linux מלא)","עוברת מ־clish המוגבלת למעטפת Linux מלאה כ־root, עם כל כלי האבחון. דורשת סיסמת expert נפרדת. exit חוזר ל־clish.","expert","כשצריך כלי אבחון מתקדמים: tcpdump, fw monitor, קבצי לוג. רוב האבחון הרציני קורה כאן.","exit — חזרה ל־clish | סיסמת expert נקבעת בהתקנה הראשונית","ea"],
+["fw stat","האם מדיניות האבטחה טעונה","מציגה את שם ה־policy הטעון, מתי נטען, והאם ההתקנה הצליחה. אם אין policy, חומת האש לא מסננת כמצופה.","fw stat","אחרי Install Policy, וכשחוקים לא מתנהגים כמצופה — בודקים שהמדיניות הנכונה טעונה.","fw stat -l — פירוט נוסף","ea"],
+["cpstat fw","סטטיסטיקות חומת אש","מציגה חיבורים פעילים, חבילות שהתקבלו/נדחו, וביצועי מנוע האבטחה.","cpstat fw","בדיקת עומס חיבורים וחבילות שנדחו בזמן תקלת גישה.","cpstat os — מעבד/זיכרון | cpstat ha — מצב קלאסטר","a"],
+["fw ctl pstat","מצב מנוע ה־kernel של חומת האש","פרטי מנוע הסינון: חיבורים, זיכרון kernel, תור חבילות. עוזר לאבחן עומס ודליפות.","fw ctl pstat","כשחומת האש איטית או חיבורים נופלים בעומס.","fw ctl affinity -l — שיוך מעבדים","a"],
+["fw tab -t connections","טבלת החיבורים הפעילים","מציגה סיכום טבלת החיבורים: כמה חיבורים פעילים מתוך המקסימום. טבלה מלאה = חיבורים חדשים נדחים.","fw tab -t connections -s","כשמשתמשים לא מצליחים לפתוח חיבורים חדשים בעומס — בודקים אם הטבלה מלאה.","fw tab -t connections — כל החיבורים (פלט ענק, זהירות)","a"],
+["fw monitor","לכידת חבילות בתוך חומת האש","לוכדת חבילות בנקודות הבדיקה של מנוע האבטחה ומראה באיזה שלב חבילה נחסמה (i/I/o/O). הכלי המדויק ביותר לאבחון חסימה.","fw monitor -e \"accept;\"\nfw monitor -e \"accept src=192.168.1.50;\"","כשחיבור נחסם ולא ברור למה: רואים אם החבילה נכנסה, עברה בדיקה, ויצאה — או נחסמה בדרך.","Ctrl+C — עצירה | -o file.cap — שמירה לקובץ Wireshark | מסנן לפי src/dst/port","a"],
+["fw ctl debug — איתור חסימות","יומן ניפוי של חבילות שנחסמו","מפעילה רישום סיבות חסימה (drop) בזמן אמת. מראה בדיוק איזה חוק/מנגנון חסם את החבילה. חובה לכבות בסוף.","fw ctl debug -m fw + drop\nfw ctl kdebug -f\nfw ctl debug 0","כשחיבור נחסם בלי הסבר בלוגים: רואים את סיבת החסימה המדויקת.","fw ctl debug 0 — כיבוי (חובה בסוף!) | fw ctl debug -m fw + conn — אירועי חיבור","ad"],
+["tcpdump","לכידת חבילות ברמת ממשק","לוכדת תעבורה על ממשק פיזי כמו ב־Linux. משלימה את fw monitor: רואים מה באמת נכנס ויוצא מהכבל.","tcpdump -nni eth1 host 192.168.1.50\ntcpdump -nni eth0 port 443 -w /var/log/cap.pcap","לוודא שחבילות מגיעות לחומת האש ויוצאות ממנה, ולאסוף ראיות ל־Wireshark.","-nni — בלי DNS, ממשק ספציפי | -w קובץ — שמירה לניתוח | Ctrl+C — עצירה","a"],
+["cpview","מסך ניטור חי של חומת האש","מסך אינטראקטיבי עם מעבד, זיכרון, תעבורת ממשקים, חיבורים ובליידים — תמונת מצב חיה אחת.","cpview","בדיקת בריאות מהירה: עומס, תעבורה, חיבורים, והאם משהו חריג.","q — יציאה | חצים ו־Enter לניווט בין מסכים","ea"],
+["cphaprob stat","מצב קלאסטר (ClusterXL)","מציגה מי פעיל (Active) ומי ממתין (Standby) בקלאסטר, ומצב הסנכרון ביניהם.","cphaprob stat\ncphaprob state","כשיש חשד ששני חברי הקלאסטר פעילים יחד, או אחרי מעבר (failover).","cphaprob -a if — מצב ממשקי קלאסטר | cphaprob list — בעיות מדווחות","ea"],
+["clusterXL_admin","הורדה/העלאה ידנית של חבר קלאסטר","מורידה חבר קלאסטר למצב Down כדי שהשני ייקח פעילות, או מחזירה אותו. משמש לתחזוקה מבוקרת.","clusterXL_admin down\nclusterXL_admin up","לפני שדרוג/תחזוקה של חבר קלאסטר: מעבירים פעילות לשני בצורה מבוקרת.","clusterXL_admin down -p — הורדה קבועה עד up ידני","ad"],
+["vpn tu","אבחון מנהרות VPN","כלי אינטראקטיבי למנהרות Site-to-Site: מציג מנהרות, מאפס SA, ומראה שלבי משא ומתן IKE.","vpn tu","כשמנהרת VPN לא עולה או נופלת: בודקים מצב ומאפסים משא ומתן.","vpn debug ikeon — רישום ניפוי IKE | vpn debug ikeoff — כיבוי","a"],
+["cplic print","רישיונות מותקנים","מציגה רישיונות Check Point פעילים, תוקפם והבליידים שהם מכסים.","cplic print","כשבלייד מפסיק לעבוד או לפני חידוש רישיון — בודקים תוקף.","cplic check — בדיקת תקינות רישיון","a"],
+["cp_conf sic state","מצב אמון SIC מול שרת הניהול","בודקת את ערוץ האמון המאובטח (SIC) בין חומת האש לשרת הניהול. בלי SIC אי אפשר להתקין policy.","cp_conf sic state","כש־Install Policy נכשל או חומת האש מופיעה מנותקת ב־SmartConsole.","אתחול SIC דורש קוד חד־פעמי מהניהול — בזהירות","a"],
+["fw unloadlocal","הסרת מדיניות מקומית (חירום)","מסירה את מדיניות האבטחה הטעונה מהמכשיר. חומת האש מפסיקה לסנן לפי חוקים — רק למצב חירום/אבחון.","fw unloadlocal","כשנעולים בחוץ בגלל policy שגוי ואין גישת ניהול. מחזירים policy מיד אחרי.","התקנת policy מחדש מ־SmartConsole מחזירה סינון","ad"],
+["cpstop / cpstart","עצירה והפעלה של שירותי Check Point","עוצרת ומפעילה את כל שירותי Check Point על המכשיר בלי לאתחל את מערכת ההפעלה.","cpstop\ncpstart","כשהשירותים תקועים או אחרי שינוי שדורש הפעלה מחדש. מנתק תעבורה בזמן העצירה.","cpwd_admin list — תהליכי Check Point ומצבם","ad"],
+["cpinfo","איסוף מידע לתמיכה","אוספת קובץ אבחון מקיף (הגדרות, לוגים, מצב) לשליחה לתמיכת Check Point.","cpinfo -z -o /var/log/cpinfo.tgz","בפתיחת קריאת תמיכה: שולחים את הקובץ במקום לאסוף ידנית.","הקובץ גדול — לוודא מקום פנוי בדיסק קודם (df -h)","a"],
+]);
+add("checkpoint","expert","expert — מערכת ותחזוקה",[
+["df -h / free -m","מקום בדיסק וזיכרון","df מציגה מקום פנוי במחיצות (לוגים ממלאים דיסק!), free מציגה זיכרון RAM ו־swap.","df -h\nfree -m","כשחומת האש איטית או שירותים נופלים: דיסק מלא מלוגים הוא סיבה קלאסית.","du -sh /var/log/* — מה תופס מקום בלוגים","ea"],
+["top","תהליכים ועומס בזמן אמת","מסך חי של תהליכים לפי צריכת מעבד וזיכרון, כמו ב־Linux. מזהים תהליך שתקוע או אוכל CPU.","top","כשהמעבד בעומס גבוה ולא ברור איזה תהליך אחראי.","q — יציאה | M — מיון לפי זיכרון | P — מיון לפי מעבד","a"],
+["ps aux","רשימת תהליכי Check Point","מציגה תהליכים רצים; מסננים לתהליכי חומת אש (fwd, cpd) כדי לוודא שהם חיים.","ps aux | grep -E \"fwd|cpd\"","כשחומת האש לא מעבירה תעבורה: בודקים שתהליך ה־fwd רץ.","cpwd_admin list — מצב תהליכים מנוהלים","a"],
+["ip a / netstat -rn","כתובות וניתוב ברמת Linux","תצוגת Linux של ממשקים וטבלת ניתוב — משלימה את show interface/route של clish ומראה גם פרטים ש־clish מסתירה.","ip a\nnetstat -rn","אבחון רשת מעמיק במצב expert, השוואה מול הגדרות clish.","ip route get 8.8.8.8 — לאן תצא חבילה ליעד","a"],
+["fw ver / cat /etc/cp-release","גרסת מוצר מדויקת","מציגה גרסת Check Point ובנייה מדויקת מקבצי המערכת, גם כשה־clish לא זמין.","fw ver\ncat /etc/cp-release","זיהוי גרסה מדויק לתמיכה ולבדיקת תאימות שדרוג.","show version all ב־clish נותנת תמונה מלאה יותר","a"],
+["tail -f $FWDIR/log/fw.log","מעקב לוג חומת אש חי","עוקבת אחרי קובץ הלוג של חומת האש בזמן אמת. שימושי כשהלוג ב־SmartConsole מתעכב.","tail -f $FWDIR/log/fw.log","לראות אירועי חסימה/קבלה ברגע שהם קורים בזמן בדיקה.","Ctrl+C — עצירה | grep כתובת — סינון לכתובת ספציפית","a"],
+]);
+
+/* Sample terminal output per command (illustrative values) */
+var OUT = {
+"windows|ipconfig": "Windows IP Configuration\n\nEthernet adapter Ethernet:\n   IPv4 Address. . . . . : 192.168.1.50\n   Subnet Mask . . . . . : 255.255.255.0\n   Default Gateway . . . : 192.168.1.1\n   DNS Servers . . . . . : 8.8.8.8",
+"windows|ping": "Pinging 8.8.8.8 with 32 bytes of data:\nReply from 8.8.8.8: bytes=32 time=12ms TTL=117\nReply from 8.8.8.8: bytes=32 time=11ms TTL=117\nReply from 8.8.8.8: bytes=32 time=13ms TTL=117\nReply from 8.8.8.8: bytes=32 time=12ms TTL=117\n\nPing statistics for 8.8.8.8:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)",
+"windows|tracert": "Tracing route to google.com [142.250.185.14]\nover a maximum of 30 hops:\n\n  1    1 ms    1 ms    1 ms  192.168.1.1\n  2    9 ms    8 ms    9 ms  10.0.0.1\n  3   12 ms   11 ms   12 ms  142.250.185.14\n\nTrace complete.",
+"windows|pathping": "Tracing route to google.com [142.250.185.14]\n  0  DESKTOP-PC [192.168.1.50]\n  1  192.168.1.1\n  2  142.250.185.14\n\nComputing statistics for 50 seconds...\n            Source to Here   This Node/Link\nHop  RTT    Lost/Sent = Pct  Lost/Sent = Pct\n  0                                DESKTOP-PC\n  1    1ms     0/ 100 =  0%     0/ 100 =  0%",
+"windows|nslookup": "Server:  dns.google\nAddress:  8.8.8.8\n\nNon-authoritative answer:\nName:    google.com\nAddresses:  142.250.185.14",
+"windows|netstat": "  Proto  Local Address      Foreign Address    State       PID\n  TCP    0.0.0.0:135        0.0.0.0:0          LISTENING   1024\n  TCP    0.0.0.0:445        0.0.0.0:0          LISTENING   4\n  TCP    192.168.1.50:3389  0.0.0.0:0          LISTENING   1180",
+"windows|arp": "Interface: 192.168.1.50 --- 0x6\n  Internet Address      Physical Address      Type\n  192.168.1.1           aa-bb-cc-dd-ee-ff     dynamic\n  192.168.1.20          11-22-33-44-55-66     dynamic",
+"windows|route": "IPv4 Route Table\n===========================================================================\nActive Routes:\nNetwork Destination  Netmask          Gateway       Interface  Metric\n          0.0.0.0          0.0.0.0      192.168.1.1   192.168.1.50     25\n      192.168.1.0    255.255.255.0         On-link      192.168.1.50    281",
+"windows|netsh": "Successfully reset the Winsock Catalog.\nYou must restart the computer in order to complete the reset.",
+"windows|getmac": "Connection Name  Network Adapter        Physical Address    Transport Name\n===============  =====================  ==================  ==============\nEthernet         Realtek PCIe GbE       AA-BB-CC-DD-EE-FF   \\Device\\Tcpip_{...}\nWi-Fi            Intel Wi-Fi 6 AX201    11-22-33-44-55-66   Media disconnected",
+"windows|hostname": "DESKTOP-PC",
+"windows|nbtstat": "Local Area Connection:\nNode IpAddress: [192.168.1.50] Scope Id: []\n\n              NetBIOS Remote Cache Name Table\n\n        Name              Type       Host Address    Life [sec]\n    -------------------------------------------------------------\n    SERVER1       <00>  UNIQUE          192.168.1.10        540",
+"windows|curl": "HTTP/1.1 200 OK\nContent-Type: text/html; charset=UTF-8\nContent-Length: 1256\nServer: ECS (dcb/7F84)",
+"windows|ssh": "The authenticity of host '192.168.1.10' can't be established.\nED25519 key fingerprint is SHA256:xYzAbC123...\nAre you sure you want to continue connecting (yes/no)? yes\nuser@192.168.1.10's password:\nWelcome to Ubuntu 24.04 LTS\nuser@server:~$",
+"windows|scp": "file.txt                  100%  2048     2.0KB/s   00:00",
+"windows|telnet": "[מסך שחור וריק = הפורט פתוח ומגיב.\n אם החיבור נכשל תופיע שגיאת Connect failed]",
+"windows|ftp": "Connected to ftp.example.com.\n220 FTP Server ready.\nUser (ftp.example.com:(none)): anonymous\n331 Please specify the password.\n230 Login successful.\nftp>",
+"windows|net": "The command completed successfully.",
+"windows|qwinsta / query": " USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME\n liviu                 console             1  Active      none   28/12/2026 09:15",
+"windows|dir": " Volume in drive C has no label.\n Directory of C:\\Users\\Liviu\n\n28/12/2026  09:15    <DIR>          Documents\n28/12/2026  09:15    <DIR>          Downloads\n28/12/2026  10:02            12,480 report.pdf\n               1 File(s)         12,480 bytes\n               2 Dir(s)  120,000,000,000 bytes free",
+"windows|cd": "",
+"windows|mkdir / md": "",
+"windows|rmdir / rd": "",
+"windows|copy": "        1 file(s) copied.",
+"windows|xcopy": "C:\\Data\\report.pdf\nC:\\Data\\notes.txt\n2 File(s) copied",
+"windows|robocopy": "               Total    Copied   Skipped  Mismatch    FAILED\n    Dirs :        12        12         0         0         0\n   Files :       340       340         0         0         0\n   Bytes :   52.40 m   52.40 m         0         0         0",
+"windows|move": "        1 file(s) moved.",
+"windows|ren / rename": "",
+"windows|del / erase": "",
+"windows|type": "# Copyright (c) 1993-2009 Microsoft Corp.\n127.0.0.1       localhost\n::1             localhost",
+"windows|more": " Directory of C:\\Windows\\System32\n\n28/12/2026  09:15    <DIR>          drivers\n28/12/2026  09:15         1,024,000 cmd.exe\n-- More --",
+"windows|find": "---------- APP.LOG\n2026-12-28 10:02:11 error: connection failed\n2026-12-28 10:05:40 error: timeout",
+"windows|findstr": "   IPv4 Address. . . . . . . . . . . : 192.168.1.50",
+"windows|tree": "C:\\PROJECTS\n+---src\n|       main.py\n|       utils.py\n\\---docs\n        readme.txt",
+"windows|attrib": "",
+"windows|fc": "Comparing files config-old.txt and config-new.txt\n***** config-old.txt\nserver=192.168.1.10\n***** config-new.txt\nserver=192.168.1.20\n*****",
+"windows|where": "C:\\Users\\Liviu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\nC:\\Windows\\py.exe",
+"windows|mklink": "symbolic link created for C:\\Data <<===>> D:\\BigDrive\\Data",
+"windows|subst": "",
+"windows|pushd / popd": "",
+"windows|cls": "",
+"windows|echo": "Hello",
+"windows|set": "COMPUTERNAME=DESKTOP-PC\nNUMBER_OF_PROCESSORS=8\nOS=Windows_NT\nPATH=C:\\Windows\\system32;C:\\Windows;...\nUSERNAME=Liviu",
+"windows|path": "PATH=C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;...",
+"windows|systeminfo": "OS Name:                   Microsoft Windows 11 Pro\nOS Version:                10.0.26100 N/A Build 26100\nTotal Physical Memory:     16,384 MB\nAvailable Physical Memory: 9,120 MB",
+"windows|ver / winver": "\nMicrosoft Windows [Version 10.0.26100.2605]",
+"windows|tasklist": "Image Name                     PID Session Name        Mem Usage\n========================= ======== ================ ============\nSystem                           4 Services              1,024 K\nexplorer.exe                  6120 Console            185,340 K\nchrome.exe                    8452 Console            412,560 K",
+"windows|taskkill": "SUCCESS: The process \"notepad.exe\" with PID 9120 has been terminated.",
+"windows|sc": "SERVICE_NAME: spooler\n        TYPE               : 110  WIN32_OWN_PROCESS\n        STATE              : 4  RUNNING\n        WIN32_EXIT_CODE    : 0  (0x0)",
+"windows|shutdown": "[המחשב מתחיל אתחול מיד — החלון נסגר]",
+"windows|whoami": "desktop-pc\\liviu",
+"windows|runas": "Enter the password for Administrator:\nAttempting to start cmd as user \"DESKTOP-PC\\Administrator\" ...",
+"windows|driverquery": "Module Name  Display Name           Driver Type   Start Mode  State\n============ ====================== ============= =========== =======\nNetwtw14     Intel Wi-Fi Driver     Kernel        Manual      Running\nrt640x64     Realtek Network Driver Kernel        Manual      Running",
+"windows|pnputil": "Microsoft PnP Utility\n\nPublished Name:     oem12.inf\nOriginal Name:      netrtwlanu.inf\nProvider Name:      Realtek\nClass Name:         Net\nDriver Version:     03/15/2024 1030.38.712.2024",
+"windows|powercfg": "Battery life report saved to file path C:\\Users\\Liviu\\battery-report.html.",
+"windows|gpupdate": "Updating policy...\n\nComputer Policy update has completed successfully.\nUser Policy update has completed successfully.",
+"windows|gpresult": "RSOP data for DESKTOP-PC\\liviu on DESKTOP-PC : Logging Mode\n\nOS Configuration:            Member Workstation\nOS Version:                  10.0.26100\nApplied Group Policy Objects\n-----------------------------\n    Default Domain Policy",
+"windows|reg": "\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\n    ProductName    REG_SZ    Windows 11 Pro",
+"windows|bcdedit": "Windows Boot Loader\n-------------------\nidentifier              {current}\ndevice                  partition=C:\npath                    \\Windows\\system32\\winload.efi\ndescription             Windows 11\nosdevice                partition=C:",
+"windows|tzutil": "Israel Standard Time",
+"windows|date / time": "Mon 28/12/2026",
+"windows|start": "[נפתח חלון Notepad — שורת הפקודה חוזרת מיד]",
+"windows|help": "For more information on a specific command, type HELP command-name\nASSOC          Displays or modifies file extension associations.\nATTRIB         Displays or changes file attributes.\nCD             Displays the name of or changes the current directory.\nCOPY           Copies one or more files to another location.\n...",
+"windows|exit": "[חלון ה־CMD נסגר]",
+"windows|color / title / prompt": "[צבע הטקסט בחלון משתנה לירוק על שחור]",
+"windows|chkdsk": "The type of the file system is NTFS.\nChkdsk cannot run because the volume is in use by another process.\nWould you like to schedule this volume to be checked the next time\nthe system restarts? (Y/N) y\nThis volume will be checked the next time the system restarts.",
+"windows|sfc": "Beginning system scan.  This process will take some time.\n\nVerification 100% complete.\n\nWindows Resource Protection found corrupt files and successfully\nrepaired them.",
+"windows|DISM": "Deployment Image Servicing and Management tool\nVersion: 10.0.26100.1\n\n[==========================100.0%==========================]\nThe restore operation completed successfully.",
+"windows|defrag": "Microsoft Drive Optimizer\nInvoking retrim on (C:)...\n\nThe operation completed successfully.",
+"windows|diskpart": "Microsoft DiskPart version 10.0.26100.1\n\nCopyright (C) Microsoft Corporation.\nOn computer: DESKTOP-PC",
+"windows|format": "The type of the file system is NTFS.\nWARNING, ALL DATA ON NON-REMOVABLE DISK\nDRIVE E: WILL BE LOST!\nProceed with Format (Y/N)? y\nFormatting 465.7 GB\nFormat complete.",
+"windows|label / vol": " Volume in drive C is Windows\n Volume Serial Number is 1A2B-3C4D",
+"windows|fsutil": "Volume - C: is NOT dirty",
+"windows|cipher": "To remove as much data as possible, please close all other applications\nwhile running CIPHER /W.\nWriting 0x00\n....................................................................\nWriting 0xFF\n....................................................................\nWriting Random Numbers\n....................................................................",
+"windows|vssadmin": "vssadmin 1.1 - Volume Shadow Copy Service administrative command-line tool\n\nContents of shadow copy set ID: {a1b2c3d4-...}\n   Shadow Copy ID: {e5f6a7b8-...}\n   Original Volume: (C:)\\\\?\\Volume{...}\\\n   Shadow Copy Volume: \\\\?\\GLOBALROOT\\Device\\HarddiskVolumeShadowCopy1\n   Creation Time: 28/12/2026 09:00:00",
+"windows|wbadmin": "wbadmin 1.0 - Backup command-line tool\n\nRetrieving volume information...\nThis will back up volume Windows(C:) to E:.\nThe backup operation is starting.\nBacking up volume Windows(C:), copied (100%).\nThe backup operation successfully completed.",
+"windows|reagentc": "Windows Recovery Environment (Windows RE) and system reset configuration\nInformation:\n\n    Windows RE status:         Enabled\n    Windows RE location:       \\\\?\\GLOBALROOT\\device\\harddisk0\\partition4\\Recovery\\WindowsRE\n    Boot Configuration Data (BCD) identifier:  {a1b2c3d4-...}",
+"windows|eventvwr": "[נפתח חלון מציג האירועים — Event Viewer]",
+"windows|perfmon / resmon": "[נפתח חלון צג המשאבים — Resource Monitor]",
+"windows|msconfig": "[נפתח חלון תצורת המערכת — System Configuration]",
+"windows|msinfo32 / dxdiag": "[נפתח חלון מידע המערכת — System Information]",
+"windows|devmgmt.msc / diskmgmt.msc": "[נפתח חלון מנהל ההתקנים — Device Manager]",
+"windows|mstsc": "[נפתח חלון חיבור לשולחן עבודה מרוחק]",
+"windows|control": "[נפתח חלון לוח הבקרה]",
+"windows|optionalfeatures": "[נפתח חלון תכונות Windows — הפעלה או ביטול]",
+"windows|net user": "User accounts for \\\\DESKTOP-PC\n\n-------------------------------------------------------------------------------\nAdministrator            DefaultAccount           Guest\nLiviu\nThe command completed successfully.",
+"windows|icacls": "C:\\Data DESKTOP-PC\\Liviu:(OI)(CI)(F)\n        BUILTIN\\Administrators:(OI)(CI)(F)\n        NT AUTHORITY\\SYSTEM:(OI)(CI)(F)\n\nSuccessfully processed 1 files; Failed processing 0 files",
+"windows|takeown": "SUCCESS: The file (or folder): \"C:\\OldUser\" now owned by user \"DESKTOP-PC\\Liviu\".",
+"windows|auditpol": "System audit policy\nCategory/Subcategory                      Setting\nAccount Logon\n  Credential Validation                    Success\nLogon/Logoff\n  Logon                                    Success and Failure",
+"windows|secedit": "The task has completed successfully.\nSee log %windir%\\security\\logs\\scesrv.log for detail info.",
+"windows|cipher / certutil": "SHA256 hash of file.iso:\n9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\nCertUtil: -hashfile command completed successfully.",
+"windows|winget": "Found Google Chrome [Google.Chrome] Version 131.0.6778.86\nThis application is licensed to you by its owner.\nDownloading https://dl.google.com/chrome/installer.exe\n  ██████████████████████████████  100%\nSuccessfully installed",
+"windows|wsl": "Installing: Windows Subsystem for Linux\nWindows Subsystem for Linux has been installed.\nInstalling: Ubuntu\nUbuntu has been installed.\nThe requested operation is successful. Changes will not be effective\nuntil the system is rebooted.",
+"windows|Get-Help": "NAME\n    Test-NetConnection\n\nSYNOPSIS\n    Displays diagnostic information for a connection.\n\n    -------------------------- EXAMPLE 1 --------------------------\n    PS C:\\> Test-NetConnection -ComputerName www.contoso.com",
+"windows|Get-Command": "CommandType     Name                    Version    Source\n-----------     ----                    -------    ------\nCmdlet          Get-NetAdapter          1.0.0.0    NetAdapter\nCmdlet          Get-NetIPAddress        1.0.0.0    NetTCPIP\nCmdlet          Test-NetConnection      1.0.0.0    NetTCPIP",
+"windows|Get-ChildItem (ls / dir)": "    Directory: C:\\Users\\Liviu\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\nd-----        28/12/2026     09:15                Documents\n-a----        28/12/2026     10:02          12480 report.pdf",
+"windows|Set-Location (cd)": "",
+"windows|Get-Content (cat / type)": "2026-12-28 10:02:11 INFO  Server started on port 8080\n2026-12-28 10:02:14 WARN  Slow response from database\n2026-12-28 10:05:40 ERROR Connection failed, retrying...\n[הפקודה ממשיכה לעקוב אחרי הלוג — Ctrl+C לעצירה]",
+"windows|Set-Content / Add-Content": "",
+"windows|New-Item / Remove-Item": "    Directory: C:\\\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\nd-----        28/12/2026     10:10                Backup",
+"windows|Copy-Item / Move-Item": "",
+"windows|Test-Path": "exists",
+"windows|Select-String": "app.log:42:2026-12-28 10:05:40 ERROR Connection failed\napp.log:57:2026-12-28 10:07:12 ERROR Timeout after 30s",
+"windows|Where-Object / ForEach-Object": "Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName\n-------  ------    -----      -----     ------     --  -- -----------\n   1523      68   412560     388120     245.31   8452   1 chrome\n    890      42   185340     172480      132.08   6120   1 explorer",
+"windows|Select-Object / Sort-Object": "Name        CPU\n----        ---\nchrome    245.31\nexplorer  132.08\nCode       98.44",
+"windows|Format-Table / Format-List": "Status  Name               DisplayName\n------  ----               -----------\nRunning Dhcp               DHCP Client\nRunning Dnscache           DNS Client\nStopped Fax                Fax",
+"windows|Export-Csv / Import-Csv": "",
+"windows|ConvertTo-Json / ConvertFrom-Json": "{\n  \"id\": 1,\n  \"name\": \"example\",\n  \"status\": \"active\"\n}",
+"windows|Get-ExecutionPolicy / Set-ExecutionPolicy": "RemoteSigned",
+"windows|Start-Process": "[קופצת בקשת הרשאות מנהל — UAC.\n אחרי אישור נפתח חלון PowerShell כמנהל]",
+"windows|Test-NetConnection (tnc)": "ComputerName           : 8.8.8.8\nRemoteAddress          : 8.8.8.8\nInterfaceAlias         : Ethernet\nSourceAddress          : 192.168.1.50\nPingSucceeded          : True\nPingReplyDetails (RTT) : 12 ms",
+"windows|Test-Connection": "   Destination: 8.8.8.8\n\nPing Source           Address                   Latency BufferSize Status\n---- ------           -------                   ------- ---------- ------\n   1 DESKTOP-PC       8.8.8.8                        12         32 Success\n   2 DESKTOP-PC       8.8.8.8                        11         32 Success",
+"windows|Get-NetIPConfiguration": "InterfaceAlias       : Ethernet\nInterfaceDescription : Realtek PCIe GbE Family Controller\nIPv4Address          : 192.168.1.50\nIPv4DefaultGateway   : 192.168.1.1\nDNSServer            : 8.8.8.8\n                       1.1.1.1",
+"windows|Get-NetAdapter": "Name      Status LinkSpeed MacAddress\n----      ------ --------- ----------\nEthernet  Up     1 Gbps    AA-BB-CC-DD-EE-FF\nWi-Fi     Disconnected 0 bps 11-22-33-44-55-66",
+"windows|Get-NetIPAddress / New-NetIPAddress": "IPAddress         : 192.168.1.50\nInterfaceAlias    : Ethernet\nAddressFamily     : IPv4\nPrefixLength      : 24\nAddressState      : Preferred",
+"windows|Set-DnsClientServerAddress": "",
+"windows|Clear-DnsClientCache": "",
+"windows|Resolve-DnsName": "Name                                           Type   TTL   Section    IPAddress\n----                                           ----   ---   -------    ---------\ngoogle.com                                     A      300   Answer     142.250.185.14",
+"windows|Get-NetTCPConnection": "LocalAddress   LocalPort RemoteAddress  RemotePort State       OwningProcess\n------------   --------- -------------  ---------- -----       -------------\n0.0.0.0        135       0.0.0.0        0          Listen      1024\n192.168.1.50   3389      0.0.0.0        0          Listen      1180\n192.168.1.50   52341     142.250.185.14 443        Established 8452",
+"windows|Get-NetRoute": "DestinationPrefix   NextHop        InterfaceAlias RouteMetric\n-----------------   -------        -------------- -----------\n0.0.0.0/0           192.168.1.1    Ethernet       25\n192.168.1.0/24      0.0.0.0        Ethernet       281",
+"windows|Invoke-WebRequest / Invoke-RestMethod": "StatusCode        : 200\nStatusDescription : OK\nContent           : <!doctype html><html>...\nHeaders           : {[Content-Type, text/html]}",
+"windows|Get-Process / Stop-Process": "Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName\n-------  ------    -----      -----     ------     --  -- -----------\n   1523      68   412560     388120     245.31   8452   1 chrome\n    890      42   185340     172480      132.08   6120   1 explorer",
+"windows|Get-Service / Restart-Service": "Status  Name               DisplayName\n------  ----               -----------\nRunning Dhcp               DHCP Client\nRunning Dnscache           DNS Client\nRunning Spooler            Print Spooler",
+"windows|Get-WinEvent": "   ProviderName: Microsoft-Windows-Kernel-General\n\nTimeCreated                     Id LevelDisplayName Message\n-----------                     -- ---------------- -------\n28/12/2026 09:15:02              12 Information      The operating system started\n28/12/2026 09:14:40            6006 Information      The Event log service was stopped",
+"windows|Get-ComputerInfo": "WindowsProductName      : Windows 11 Pro\nOsBuildNumber           : 26100\nCsTotalPhysicalMemory   : 17179869184",
+"windows|Get-CimInstance": "Name                      NumberOfCores\n----                      -------------\nIntel(R) Core(TM) i7-12700            12",
+"windows|Get-Disk / Get-Volume / Get-PSDrive": "Name Used (GB) Free (GB) Provider   Root\n---- --------- --------- --------   ----\nC       210.45    255.25 FileSystem C:\\\nD        80.12    385.58 FileSystem D:\\\"",
+"windows|Get-LocalUser / New-LocalUser": "Name          Enabled Description\n----          ------- -----------\nAdministrator False   Built-in account for administering\nLiviu         True\nTech          True",
+"windows|Get-HotFix": "Source        Description      HotFixID      InstalledOn\n------        -----------      --------      -----------\nDESKTOP-PC    Security Update  KB5048667     20/12/2026\nDESKTOP-PC    Update           KB5048778     12/12/2026",
+"windows|Get-FileHash": "Algorithm       Hash                                                                   Path\n---------       ----                                                                   ----\nSHA256          9F86D081884C7D659A2FEAA0C55AD015A3BF4F1B2B0B822CD15D6C15B0F00A08       C:\\file.iso",
+"windows|Compress-Archive / Expand-Archive": "",
+"windows|Restart-Computer / Stop-Computer": "[המחשב מתחיל אתחול — החלון נסגר]",
+"windows|Get-Acl / Set-Acl": "Path   : Microsoft.PowerShell.Core\\FileSystem::C:\\Data\nOwner  : DESKTOP-PC\\Liviu\nGroup  : DESKTOP-PC\\None\nAccess : DESKTOP-PC\\Liviu Allow  FullControl\n         BUILTIN\\Administrators Allow  FullControl",
+"windows|Get-ItemProperty (Registry)": "ProductName    DisplayVersion\n-----------    --------------\nWindows 11 Pro 24H2",
+"linux|ip": "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP\n    inet 192.168.1.50/24 brd 192.168.1.255 scope global eth0\n    inet6 fe80::aabb:ccff:fedd:eeff/64 scope link",
+"linux|ping": "PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.\n64 bytes from 8.8.8.8: icmp_seq=1 ttl=117 time=12.1 ms\n64 bytes from 8.8.8.8: icmp_seq=2 ttl=117 time=11.8 ms\n64 bytes from 8.8.8.8: icmp_seq=3 ttl=117 time=12.4 ms\n^C\n--- 8.8.8.8 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss",
+"linux|traceroute": "traceroute to google.com (142.250.185.14), 30 hops max\n 1  192.168.1.1  0.812 ms  0.765 ms  0.720 ms\n 2  10.0.0.1  8.431 ms  8.392 ms  8.350 ms\n 3  142.250.185.14  11.920 ms  11.880 ms  11.845 ms",
+"linux|mtr": "                             My traceroute  [v0.95]\nKeys:  Help   Display mode   Restart statistics   Order of fields\n                            Packets               Pings\n Host                     Loss%   Snt   Last   Avg  Best  Wrst\n 1. 192.168.1.1            0.0%    10    0.8   0.8   0.7   1.1\n 2. 10.0.0.1               0.0%    10    8.4   8.5   8.2   9.0\n 3. 142.250.185.14         0.0%    10   11.9  12.0  11.7  12.6\n[מסך חי שמתעדכן — q ליציאה]",
+"linux|ss": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*     users:((\"sshd\",pid=812,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*     users:((\"nginx\",pid=1024,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*     users:((\"nginx\",pid=1024,fd=7))",
+"linux|netstat": "Active Internet connections (only servers)\nProto Recv-Q Send-Q Local Address    Foreign Address  State       PID/Program name\ntcp        0      0 0.0.0.0:22       0.0.0.0:*        LISTEN      812/sshd\ntcp        0      0 0.0.0.0:80       0.0.0.0:*        LISTEN      1024/nginx",
+"linux|dig": ";; ANSWER SECTION:\ngoogle.com.             300     IN      A       142.250.185.14\n\n;; Query time: 12 msec\n;; SERVER: 8.8.8.8#53(8.8.8.8)\n;; WHEN: Mon Dec 28 10:15:00 IST 2026",
+"linux|nslookup / host": "Server:         8.8.8.8\nAddress:        8.8.8.8#53\n\nNon-authoritative answer:\nName:   google.com\nAddress: 142.250.185.14",
+"linux|curl": "HTTP/2 200\ncontent-type: text/html; charset=UTF-8\ncontent-length: 1256\nserver: gws",
+"linux|wget": "--2026-12-28 10:15:00--  https://example.com/file.zip\nResolving example.com... 93.184.215.14\nConnecting to example.com|93.184.215.14|:443... connected.\nHTTP request sent, awaiting response... 200 OK\nLength: 1048576 (1.0M) [application/zip]\nSaving to: 'file.zip'\n\nfile.zip  100%[===================>]   1.00M  5.2MB/s    in 0.2s\n\n2026-12-28 10:15:01 (5.2 MB/s) - 'file.zip' saved [1048576/1048576]",
+"linux|ssh": "The authenticity of host '192.168.1.10' can't be established.\nED25519 key fingerprint is SHA256:xYzAbC123...\nAre you sure you want to continue connecting (yes/no)? yes\nuser@192.168.1.10's password:\nWelcome to Ubuntu 24.04 LTS\nuser@server:~$",
+"linux|scp / rsync": "file.txt                  100% 2048     2.0KB/s   00:00",
+"linux|nc (netcat)": "Connection to 192.168.1.10 443 port [tcp/https] succeeded!",
+"linux|nmap": "Starting Nmap 7.94 ( https://nmap.org )\nNmap scan report for 192.168.1.10\nHost is up (0.0012s latency).\nNot shown: 997 closed tcp ports\nPORT    STATE SERVICE\n22/tcp  open  ssh\n80/tcp  open  http\n443/tcp open  https\n\nNmap done: 1 IP address (1 host up) scanned in 0.42 seconds",
+"linux|tcpdump": "tcpdump: verbose output suppressed, use -v for full protocol decode\nlistening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n10:15:01.123456 IP 192.168.1.50.52341 > 8.8.8.8.53: 12345+ A? google.com. (28)\n10:15:01.135789 IP 8.8.8.8.53 > 192.168.1.50.52341: 12345 1/0/0 A 142.250.185.14 (44)\n^C\n2 packets captured",
+"linux|ethtool": "Settings for eth0:\n        Supported link modes:   10baseT/Half 10baseT/Full\n                                1000baseT/Full\n        Speed: 1000Mb/s\n        Duplex: Full\n        Link detected: yes",
+"linux|nmcli": "DEVICE  TYPE      STATE         CONNECTION\neth0    ethernet  connected     Wired connection 1\nwlan0   wifi      disconnected  --\nlo      loopback  unmanaged     --",
+"linux|hostname / hostnamectl": "server1",
+"linux|iptables / ufw / firewall-cmd": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    Anywhere\n[ 2] 80,443/tcp                 ALLOW IN    Anywhere",
+"linux|openssl": "CONNECTED(00000003)\ndepth=2 C = US, O = DigiCert Inc, CN = DigiCert Global Root CA\nverify return:1\n---\nCertificate chain\n 0 s:CN = example.com\n   i:C = US, O = DigiCert Inc, CN = DigiCert TLS RSA SHA256\n---\nSSL handshake has read 3456 bytes and written 456 bytes\nVerification: OK",
+"linux|ls": "total 48\ndrwxr-xr-x  5 liviu liviu  4096 Dec 28 09:15 .\ndrwxr-xr-x 24 root  root   4096 Dec 20 08:00 ..\n-rw-r--r--  1 liviu liviu 12480 Dec 28 10:02 report.pdf\ndrwxr-xr-x  2 liviu liviu  4096 Dec 28 09:15 Documents",
+"linux|cd / pwd": "",
+"linux|mkdir": "",
+"linux|touch": "",
+"linux|cp": "",
+"linux|mv": "",
+"linux|rm": "",
+"linux|ln": "",
+"linux|cat": "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu",
+"linux|less / more": "Dec 28 09:15:01 server1 systemd[1]: Started Daily apt download activities.\nDec 28 09:16:12 server1 sshd[812]: Server listening on 0.0.0.0 port 22.\nDec 28 09:17:40 server1 kernel: eth0: link up, 1000 Mbps\n:\n[מסך קריאה — חצים לגלילה, / לחיפוש, q ליציאה]",
+"linux|head / tail": "2026-12-28 10:02:11 [error] connect() failed (111: Connection refused)\n2026-12-28 10:05:40 [error] upstream timed out\n[שורות חדשות יופיעו בזמן אמת — Ctrl+C לעצירה]",
+"linux|file": "mystery.bin: ELF 64-bit LSB pie executable, x86-64, dynamically linked",
+"linux|stat": "  File: /etc/passwd\n  Size: 2847            Blocks: 8          IO Block: 4096   regular file\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)\nModify: 2026-12-20 08:00:00.000000000 +0200",
+"linux|tree": "/etc/nginx\n|-- nginx.conf\n|-- mime.types\n|-- sites-available\n|   `-- default\n`-- sites-enabled\n    `-- default -> /etc/nginx/sites-available/default\n\n2 directories, 3 files",
+"linux|find": "/var/log/syslog.2.gz\n/var/log/auth.log.3.gz\n/var/log/nginx/access.log.4.gz",
+"linux|locate": "/etc/nginx/nginx.conf\n/usr/share/doc/nginx/nginx.conf",
+"linux|which / whereis / type": "/usr/bin/python3",
+"linux|du / df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2       100G   62G   34G  65% /\ntmpfs           7.8G     0  7.8G   0% /dev/shm\n/dev/sdb1       465G  120G  345G  26% /data",
+"linux|mount / umount / lsblk": "NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0   100G  0 disk\n|-sda1   8:1    0     1G  0 part /boot/efi\n`-sda2   8:2    0    99G  0 part /\nsdb      8:16   0   465G  0 disk\n`-sdb1   8:17   0   465G  0 part /data",
+"linux|tar": "",
+"linux|zip / unzip / gzip": "  adding: folder/report.pdf (deflated 42%)\n  adding: folder/notes.txt (deflated 68%)",
+"linux|grep": "Dec 28 10:02:11 server1 app[1234]: error: connection failed\nDec 28 10:05:40 server1 app[1234]: error: timeout after 30s",
+"linux|sed": "server=192.168.1.20\nport=8080\ndebug=false",
+"linux|awk": "192.168.1.10 GET\n192.168.1.11 POST\n192.168.1.12 GET",
+"linux|cut": "root\ndaemon\nbin\nsys\nliviu",
+"linux|sort / uniq": "    152 192.168.1.10 - - [28/Dec/2026] \"GET / HTTP/1.1\" 200\n     98 192.168.1.11 - - [28/Dec/2026] \"GET /style.css\" 200\n     45 192.168.1.12 - - [28/Dec/2026] \"POST /login\" 302",
+"linux|wc": "  15234 /var/log/syslog",
+"linux|diff / cmp": "2c2\n< server=192.168.1.10\n---\n> server=192.168.1.20",
+"linux|tee": "nameserver 8.8.8.8",
+"linux|xargs": "",
+"linux|echo / printf": "Hello liviu, home is /home/liviu",
+"linux|nano": "  GNU nano 7.2              /etc/hosts\n127.0.0.1 localhost\n192.168.1.10 server1\n\n^G Help    ^O Write Out  ^X Exit    ^K Cut\n[עורך טקסט במסך מלא — Ctrl+O לשמירה, Ctrl+X ליציאה]",
+"linux|vi / vim": "server=192.168.1.10\nport=8080\n~\n~\n\"file.txt\" 2L, 34B\n[עורך vim — i לעריכה, Esc ואז :wq לשמירה ויציאה]",
+"linux|history": "  498  ip a\n  499  ping 8.8.8.8\n  500  systemctl status nginx\n  501  history",
+"linux|alias": "",
+"linux|env / export": "SHELL=/bin/bash\nHOME=/home/liviu\nUSER=liviu\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin\nLANG=en_US.UTF-8",
+"linux|source / .": "",
+"linux|uname / lsb_release": "Linux server1 6.8.0-49-generic #49-Ubuntu SMP x86_64 x86_64 x86_64 GNU/Linux",
+"linux|uptime": " 10:15:01 up 12 days,  3:24,  1 user,  load average: 0.42, 0.35, 0.28",
+"linux|ps": "www-data    1024  0.0  0.1  55240  8420 ?  S  09:15   0:00 nginx: worker process\nroot        1023  0.0  0.0  11456  3200 ?  Ss 09:15   0:00 nginx: master process",
+"linux|top / htop": "top - 10:15:01 up 12 days,  3:24,  1 user,  load average: 0.42\nTasks: 214 total,   1 running, 213 sleeping\n%Cpu(s):  3.2 us,  1.1 sy,  0.0 ni, 95.5 id\nMiB Mem :  15872.4 total,   8120.5 free,   4210.3 used\n\n    PID USER      PR  NI    VIRT    RES  %CPU  %MEM     TIME+ COMMAND\n   8452 liviu     20   0 4125600 388120   4.2   2.4   12:31 chrome\n[מסך חי — q ליציאה]",
+"linux|kill / killall / pkill": "",
+"linux|jobs / bg / fg / nohup": "[1] 12345",
+"linux|free": "               total        used        free      shared  buff/cache   available\nMem:            15Gi       4.1Gi       7.9Gi       512Mi       3.5Gi        10Gi\nSwap:          4.0Gi          0B       4.0Gi",
+"linux|vmstat / iostat": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0      0 8120500 512000 3500000    0    0     2    18  120  340  3  1 96  0  0",
+"linux|lscpu / lsusb / lspci / lsmod": "Architecture:             x86_64\nCPU(s):                   12\nModel name:               Intel(R) Core(TM) i7-12700\nThread(s) per core:       2\nCore(s) per socket:       6",
+"linux|dmesg": "[Mon Dec 28 09:15:01 2026] eth0: link up, 1000 Mbps, full duplex\n[Mon Dec 28 09:15:03 2026] EXT4-fs (sda2): mounted filesystem\n[Mon Dec 28 09:16:40 2026] usb 1-2: new high-speed USB device",
+"linux|journalctl": "Dec 28 09:15:01 server1 systemd[1]: Starting nginx.service...\nDec 28 09:15:02 server1 systemd[1]: Started nginx.service.\nDec 28 10:02:11 server1 nginx[1024]: connect() failed (111)\n[שורות חדשות יופיעו בזמן אמת — Ctrl+C לעצירה]",
+"linux|systemctl": "● nginx.service - A high performance web server\n     Loaded: loaded (/lib/systemd/system/nginx.service; enabled)\n     Active: active (running) since Mon 2026-12-28 09:15:02 IST; 1h ago\n   Main PID: 1024 (nginx)\n      Tasks: 5 (limit: 18965)\n     Memory: 12.4M",
+"linux|service": " * Restarting nginx nginx                              [ OK ]",
+"linux|crontab": "[נפתח עורך עם משימות מתוזמנות, למשל:]\n# m h  dom mon dow   command\n0 2 * * * /home/liviu/backup.sh",
+"linux|shutdown / reboot / poweroff": "[השרת מתחיל אתחול — החיבור נסגר]",
+"linux|date / timedatectl": "Mon Dec 28 10:15:01 IST 2026",
+"linux|watch": "Every 2.0s: ss -tn | wc -l              server1: Mon Dec 28 10:15:01 2026\n\n42\n[מסך שמתעדכן כל 2 שניות — Ctrl+C לעצירה]",
+"linux|screen / tmux": "[נפתח חלון tmux חדש בשם work — שורת סטטוס ירוקה למטה.\n Ctrl+B ואז D לניתוק בלי לסגור את התהליכים]",
+"linux|lsof": "COMMAND  PID     USER   FD   TYPE DEVICE SIZE/OFF NODE NAME\nnginx   1024     root    6u  IPv4  23456      0t0  TCP *:80 (LISTEN)\nnginx   1025 www-data    6u  IPv4  23456      0t0  TCP *:80 (LISTEN)",
+"linux|strace": "socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 5\nconnect(5, {sa_family=AF_INET, sin_port=htons(443),\n  sin_addr=inet_addr(\"93.184.215.14\")}, 16) = 0\nsendto(5, \"GET / HTTP/1.1\\r\\nHost: example.com\\r\\n\", 38, 0) = 38",
+"linux|sysctl": "net.ipv4.ip_forward = 0",
+"linux|ulimit": "1048576",
+"linux|sudo / su": "[sudo] password for liviu:\n[השירות הופעל מחדש — אין פלט נוסף]",
+"linux|whoami / id / groups": "liviu",
+"linux|who / w / last": " 10:15:01 up 12 days,  3:24,  1 user,  load average: 0.42, 0.35, 0.28\nUSER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT\nliviu    pts/0    192.168.1.50     09:15    0.00s  0.42s  0.01s w",
+"linux|useradd / usermod / userdel": "Adding user `dana' ...\nAdding new group `dana' (1002) ...\nAdding new user `dana' (1002) with group `dana' ...\nCreating home directory `/home/dana' ...\nNew password:\nRetype new password:\npasswd: password updated successfully",
+"linux|passwd": "Changing password for liviu.\nCurrent password:\nNew password:\nRetype new password:\npasswd: password updated successfully",
+"linux|groupadd / getent": "",
+"linux|chmod": "",
+"linux|chown / chgrp": "",
+"linux|umask": "0022",
+"linux|ls -l (הרשאות)": "-rw-r----- 1 root shadow 1542 Dec 20 08:00 /etc/shadow",
+"linux|getfacl / setfacl": "# file: data\n# owner: liviu\n# group: liviu\nuser::rwx\ngroup::r-x\nother::r-x",
+"linux|ssh-keygen": "Generating public/private ed25519 key pair.\nEnter file in which to save the key (/home/liviu/.ssh/id_ed25519):\nEnter passphrase (empty for no passphrase):\nYour identification has been saved in /home/liviu/.ssh/id_ed25519\nYour public key has been saved in /home/liviu/.ssh/id_ed25519.pub\nThe key fingerprint is:\nSHA256:xYzAbC123... liviu@laptop",
+"linux|fail2ban-client": "Status for the jail: sshd\n|- Filter\n|  |- Currently failed: 2\n|  |- Total failed:     47\n`- Actions\n   |- Currently banned: 1\n   |- Total banned:     12\n   `- Banned IP list:   203.0.113.5",
+"linux|apt": "Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease\nGet:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]\nFetched 126 kB in 1s (98.4 kB/s)\nReading package lists... Done\n3 packages can be upgraded. Run 'apt list --upgradable' to see them.",
+"linux|dpkg": "Selecting previously unselected package mypackage.\nPreparing to unpack package.deb ...\nUnpacking mypackage (1.2.3) ...\nSetting up mypackage (1.2.3) ...",
+"linux|dnf / yum": "Last metadata expiration check: 0:12:34 ago on Mon Dec 28 10:00:00 2026.\nDependencies resolved.\n======================================================================\n Package      Architecture   Version          Repository    Size\n======================================================================\nInstalling:\n nginx        x86_64         1:1.26.2-1.fc41  updates       42 k\n\nTransaction Summary\n======================================================================\nInstall  1 Package\n\nIs this ok [y/N]: y\nComplete!",
+"linux|rpm": "nginx-1.26.2-1.fc41.x86_64\nnginx-filesystem-1.26.2-1.fc41.noarch",
+"linux|pacman": ":: Synchronizing package databases...\n core is up to date\n extra is up to date\n:: Starting full system upgrade...\n there is nothing to do",
+"linux|snap / flatpak": "Name    Version    Rev    Tracking       Publisher   Notes\ncode    1.96.2     123    latest/stable  vscode**    classic\ncore22  20241119   1722   latest/stable  canonical** base",
+"linux|lsblk / blkid / fdisk": "NAME   FSTYPE FSVER LABEL UUID                                 MOUNTPOINTS\nsda\n|-sda1 vfat   FAT32       1A2B-3C4D                            /boot/efi\n`-sda2 ext4   1.0         a1b2c3d4-e5f6-7890-abcd-ef1234567890 /\nsdb\n`-sdb1 ext4   1.0   Data  f6e5d4c3-b2a1-0987-fedc-ba0987654321 /data",
+"linux|mkfs": "mke2fs 1.47.0 (5-Feb-2023)\nCreating filesystem with 121896960 4k blocks and 30531584 inodes\nFilesystem UUID: a1b2c3d4-e5f6-7890-abcd-ef1234567890\nWriting superblocks and filesystem accounting information: done",
+"linux|fsck": "fsck from util-linux 2.39.3\ne2fsck 1.47.0 (5-Feb-2023)\n/dev/sdb1: clean, 152340/30531584 files, 12045678/121896960 blocks",
+"linux|dd": "1234567890 bytes (1.2 GB, 1.1 GiB) copied, 45 s, 27.4 MB/s\n2048+0 records in\n2048+0 records out\n8589934592 bytes (8.6 GB, 8.0 GiB) copied, 312 s, 27.5 MB/s",
+"linux|/etc/fstab": "# <file system> <mount point>   <type>  <options>       <dump>  <pass>\nUUID=a1b2c3d4-e5f6-7890-abcd-ef1234567890 /               ext4    errors=remount-ro 0       1\nUUID=1A2B-3C4D  /boot/efi       vfat    umask=0077      0       1\nUUID=f6e5d4c3-b2a1-0987-fedc-ba0987654321 /data           ext4    defaults        0       2",
+"linux|findmnt / df -T": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime,errors=remount-ro\n|-/boot/efi /dev/sda1 vfat rw,relatime\n`-/data /dev/sdb1 ext4  rw,relatime",
+"linux|md5sum / sha256sum": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08  ubuntu.iso",
+"linux|base64 / gpg": "",
+"linux|sleep / timeout / time": "[הטרמינל ממתין 5 שניות ואז חוזרת שורת הפקודה]",
+"linux|seq / shuf / bc": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+"linux|man / --help / apropos": "GREP(1)                     User Commands                    GREP(1)\n\nNAME\n       grep - print lines that match patterns\n\nSYNOPSIS\n       grep [OPTION...] PATTERNS [FILE...]\n[מסך מדריך — / לחיפוש, q ליציאה]",
+"linux|clear / reset": "",
+"linux|exit / logout": "logout\nConnection to 192.168.1.10 closed.",
+"cisco|show version": "Cisco IOS Software, C2960X Software (C2960X-UNIVERSALK9-M),\nVersion 15.2(7)E7, RELEASE SOFTWARE (fc3)\nSW-Floor2 uptime is 12 weeks, 3 days, 4 hours, 22 minutes\nSystem image file is \"flash:c2960x-universalk9-mz.152-7.E7.bin\"\ncisco WS-C2960X-48FPS-L (APM86XXX) processor with 524288K bytes of memory.\nModel number                    : WS-C2960X-48FPS-L\nSystem serial number            : FOC1234A5BC",
+"cisco|show running-config": "Building configuration...\n\nCurrent configuration : 5234 bytes\n!\nversion 15.2\nhostname SW-Floor2\n!\ninterface GigabitEthernet0/1\n description LAN-Gateway\n switchport mode access\n switchport access vlan 20\n!\ninterface Vlan10\n ip address 192.168.10.2 255.255.255.0\n!\nip default-gateway 192.168.10.1\nend",
+"cisco|show startup-config": "Using 5234 out of 65536 bytes\n!\nversion 15.2\nhostname SW-Floor2\n!\ninterface GigabitEthernet0/1\n switchport mode access\n switchport access vlan 20\nend",
+"cisco|show ip interface brief": "Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     192.168.1.1     YES manual up                    up\nGigabitEthernet0/1     unassigned      YES unset  administratively down down\nVlan10                 192.168.10.2    YES manual up                    up\nVlan20                 192.168.20.1    YES manual up                    up",
+"cisco|show interfaces status": "Port      Name               Status       Vlan       Duplex  Speed Type\nGi0/1     PC-Office          connected    20         a-full  a-1000 10/100/1000BaseTX\nGi0/2                        notconnect   20         auto    auto   10/100/1000BaseTX\nGi0/24    Uplink-Core        connected    trunk      a-full  a-1000 10/100/1000BaseTX",
+"cisco|show interfaces": "GigabitEthernet0/1 is up, line protocol is up (connected)\n  Hardware is Gigabit Ethernet, address is aabb.ccdd.eeff\n  Description: PC-Office\n  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec,\n  Full-duplex, 1000Mb/s, media type is 10/100/1000BaseTX\n     152340 packets input, 98234012 bytes, 0 no buffer\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     140210 packets output, 76450123 bytes, 0 underruns\n     0 output errors, 0 collisions",
+"cisco|show vlan brief": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Gi0/3, Gi0/4\n10   Management                       active    Gi0/24\n20   Users                            active    Gi0/1, Gi0/2, Gi0/5\n30   Printers                         active    Gi0/6",
+"cisco|show mac address-table": "          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  20    aabb.ccdd.1122    DYNAMIC     Gi0/1\n  20    aabb.ccdd.3344    DYNAMIC     Gi0/5\n  10    0011.2233.4455    DYNAMIC     Gi0/24\nTotal Mac Addresses for this criterion: 3",
+"cisco|show ip route": "Codes: L - local, C - connected, S - static, R - RIP, O - OSPF\n\nGateway of last resort is 192.168.1.254 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 192.168.1.254\nC     192.168.1.0/24 is directly connected, GigabitEthernet0/0\nC     192.168.20.0/24 is directly connected, Vlan20\nO     10.10.0.0/16 [110/2] via 192.168.1.2, 01:23:45, GigabitEthernet0/0",
+"cisco|show arp": "Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  192.168.1.1             -   aabb.ccdd.eeff  ARPA   Vlan10\nInternet  192.168.1.50           12   1122.3344.5566  ARPA   Vlan20\nInternet  192.168.1.254           5   6677.8899.aabb  ARPA   Vlan10",
+"cisco|show spanning-tree": "VLAN0020\n  Spanning tree enabled protocol ieee\n  Root ID    Priority    32788\n             Address     aabb.ccdd.0001\n             Cost        4\n             Port        25 (GigabitEthernet0/24)\n  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)\n             Address     aabb.ccdd.eeff\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nGi0/1               Desg FWD 4         128.1    P2p Edge\nGi0/24              Root FWD 4         128.24   P2p",
+"cisco|show etherchannel summary": "Group  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Gi0/23(P)  Gi0/24(P)\n\nFlags:  D - down        P - bundled in port-channel\n        S - Layer2      U - in use",
+"cisco|show cdp neighbors": "Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge\n                  S - Switch, H - Host, I - IGMP, r - Repeater\n\nDevice ID        Local Intrfce     Holdtme    Capability  Platform  Port ID\nSW-Core          Gig 0/24          142        S I         WS-C3850  Gig 1/0/1\nAP-Floor2        Gig 0/10          121        T I         AIR-AP2802 Gig 0",
+"cisco|show lldp neighbors": "Capability codes:\n    (R) Router, (B) Bridge, (T) Telephone, (W) WLAN Access Point\n\nDevice ID           Local Intf     Hold-time  Capability      Port ID\nphone-office        Gi0/7          120        T               001122334455\nSW-Core             Gi0/24         120        B               Gi1/0/1\n\nTotal entries displayed: 2",
+"cisco|show logging": "Syslog logging: enabled (0 messages dropped, 12 messages rate-limited)\n    Console logging: level debugging, 152 messages logged\n    Monitor logging: level debugging, 0 messages logged\n    Buffer logging:  level debugging, 152 messages logged\n\n*Dec 28 09:15:01.123: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up\n*Dec 28 09:15:02.456: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up\n*Dec 28 10:02:11.789: %LINK-3-UPDOWN: Interface GigabitEthernet0/5, changed state to down",
+"cisco|show processes cpu": "CPU utilization for five seconds: 7%/2%; one minute: 6%; five minutes: 5%\n PID Runtime(ms)     Invoked      uSecs   5Sec   1Min   5Min TTY Process\n   1           12        152         78  0.00%  0.00%  0.00%   0 Chunk Manager\n  45        12340      98234        125  1.20%  0.98%  0.85%   0 IP Input\n  67         8420      45210        186  0.80%  0.65%  0.60%   0 Spanning Tree",
+"cisco|show flash:": "Directory of flash:/\n\n    2  -rwx     28345678  Dec 20 2026 08:00:00 +02:00  c2960x-universalk9-mz.152-7.E7.bin\n    3  -rwx         5234  Dec 28 2026 09:15:00 +02:00  config.text\n    4  -rwx         4096  Dec 28 2026 09:15:00 +02:00  vlan.dat\n\n122185728 bytes total (93456768 bytes free)",
+"cisco|show inventory": "NAME: \"1\", DESCR: \"WS-C2960X-48FPS-L\"\nPID: WS-C2960X-48FPS-L  , VID: V05  , SN: FOC1234A5BC\n\nNAME: \"GigabitEthernet0/1\", DESCR: \"1000BaseTX SFP\"\nPID: GLC-T              , VID: V01  , SN: FNS1234A5BC",
+"cisco|show users": "    Line       User       Host(s)              Idle       Location\n*  0 con 0     admin      idle                 00:00:00\n   1 vty 0     tech       idle                 00:05:32   192.168.1.50",
+"cisco|show clock": "10:15:01.123 IST Mon Dec 28 2026",
+"cisco|ping": "Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 192.168.1.1, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms",
+"cisco|traceroute": "Type escape sequence to abort.\nTracing the route to 8.8.8.8\n\n  1 192.168.1.254 1 msec 1 msec 1 msec\n  2 10.0.0.1 8 msec 9 msec 8 msec\n  3 8.8.8.8 12 msec 11 msec 12 msec",
+"cisco|ssh / telnet (מהמכשיר)": "Password:\nSW-Core#\n[מחוברים כעת למכשיר המרוחק. Ctrl+Shift+6 ואז x לחזרה]",
+"cisco|debug": "DHCPD: DHCPDISCOVER received from client 0111.2233.4455 on interface Vlan20.\nDHCPD: Sending DHCPOFFER to client 0111.2233.4455 (192.168.20.50).\nDHCPD: DHCPREQUEST received from client 0111.2233.4455.\nDHCPD: Sending DHCPACK to client 0111.2233.4455 (192.168.20.50).\nAll possible debugging has been turned off",
+"cisco|enable / configure terminal": "Enter configuration commands, one per line.  End with CNTL/Z.",
+"cisco|hostname": "[הפרומפט משתנה מיד ל־SW-Floor2(config)#]",
+"cisco|interface — כתובת IP והפעלה": "*Dec 28 10:15:01.123: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up\n*Dec 28 10:15:02.456: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up",
+"cisco|ip default-gateway": "",
+"cisco|banner motd": "",
+"cisco|ntp server / clock set": "",
+"cisco|logging host": "",
+"cisco|vlan — יצירת VLAN": "",
+"cisco|switchport access vlan": "",
+"cisco|switchport mode trunk": "",
+"cisco|spanning-tree portfast": "%Warning: portfast should only be enabled on ports connected to a single\nhost. Connecting hubs, concentrators, switches, bridges, etc... to this\ninterface when portfast is enabled, can cause temporary bridging loops.",
+"cisco|etherchannel — חיבור פורטים": "Creating a port-channel interface Port-channel 1",
+"cisco|ip route — נתיב סטטי": "",
+"cisco|router ospf": "",
+"cisco|ip dhcp pool": "",
+"cisco|ip helper-address": "",
+"cisco|show ip dhcp binding": "Bindings from all pools not associated with VRF:\nIP address          Client-ID/              Lease expiration        Type\n                    Hardware address\n192.168.20.50       0111.2233.4455          Dec 29 2026 10:15 AM    Automatic\n192.168.20.51       0166.7788.99aa          Dec 29 2026 11:02 AM    Automatic",
+"cisco|enable secret": "",
+"cisco|username — משתמש מקומי": "",
+"cisco|line vty / console": "",
+"cisco|ip ssh — הפעלת SSH": "The name for the keys will be: SW-Floor2.example.local\n% The key modulus size is 2048 bits\n% Generating 2048 bit RSA keys, keys will be non-exportable...[OK]\n*Dec 28 10:15:01.123: %SSH-5-ENABLED: SSH 1.99 has been enabled",
+"cisco|access-list — רשימת גישה ACL": "",
+"cisco|ip access-group": "",
+"cisco|service password-encryption": "",
+"cisco|copy running-config startup-config": "Destination filename [startup-config]?\nBuilding configuration...\n[OK]",
+"cisco|copy tftp — גיבוי ושחזור קבצים": "Address or name of remote host []? 192.168.1.100\nDestination filename [sw-floor2-confg]?\n!!\n5234 bytes copied in 0.412 secs (12704 bytes/sec)",
+"cisco|reload": "Proceed with reload? [confirm]\n[המכשיר מאתחל — החיבור נסגר]",
+"cisco|erase startup-config": "Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]\n[OK]\nErase of nvram: complete",
+"cisco|boot system": "",
+"checkpoint|show version all": "Product version Check Point Gaia R81.20\nOS build 634\nOS kernel version 3.10.0-957.21.3cpx86_64\nOS edition 64-bit\n[Expert mode]",
+"checkpoint|show hostname": "fw1",
+"checkpoint|show interface": "Interface eth0\n    state on\n    mac-addr 00:1c:7f:aa:bb:cc\n    type ethernet\n    link-state link up\n    mtu 1500\n    ipv4-address 203.0.113.2/30\n    comments WAN",
+"checkpoint|show route": "Codes: C - directly connected, S - static, R - RIP, B - BGP,\n       O - OSPF, D - default\n\nC 192.168.1.0/24 is directly connected, eth1\nC 203.0.113.0/30 is directly connected, eth0\nS 10.10.0.0/16 via 192.168.1.2, eth1\nD 0.0.0.0/0 via 203.0.113.1, eth0",
+"checkpoint|show arp": "192.168.1.50 at 00:11:22:33:44:55 on eth1\n192.168.1.51 at 00:66:77:88:99:aa on eth1\n203.0.113.1 at 00:aa:bb:cc:dd:ee on eth0",
+"checkpoint|show configuration": "set hostname fw1\nset interface eth0 ipv4-address 203.0.113.2 mask-length 30\nset interface eth0 state on\nset interface eth1 ipv4-address 192.168.1.1 mask-length 24\nset interface eth1 state on\nset static-route default nexthop gateway address 203.0.113.1 on\nset dns primary 8.8.8.8\nset ntp active on",
+"checkpoint|show asset all": "Platform: Check Point 6200\nSerial Number: 1234AB5678\nCPU Model: Intel(R) Xeon(R) CPU E3-1275 v6\nCPU Cores: 4\nMemory: 16384 MB\nDisk: 480 GB SSD",
+"checkpoint|show dns": "Primary: 8.8.8.8\nSecondary: 1.1.1.1\nSuffix: example.local",
+"checkpoint|show ntp": "NTP is active\nPrimary server: 0.pool.ntp.org\nSecondary server: 1.pool.ntp.org\nStatus: synchronized",
+"checkpoint|show ssh server": "SSH server is on\nSSH server port: 22",
+"checkpoint|set hostname": "",
+"checkpoint|set interface — כתובת IP": "",
+"checkpoint|add interface vlan": "",
+"checkpoint|set static-route": "",
+"checkpoint|set dns": "",
+"checkpoint|set ntp": "",
+"checkpoint|add user / set user password": "Enter new password:\nEnter new password again:\nUser tech was added successfully.",
+"checkpoint|set ssh server": "",
+"checkpoint|set syslog": "",
+"checkpoint|set snmp": "",
+"checkpoint|save config": "Configuration saved.",
+"checkpoint|lock database / unlock database": "Database lock was taken successfully.",
+"checkpoint|add backup local": "Creating backup package...\nBackup file: /var/log/CPbackup/backups/backup_fw1_28_12_2026.tgz\nBackup completed successfully.",
+"checkpoint|add snapshot / set snapshot revert": "Creating snapshot BeforeUpgrade...\nSnapshot was created successfully.\n\nSnapshots:\nBeforeUpgrade    28 Dec 2026    Before R82 upgrade",
+"checkpoint|reboot / halt": "Are you sure you want to reboot? (y/n) y\n[חומת האש מאתחלת — החיבור נסגר]",
+"checkpoint|expert": "Enter expert password:\nYou are in expert mode.\n[Expert@fw1:0]#",
+"checkpoint|fw stat": "HOST      POLICY     DATE\nlocalhost Standard   28Dec2026  09:15:02 :  [>eth0] [<eth0] [>eth1] [<eth1]",
+"checkpoint|cpstat fw": "Overall Status: OK\nConnections: 15234\nPeak connections: 28450\nAccepted packets: 152340982\nDropped packets: 45210\nLogged packets: 982340",
+"checkpoint|fw ctl pstat": "System Capacity Summary:\nMemory used: 42% (6.8 GB out of 16 GB)\nConcurrent Connections: 15234 (Unlimited)\nAggressive Aging is enabled, not active\n\nHash kernel memory (hmem) statistics:\nTotal memory allocated: 512 MB",
+"checkpoint|fw tab -t connections": "-------- connections --------\ndynamic, id 8158, attributes: keep, sync, expires 30, limit unlimited\n#vals: 15234, #peak: 28450, #slinks: 30468",
+"checkpoint|fw monitor": "fw monitor: getting interface list (may take a while...)\nfw monitor: installing monitor filter:\naccept;\nfw monitor: filter installed successfully\n\neth1:i[4]: 192.168.1.50 -> 8.8.8.8 (ICMP) len=60\neth1:I[4]: 192.168.1.50 -> 8.8.8.8 (ICMP) len=60\neth0:o[4]: 203.0.113.2 -> 8.8.8.8 (ICMP) len=60\neth0:O[4]: 203.0.113.2 -> 8.8.8.8 (ICMP) len=60\n^C\nfw monitor: filter removed",
+"checkpoint|fw ctl debug — איתור חסימות": ";fw_log_drop: Packet proto=6 192.168.1.50:52341 -> 10.10.0.5:3389 dropped by fw_send_log_drop Reason: Rulebase drop - rule 12;\n;fw_log_drop: Packet proto=17 192.168.1.51:53 -> 8.8.8.8:53 dropped by fw_send_log_drop Reason: Rulebase drop - rule 12;\n^C",
+"checkpoint|tcpdump": "tcpdump: verbose output suppressed, use -v for full protocol decode\nlistening on eth1, link-type EN10MB (Ethernet), capture size 262144 bytes\n10:15:01.123456 IP 192.168.1.50.52341 > 8.8.8.8.443: Flags [S], seq 123456\n10:15:01.135789 IP 8.8.8.8.443 > 192.168.1.50.52341: Flags [S.], seq 789012\n^C\n2 packets captured",
+"checkpoint|cpview": "CPVIEW\n[Overview] [Network] [CPU] [Memory] [Blades]\n\nCPU Usage:        23%\nMemory Usage:     42%\nConnections:      15234\nThroughput:       184 Mbps\n\nInterface    RX Mbps    TX Mbps    Drops\neth0            92.4       91.8        0\neth1            91.6       92.2        0\n[מסך חי — q ליציאה]",
+"checkpoint|cphaprob stat": "Cluster Mode:   High Availability (Primary Up)\n\nNumber     Unique Address  Assigned Load   State          Name\n1 (local)  192.168.1.2     100%            ACTIVE         fw1\n2          192.168.1.3     0%              STANDBY        fw2",
+"checkpoint|clusterXL_admin": "Setting member to administratively down state...\nMember is now in DOWN state. Traffic will pass through the peer.",
+"checkpoint|vpn tu": "Check Point VPN-1 Tunnel Utility\n(1) List all IKE SAs\n(2) List all IPsec SAs\n(3) Delete IKE SA\n(4) Delete IPsec SA\n(7) Exit\nEnter your choice: 1\n\nPeer 203.0.113.10: IKE SA established, IPsec SA established",
+"checkpoint|cplic print": "Host             Expiration  Features\n192.168.1.1      31Dec2027   CPSG-VSX-10 CPSB-FW CPSB-VPN CPSB-IPS\n                             CPSB-URLF CPSB-APCL CPSB-AV CPSB-ABOT",
+"checkpoint|cp_conf sic state": "Trust State: Trust established\nSIC Name: CN=fw1,O=mgmt.example.local",
+"checkpoint|fw unloadlocal": "Unloading Security Policy...\nPolicy unloaded successfully.",
+"checkpoint|cpstop / cpstart": "Stopping Check Point services...\nCPD: Stopped\nFWD: Stopped\nCheck Point services stopped.\n\nStarting Check Point services...\nCPD: Started\nFWD: Started\nCheck Point services started.",
+"checkpoint|cpinfo": "Collecting information...\nThis may take several minutes.\ncpinfo file created: /var/log/cpinfo.tgz",
+"checkpoint|df -h / free -m": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda6        40G   18G   20G  48% /\n/dev/sda7       200G   85G  105G  45% /var/log\ntmpfs           7.8G     0  7.8G   0% /dev/shm",
+"checkpoint|top": "top - 10:15:01 up 45 days,  3:24,  1 user,  load average: 0.84\nTasks: 214 total,   1 running, 213 sleeping\n%Cpu(s): 12.4 us,  8.2 sy,  0.0 ni, 79.2 id\nMiB Mem :  15872.4 total,   4210.5 free,   6820.3 used\n\n    PID USER      PR  NI    VIRT    RES  %CPU  %MEM     TIME+ COMMAND\n   4521 admin     20   0 4125600 882120  18.2   5.4   42:31 fwd\n   3845 admin     20   0 1523400 412560   6.4   2.5   18:12 cpd\n[מסך חי — q ליציאה]",
+"checkpoint|ps aux": "admin     4521 18.2  5.4 4125600 882120 ?  Sl   Dec20  42:31 fwd\nadmin     3845  6.4  2.5 1523400 412560 ?  Sl   Dec20  18:12 cpd",
+"checkpoint|ip a / netstat -rn": "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP\n    inet 203.0.113.2/30 brd 203.0.113.3 scope global eth0\n3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 state UP\n    inet 192.168.1.1/24 brd 192.168.1.255 scope global eth1",
+"checkpoint|fw ver / cat /etc/cp-release": "This is Check Point's software version R81.20 - Build 634",
+"checkpoint|tail -f $FWDIR/log/fw.log": "28Dec2026 10:15:01 accept 192.168.1.50 > eth1 rule: 5; src: 192.168.1.50; dst: 8.8.8.8; proto: tcp; service: 443;\n28Dec2026 10:15:03 drop 192.168.1.51 > eth1 rule: 12; src: 192.168.1.51; dst: 10.10.0.5; proto: tcp; service: 3389;\n[שורות חדשות בזמן אמת — Ctrl+C לעצירה]"
+};
+
 /* Comparison table: [action, windows, linux, note] */
 var CMP = [
 ["כתובת IP של המחשב","ipconfig /all","ip a","בלינוקס ip מחליפה את ifconfig הישנה"],
@@ -579,166 +1143,376 @@ var CMP = [
 </script>
 <script>
 "use strict";
-var state = { os:"windows", shell:"all", cat:"all", q:"", ess:false, expanded:false };
+var OS = {
+  windows:    { name:"Windows",     accent:"var(--win)",   soft:"var(--win-soft)",   shells:["CMD","PowerShell"] },
+  linux:      { name:"Linux",       accent:"var(--lin)",   soft:"var(--lin-soft)",   shells:[] },
+  cisco:      { name:"Cisco",       accent:"var(--cisco)", soft:"var(--cisco-soft)", shells:[] },
+  checkpoint: { name:"Check Point", accent:"var(--cp)",    soft:"var(--cp-soft)",    shells:["clish","expert"] }
+};
+var state = { os:"windows", shell:"all", cat:"all", q:"", ess:false, multi:false,
+              open:{ "windows|ipconfig":true } };
 var grid = document.getElementById("grid");
 var chipsEl = document.getElementById("chips");
+var segEl = document.getElementById("shellSeg");
 var resultLine = document.getElementById("resultLine");
+var expandBtn = document.getElementById("expandBtn");
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function key(c){ return c.os + "|" + c.name; }
+function shellFilterOn(){ return OS[state.os].shells.length > 0; }
 
-var winList = DB.filter(function(c){return c.os==="windows";});
-var linList = DB.filter(function(c){return c.os==="linux";});
-document.getElementById("statWin").textContent = winList.length;
-document.getElementById("statLin").textContent = linList.length;
-document.getElementById("statEss").textContent = DB.filter(function(c){return c.tags.indexOf("e")>-1;}).length;
-document.getElementById("winCount").textContent = winList.length;
-document.getElementById("linCount").textContent = linList.length;
+function count(os){ return DB.filter(function(c){ return c.os===os; }).length; }
+document.getElementById("statWin").textContent = count("windows");
+document.getElementById("statLin").textContent = count("linux");
+document.getElementById("statCisco").textContent = count("cisco");
+document.getElementById("statCp").textContent = count("checkpoint");
+document.getElementById("statEss").textContent = DB.filter(function(c){ return c.tags.indexOf("e")>-1; }).length;
+document.getElementById("winCount").textContent = count("windows");
+document.getElementById("linCount").textContent = count("linux");
+document.getElementById("ciscoCount").textContent = count("cisco");
+document.getElementById("cpCount").textContent = count("checkpoint");
 
+/* ---------- filters ---------- */
 function categories(){
   var seen = [], out = [];
   DB.forEach(function(c){
-    if(c.os!==state.os) return;
-    if(state.os==="windows" && state.shell!=="all" && c.shell!==state.shell) return;
-    if(seen.indexOf(c.cat)===-1){ seen.push(c.cat); out.push(c.cat); }
+    if(c.os !== state.os) return;
+    if(shellFilterOn() && state.shell !== "all" && c.shell !== state.shell) return;
+    if(seen.indexOf(c.cat) === -1){ seen.push(c.cat); out.push(c.cat); }
   });
   return out;
 }
+var chipsSig = "", segSig = "";
 function renderChips(){
   var cats = categories();
-  if(state.cat!=="all" && cats.indexOf(state.cat)===-1) state.cat = "all";
-  var html = '<button class="chip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">כל הקטגוריות</button>';
+  if(state.cat !== "all" && cats.indexOf(state.cat) === -1) state.cat = "all";
+  var sig = state.os + "|" + state.shell + "|" + state.cat + "|" + cats.join(",");
+  if(sig === chipsSig) return;
+  chipsSig = sig;
+  var focused = chipsEl.contains(document.activeElement) ? document.activeElement.getAttribute("data-cat") : null;
+  var html = '<button class="chip" data-cat="all" aria-pressed="' + (state.cat==="all") + '">כל הקטגוריות</button>';
   cats.forEach(function(cat){
-    html += '<button class="chip" data-cat="'+esc(cat)+'" aria-pressed="'+(state.cat===cat)+'">'+esc(cat)+'</button>';
+    html += '<button class="chip" data-cat="' + esc(cat) + '" aria-pressed="' + (state.cat===cat) + '">' + esc(cat) + "</button>";
   });
   chipsEl.innerHTML = html;
+  if(focused){
+    var btn = chipsEl.querySelector('[data-cat="' + focused.replace(/"/g,'\\"') + '"]');
+    if(btn) btn.focus();
+  }
+}
+function renderShellSeg(){
+  var shells = OS[state.os].shells;
+  var sig = state.os + "|" + state.shell;
+  if(sig === segSig) return;
+  segSig = sig;
+  if(!shells.length){ segEl.style.display = "none"; segEl.innerHTML = ""; return; }
+  segEl.style.display = "";
+  var focused = segEl.contains(document.activeElement) ? document.activeElement.getAttribute("data-shell") : null;
+  var html = '<button data-shell="all" aria-pressed="' + (state.shell==="all") + '">הכול</button>';
+  shells.forEach(function(sh){
+    html += '<button data-shell="' + esc(sh) + '" aria-pressed="' + (state.shell===sh) + '">' + esc(sh) + "</button>";
+  });
+  segEl.innerHTML = html;
+  if(focused){
+    var btn = segEl.querySelector('[data-shell="' + focused + '"]');
+    if(btn) btn.focus();
+  }
 }
 function matches(c){
-  if(c.os!==state.os) return false;
-  if(state.os==="windows" && state.shell!=="all" && c.shell!==state.shell) return false;
-  if(state.cat!=="all" && c.cat!==state.cat) return false;
-  if(state.ess && c.tags.indexOf("e")===-1) return false;
+  if(c.os !== state.os) return false;
+  if(shellFilterOn() && state.shell !== "all" && c.shell !== state.shell) return false;
+  if(state.cat !== "all" && c.cat !== state.cat) return false;
+  if(state.ess && c.tags.indexOf("e") === -1) return false;
   if(state.q){
-    var hay = (c.name+" "+c.title+" "+c.desc+" "+c.when+" "+c.cat+" "+c.ex+" "+c.flags).toLowerCase();
+    var hay = (c.name + " " + c.title + " " + c.desc + " " + c.when + " " + c.cat + " " + c.shell + " " + c.ex + " " + c.flags).toLowerCase();
     var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    for(var i=0;i<words.length;i++){ if(hay.indexOf(words[i])===-1) return false; }
+    for(var i=0;i<words.length;i++){ if(hay.indexOf(words[i]) === -1) return false; }
   }
   return true;
 }
+
+/* ---------- terminal (input + sample output) ---------- */
+function basePrompt(c){
+  if(c.os === "windows") return c.shell === "PowerShell" ? "PS C:\\Users\\Liviu>" : "C:\\Users\\Liviu>";
+  if(c.os === "linux") return "liviu@ubuntu:~$";
+  if(c.os === "cisco") return "Switch#";
+  return c.shell === "expert" ? "[Expert@fw1:0]#" : "fw1>";
+}
+var PROMPT_SEQ = {
+  "windows|cd": ["C:\\Users\\Liviu>", "C:\\Users\\Liviu\\Documents>", "C:\\Users\\Liviu>"],
+  "windows|pushd / popd": ["C:\\Users\\Liviu>", "Z:\\>"],
+  "windows|Set-Location (cd)": ["PS C:\\Users\\Liviu>", "PS C:\\Users\\Liviu\\Documents>"],
+  "linux|cd / pwd": ["liviu@ubuntu:~$", "liviu@ubuntu:/var/log$", "liviu@ubuntu:/var/log$"],
+  "windows|diskpart": ["C:\\Users\\Liviu>", "DISKPART>", "DISKPART>", "DISKPART>"]
+};
+var FINAL_PROMPT = {
+  "windows|cd": "D:\\Backup>",
+  "windows|pushd / popd": "C:\\Users\\Liviu>",
+  "windows|Set-Location (cd)": "PS HKLM:\\SOFTWARE>",
+  "linux|cd / pwd": "liviu@ubuntu:~$",
+  "windows|diskpart": "DISKPART>",
+  "windows|expert": "[Expert@fw1:0]#"
+};
+var MAIN_AFTER = { "checkpoint|add user / set user password":1, "cisco|ip ssh — הפעלת SSH":2 };
+var OUT_AFTER = {
+  "windows|diskpart": {
+    1: "  Disk ###  Status         Size     Free     Dyn  Gpt\n  --------  -------------  -------  -------  ---  ---\n  Disk 0    Online          238 GB      0 B        *\n  Disk 1    Online          465 GB  1024 KB",
+    2: "Disk 1 is now the selected disk.",
+    3: "  Partition ###  Type              Size     Offset\n  -------------  ----------------  -------  -------\n  Partition 1    Primary            465 GB  1024 KB"
+  },
+  "linux|cd / pwd": { 1: "/var/log" }
+};
+var NO_FINAL = {
+  "windows|exit":1, "windows|shutdown":1, "windows|Restart-Computer / Stop-Computer":1,
+  "linux|shutdown / reboot / poweroff":1, "linux|exit / logout":1,
+  "cisco|reload":1, "checkpoint|reboot / halt":1
+};
+function ciscoPrompts(lines){
+  var host = "Switch";
+  var mode = (lines[0].trim() === "enable") ? ">" : "#";
+  var prompts = [];
+  lines.forEach(function(line){
+    var t = line.trim();
+    prompts.push(host + mode);
+    if(t === "enable") mode = "#";
+    else if(t === "configure terminal" || t === "conf t") mode = "(config)#";
+    else if(/^hostname\s+/.test(t)) host = t.split(/\s+/)[1];
+    else if(/^interface\s/.test(t)) mode = "(config-if)#";
+    else if(/^vlan\s+\d+/.test(t)) mode = "(config-vlan)#";
+    else if(/^line\s/.test(t)) mode = "(config-line)#";
+    else if(/^router\s/.test(t)) mode = "(config-router)#";
+    else if(/^ip dhcp pool/.test(t)) mode = "(config-dhcp)#";
+    else if(/^ip access-list/.test(t)) mode = "(config-ext-nacl)#";
+    else if(t === "end") mode = "#";
+    else if(t === "exit") mode = (mode === "(config)#") ? "#" : "(config)#";
+  });
+  return { prompts:prompts, final:host + mode };
+}
+function outHtml(out){
+  var lines = out.split("\n").map(function(line){
+    var heb = /[\u0590-\u05FF]/.test(line);
+    return '<span' + (heb ? ' class="heb"' : "") + ">" + (esc(line) || " ") + "</span>";
+  }).join("");
+  return '<div class="tout">' + lines + "</div>";
+}
+function termMeta(c){
+  if(c.os === "windows" && c.shell === "CMD")
+    return { cls:"tw-win", title:(c.tags.indexOf("a")>-1 ? "Administrator: Command Prompt" : "Command Prompt"),
+             head:"ככה כותבים אותה ב־CMD — קלט ופלט לדוגמה" };
+  if(c.os === "windows")
+    return { cls:"tw-win", title:"PowerShell", head:"ככה כותבים אותה ב־PowerShell — קלט ופלט לדוגמה" };
+  if(c.os === "linux")
+    return { cls:"tw-lin", title:"liviu@ubuntu: ~", head:"ככה כותבים אותה בטרמינל Linux — קלט ופלט לדוגמה" };
+  if(c.os === "cisco")
+    return { cls:"tw-cisco", title:"Cisco IOS CLI", head:"ככה כותבים אותה ב־CLI של Cisco IOS — קלט ופלט לדוגמה" };
+  if(c.shell === "expert")
+    return { cls:"tw-cp", title:"expert mode", head:"ככה כותבים אותה במצב expert — קלט ופלט לדוגמה" };
+  return { cls:"tw-cp", title:"Gaia clish", head:"ככה כותבים אותה ב־clish של Gaia — קלט ופלט לדוגמה" };
+}
+function termHtml(c){
+  var k = key(c);
+  var lines = c.ex.split("\n");
+  var session = c.tags.indexOf("s") > -1;
+  var out = OUT[k] || "";
+  var prompts, final;
+  if(c.os === "cisco" && session){
+    var cp = ciscoPrompts(lines); prompts = cp.prompts; final = cp.final;
+  } else {
+    prompts = lines.map(function(_, i){ return (PROMPT_SEQ[k] || [])[i] || basePrompt(c); });
+    final = FINAL_PROMPT[k] || basePrompt(c);
+  }
+  if(c.name === "expert") final = "[Expert@fw1:0]#";
+  var mainAfter = (k in MAIN_AFTER) ? MAIN_AFTER[k] : 0;
+  var shown = session ? lines : lines.slice(0, 1);
+  var body = "";
+  shown.forEach(function(line, i){
+    body += '<div class="tl"><span class="prompt">' + esc(prompts[i]) + '</span> <span class="cmd">' + esc(line) + "</span></div>";
+    if(out && i === mainAfter) body += outHtml(out);
+    if(OUT_AFTER[k] && OUT_AFTER[k][i]) body += outHtml(OUT_AFTER[k][i]);
+  });
+  if(!NO_FINAL[k])
+    body += '<div class="tl"><span class="prompt">' + esc(final) + '</span> <span class="cursor"></span></div>';
+
+  var meta = termMeta(c);
+  var html = '<div class="field"><h4>' + esc(meta.head) + "</h4>"
+    + '<div class="tw ' + meta.cls + '">'
+    +   '<div class="tw-bar"><i></i><i></i><i></i><span class="tw-title">' + esc(meta.title) + "</span>"
+    +   '<button class="copy" type="button" title="העתקת הפקודה בלי הפרומפט והפלט">העתק פקודה</button></div>'
+    +   '<div class="tw-body">' + body + "</div></div>";
+
+  if(!out && !OUT_AFTER[k]){
+    html += '<p class="tnote">' + (session
+      ? "הגדרה בלי פלט — אם לא הופיעה הודעת שגיאה, ההגדרה נקלטה."
+      : "הפקודה לא מדפיסה פלט — חזרת שורת הפקודה היא הסימן שהיא הצליחה.") + "</p>";
+  }
+  if(session && c.os === "cisco" && c.name.indexOf("copy running") !== 0)
+    html += '<p class="tnote">בסיום שומרים עם <span class="mono">copy running-config startup-config</span> כדי שההגדרה תשרוד אתחול.</p>';
+  if(session && c.os === "checkpoint" && c.ex.indexOf("save config") === -1)
+    html += '<p class="tnote">בסיום שומרים עם <span class="mono">save config</span> כדי שההגדרה תשרוד אתחול.</p>';
+
+  if(!session && lines.length > 1){
+    html += '<div class="more-ex"><h5>דוגמאות נוספות</h5>';
+    lines.slice(1).forEach(function(line, j){
+      var i = j + 1;
+      if(line.trim().indexOf("#") === 0 || /^\d+\s+\S+\s+\S+\s+\S+\s+\S+\s+/.test(line.trim())){
+        html += '<div class="exline comment">' + esc(line) + "</div>";
+      } else {
+        html += '<div class="exline"><span class="prompt">' + esc(prompts[i]) + "</span> " + esc(line) + "</div>";
+      }
+    });
+    html += "</div>";
+  }
+  return html + "</div>";
+}
 function flagsHtml(flags){
   if(!flags) return "";
-  var items = flags.split("|").map(function(f){ return f.trim(); }).filter(Boolean);
+  var raw = flags.split(" | ").map(function(f){ return f.trim(); }).filter(Boolean);
+  var items = [];
+  raw.forEach(function(seg){
+    if(items.length && items[items.length-1].indexOf(" — ") === -1)
+      items[items.length-1] += " | " + seg;
+    else items.push(seg);
+  });
   var lis = items.map(function(f){
     var idx = f.indexOf(" — ");
-    if(idx>-1) return '<li><span class="mono">'+esc(f.slice(0,idx))+'</span> — '+esc(f.slice(idx+3))+'</li>';
-    return "<li>"+esc(f)+"</li>";
+    if(idx > -1) return '<li><span class="mono">' + esc(f.slice(0, idx)) + "</span> — " + esc(f.slice(idx + 3)) + "</li>";
+    return "<li>" + esc(f) + "</li>";
   }).join("");
-  return '<div class="field"><h4>דגלים ואפשרויות חשובות</h4><ul class="flags">'+lis+"</ul></div>";
+  return '<div class="field"><h4>דגלים ואפשרויות חשובות</h4><ul class="flags">' + lis + "</ul></div>";
 }
-function cardHtml(c, i){
-  var badges = '<span class="badge shell">'+esc(c.shell)+'</span><span class="badge">'+esc(c.cat)+"</span>";
-  if(c.tags.indexOf("e")>-1) badges += '<span class="badge ess">⭐ חיונית</span>';
-  if(c.tags.indexOf("a")>-1) badges += '<span class="badge admin">'+(c.os==="linux"?"sudo":"מנהל")+"</span>";
-  if(c.tags.indexOf("d")>-1) badges += '<span class="badge admin">⚠️ זהירות</span>';
-  return '<article class="card'+(state.expanded?" open":"")+'" data-i="'+i+'">'
-    + '<button class="card-head" aria-expanded="'+state.expanded+'">'
-    +   '<span class="card-top"><span class="cmd-name">'+esc(c.name)+"</span>"+badges+'<span class="chev">▾</span></span>'
-    +   '<span class="card-title" style="display:block">'+esc(c.title)+"</span>"
-    +   '<span class="card-desc" style="display:block">'+esc(c.desc)+"</span>"
+function cardHtml(c){
+  var k = key(c);
+  var open = !!state.open[k];
+  var shellLabel = c.os === "linux" ? "bash" : c.shell;
+  var adminLabel = { windows:"מנהל", linux:"sudo", cisco:"enable", checkpoint:"admin" }[c.os];
+  var badges = '<span class="badge shell">' + esc(shellLabel) + '</span><span class="badge">' + esc(c.cat) + "</span>";
+  if(c.tags.indexOf("e") > -1) badges += '<span class="badge ess">★ חיונית</span>';
+  if(c.tags.indexOf("a") > -1) badges += '<span class="badge admin">' + adminLabel + "</span>";
+  if(c.tags.indexOf("d") > -1) badges += '<span class="badge admin">⚠️ זהירות</span>';
+  return '<article class="card' + (open ? " open" : "") + '" data-key="' + esc(k) + '">'
+    + '<button class="card-head" aria-expanded="' + open + '">'
+    +   '<span class="card-top"><span class="cmd-name">' + esc(c.name) + "</span>" + badges + '<span class="chev">▾</span></span>'
+    +   '<span class="card-title" style="display:block">' + esc(c.title) + "</span>"
+    +   '<span class="card-desc" style="display:block">' + esc(c.desc) + "</span>"
     + "</button>"
     + '<div class="card-body">'
-    +   '<div class="field"><h4>דוגמה מוכנה להעתקה</h4><div class="code"><code>'+esc(c.ex)+'</code><button class="copy" type="button">העתק</button></div></div>'
-    +   '<div class="field"><h4>מתי משתמשים בה?</h4><p>'+esc(c.when)+"</p></div>"
+    +   termHtml(c)
+    +   '<div class="field"><h4>מתי משתמשים בה?</h4><p>' + esc(c.when) + "</p></div>"
     +   flagsHtml(c.flags)
     + "</div></article>";
 }
+function syncExpandLabel(){
+  var cards = grid.querySelectorAll(".card");
+  var allOpen = cards.length > 0 && grid.querySelectorAll(".card.open").length === cards.length;
+  expandBtn.textContent = allOpen ? "סגור הכול" : "פתח הכול";
+}
 function render(){
+  renderShellSeg();
   renderChips();
   var list = DB.filter(matches);
-  var osName = state.os==="windows" ? "Windows" : "Linux";
-  resultLine.innerHTML = "מציג <b>"+list.length+"</b> פקודות "+osName
-    + (state.cat!=="all" ? " בקטגוריית <b>"+esc(state.cat)+"</b>" : "")
-    + (state.q ? ' עבור החיפוש "<b>'+esc(state.q)+'</b>"' : "")
-    + " — לחצו על פקודה לפתיחת ההסבר המלא.";
-  if(!list.length){
-    grid.innerHTML = '<div class="empty">לא נמצאו פקודות שמתאימות לחיפוש.<br>נסו מילה אחרת, או נקו את הסינון.</div>';
-    return;
-  }
-  grid.innerHTML = list.map(cardHtml).join("");
+  if(state.q && list.length === 1) state.open = (function(){ var o = {}; o[key(list[0])] = true; return o; })();
+  resultLine.innerHTML = "מציג <b>" + list.length + "</b> פקודות " + OS[state.os].name
+    + (shellFilterOn() && state.shell !== "all" ? " · " + esc(state.shell) : "")
+    + (state.cat !== "all" ? " בקטגוריית <b>" + esc(state.cat) + "</b>" : "")
+    + (state.ess ? " · חיוניות בלבד" : "")
+    + (state.q ? ' עבור החיפוש "<b>' + esc(state.q) + '</b>"' : "")
+    + " — לחצו על פקודה כדי לראות אותה בטרמינל עם קלט ופלט.";
+  grid.innerHTML = list.length ? list.map(cardHtml).join("")
+    : '<div class="empty">לא נמצאו פקודות שמתאימות לחיפוש.<br>נסו מילה אחרת, או נקו את הסינון.</div>';
+  syncExpandLabel();
 }
 
-/* OS switch */
+/* ---------- interactions ---------- */
 document.querySelectorAll(".os-btn").forEach(function(btn){
   btn.addEventListener("click", function(){
     state.os = btn.getAttribute("data-os");
-    state.cat = "all";
+    state.shell = "all"; state.cat = "all"; state.q = ""; state.ess = false; state.multi = false;
+    document.getElementById("search").value = "";
+    document.getElementById("essBtn").setAttribute("aria-pressed", "false");
     document.querySelectorAll(".os-btn").forEach(function(b){
-      b.setAttribute("aria-pressed", b===btn ? "true" : "false");
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
     });
-    document.documentElement.style.setProperty("--accent", state.os==="windows" ? "var(--win)" : "var(--lin)");
-    document.documentElement.style.setProperty("--accent-soft", state.os==="windows" ? "var(--win-soft)" : "var(--lin-soft)");
-    document.getElementById("shellSeg").style.display = state.os==="windows" ? "" : "none";
+    document.documentElement.style.setProperty("--accent", OS[state.os].accent);
+    document.documentElement.style.setProperty("--accent-soft", OS[state.os].soft);
     render();
   });
 });
-/* shell filter */
-document.querySelectorAll("#shellSeg button").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    state.shell = btn.getAttribute("data-shell");
-    document.querySelectorAll("#shellSeg button").forEach(function(b){
-      b.setAttribute("aria-pressed", b===btn ? "true" : "false");
-    });
-    render();
-  });
+segEl.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-shell]");
+  if(!btn) return;
+  state.shell = btn.getAttribute("data-shell");
+  render();
 });
-/* category chips (delegated) */
 chipsEl.addEventListener("click", function(e){
   var btn = e.target.closest(".chip");
   if(!btn) return;
   state.cat = btn.getAttribute("data-cat");
   render();
 });
-/* search */
 var searchTimer;
 document.getElementById("search").addEventListener("input", function(e){
   clearTimeout(searchTimer);
   var v = e.target.value.trim();
   searchTimer = setTimeout(function(){ state.q = v; render(); }, 120);
 });
-/* essential toggle */
 document.getElementById("essBtn").addEventListener("click", function(){
   state.ess = !state.ess;
   this.setAttribute("aria-pressed", state.ess ? "true" : "false");
   render();
 });
-/* expand all */
-document.getElementById("expandBtn").addEventListener("click", function(){
-  state.expanded = !state.expanded;
-  this.textContent = state.expanded ? "סגור הכול" : "פתח הכול";
-  document.querySelectorAll(".card").forEach(function(card){
-    card.classList.toggle("open", state.expanded);
-    card.querySelector(".card-head").setAttribute("aria-expanded", state.expanded);
+expandBtn.addEventListener("click", function(){
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var allOpen = cards.length > 0 && cards.every(function(card){ return card.classList.contains("open"); });
+  state.multi = !allOpen;
+  cards.forEach(function(card){
+    var k = card.getAttribute("data-key");
+    if(allOpen){ delete state.open[k]; } else { state.open[k] = true; }
+    card.classList.toggle("open", !allOpen);
+    card.querySelector(".card-head").setAttribute("aria-expanded", String(!allOpen));
   });
+  syncExpandLabel();
 });
-/* card open/close + copy (delegated) */
 grid.addEventListener("click", function(e){
   var copyBtn = e.target.closest(".copy");
   if(copyBtn){
-    var code = copyBtn.parentElement.querySelector("code").textContent;
+    var cardEl = copyBtn.closest(".card");
+    var cmd = DB.filter(function(c){ return key(c) === cardEl.getAttribute("data-key"); })[0];
+    var text = cmd ? cmd.ex : "";
     var done = function(){
       copyBtn.textContent = "הועתק ✓";
-      setTimeout(function(){ copyBtn.textContent = "העתק"; }, 1600);
+      setTimeout(function(){ copyBtn.textContent = "העתק פקודה"; }, 1600);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(code); done(); });
-    } else { fallbackCopy(code); done(); }
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
     return;
   }
   var head = e.target.closest(".card-head");
-  if(head){
-    var card = head.parentElement;
-    var open = card.classList.toggle("open");
-    head.setAttribute("aria-expanded", open);
+  if(!head) return;
+  var card = head.parentElement;
+  var k = card.getAttribute("data-key");
+  var willOpen = !card.classList.contains("open");
+  if(willOpen && !state.multi){
+    grid.querySelectorAll(".card.open").forEach(function(other){
+      other.classList.remove("open");
+      other.querySelector(".card-head").setAttribute("aria-expanded", "false");
+      delete state.open[other.getAttribute("data-key")];
+    });
   }
+  card.classList.toggle("open", willOpen);
+  head.setAttribute("aria-expanded", String(willOpen));
+  if(willOpen){
+    state.open[k] = true;
+    requestAnimationFrame(function(){
+      var r = card.getBoundingClientRect();
+      if(r.top < 76 || r.top > window.innerHeight - 180)
+        card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"start" });
+    });
+  } else {
+    delete state.open[k];
+  }
+  syncExpandLabel();
 });
 function fallbackCopy(text){
   var ta = document.createElement("textarea");
@@ -748,30 +1522,41 @@ function fallbackCopy(text){
   document.body.removeChild(ta);
 }
 
-/* comparison table */
+/* back to top */
+var backTop = document.getElementById("backTop");
+window.addEventListener("scroll", function(){
+  backTop.hidden = window.scrollY <= 900;
+}, { passive:true });
+backTop.addEventListener("click", function(){
+  window.scrollTo({ top:0, behavior: reducedMotion ? "auto" : "smooth" });
+});
+
+/* comparison table (stacked cards on mobile via data-label) */
 document.getElementById("cmpBody").innerHTML = CMP.map(function(r){
-  return "<tr><td><b>"+esc(r[0])+'</b></td><td><span class="mono">'+esc(r[1])+'</span></td><td><span class="mono">'+esc(r[2])+"</span></td><td>"+esc(r[3])+"</td></tr>";
+  return '<tr><td data-label="פעולה"><b>' + esc(r[0]) + '</b></td>'
+    + '<td data-label="Windows"><span class="mono">' + esc(r[1]) + "</span></td>"
+    + '<td data-label="Linux"><span class="mono">' + esc(r[2]) + "</span></td>"
+    + '<td data-label="הערה">' + esc(r[3]) + "</td></tr>";
 }).join("");
 
-/* hero terminal typing */
+/* hero terminal typing (fixed-height box: no layout shift) */
 (function(){
   var el = document.getElementById("termBody");
   var lines = [
-    '<span class="p">C:\\&gt;</span> ipconfig',
+    '<span class="p">C:\\Users\\Liviu&gt;</span> ipconfig /all',
     '<span class="d">   IPv4 Address. . . . . : 192.168.1.50</span>',
-    '<span class="d">   Default Gateway . . . : 192.168.1.1</span>',
-    '<span class="p">C:\\&gt;</span> ping 8.8.8.8',
+    '<span class="p">C:\\Users\\Liviu&gt;</span> ping 8.8.8.8',
     '<span class="d">   Reply from 8.8.8.8: time=12ms</span>',
-    '<span class="o">$</span> ip a  <span class="d"># Linux</span>',
-    '<span class="d">   inet 192.168.1.50/24 scope global eth0</span>',
-    '<span class="o">$</span> ss -tulpn | grep LISTEN'
+    '<span class="o">Switch#</span> show ip interface brief',
+    '<span class="d">   Vlan10  192.168.10.2  up  up</span>',
+    '<span class="o">fw1&gt;</span> show route',
+    '<span class="d">   default via 203.0.113.1, eth0</span>'
   ];
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced){ el.innerHTML = lines.join("\n"); return; }
+  if(reducedMotion){ el.innerHTML = lines.join("\n"); return; }
   var i = 0;
   function next(){
     if(i >= lines.length){ el.innerHTML = lines.join("\n") + '\n<span class="cursor"></span>'; return; }
-    el.innerHTML = lines.slice(0, i+1).join("\n") + '\n<span class="cursor"></span>';
+    el.innerHTML = lines.slice(0, i + 1).join("\n") + '\n<span class="cursor"></span>';
     i++;
     setTimeout(next, i % 2 ? 650 : 420);
   }
