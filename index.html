@@ -27,9 +27,20 @@
     --danger:#ff7b86; --danger-soft:#3a161b; --ok:#3fd6a4; --shadow:0 10px 30px rgba(0,0,0,.45);
   }
 }
+/* each system is its own world: accent + page tint + deep banner color */
+body[data-os="windows"]{--accent:var(--win);--accent-soft:var(--win-soft);--os-deep:#0a4d8f;--os-tint:#e9f0f9}
+body[data-os="linux"]{--accent:var(--lin);--accent-soft:var(--lin-soft);--os-deep:#8a4a08;--os-tint:#fbf0e1}
+body[data-os="cisco"]{--accent:var(--cisco);--accent-soft:var(--cisco-soft);--os-deep:#045a7a;--os-tint:#e1f1f8}
+body[data-os="checkpoint"]{--accent:var(--cp);--accent-soft:var(--cp-soft);--os-deep:#8f0c22;--os-tint:#fbe9ec}
+@media (prefers-color-scheme: dark){
+  body[data-os="windows"]{--os-tint:#0a1220}
+  body[data-os="linux"]{--os-tint:#171008}
+  body[data-os="cisco"]{--os-tint:#08161d}
+  body[data-os="checkpoint"]{--os-tint:#180a0e}
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo",system-ui,sans-serif;line-height:1.55;
+body{margin:0;background:var(--os-tint,var(--bg));transition:background .25s;color:var(--ink);font-family:"Heebo",system-ui,sans-serif;line-height:1.55;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button,input{font:inherit}
 button{min-height:40px;cursor:pointer}
@@ -65,13 +76,24 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
   background:var(--panel);border-radius:999px;padding:6px 15px;min-height:38px;display:inline-flex;align-items:center}
 .jumpnav a:hover{color:var(--accent);border-color:var(--accent)}
 .sticky-bar{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;
-  background:var(--bg);
-  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);
+  background:var(--os-tint,var(--bg));
+  background:color-mix(in srgb,var(--os-tint,var(--bg)) 90%,transparent);backdrop-filter:blur(10px);
   padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}
 .filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .os-btn{min-width:0;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:14px 16px;
   display:flex;align-items:center;gap:14px;text-align:right;transition:border-color .15s,background .15s}
-.os-btn .ic{flex:none;display:inline-flex}.os-btn .ic svg{width:32px;height:32px;display:block}
+.os-title{font-size:1.45rem;font-weight:900;margin:0 0 4px}
+.os-sub{color:var(--muted);margin:0 0 14px}
+.os-btn{position:relative}
+.os-btn .ic{flex:none;display:inline-flex;border-radius:13px;padding:9px;background:var(--panel2)}
+.os-btn[data-os="windows"] .ic{background:var(--win-soft)}
+.os-btn[data-os="linux"] .ic{background:var(--lin-soft)}
+.os-btn[data-os="cisco"] .ic{background:var(--cisco-soft)}
+.os-btn[data-os="checkpoint"] .ic{background:var(--cp-soft)}
+.os-btn .ic svg{width:30px;height:30px;display:block}
+.os-btn[aria-pressed="true"]::after{content:"✓";position:absolute;top:-9px;inset-inline-end:-7px;width:26px;height:26px;
+  border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
 .os-btn b{font-size:1.22rem;display:block;line-height:1.25}
 .os-btn small{color:var(--muted);font-size:.86rem}
 .os-btn[aria-pressed="true"][data-os="windows"]{border-color:var(--win);background:var(--win-soft)}
@@ -83,8 +105,8 @@ h1 .w{color:var(--win)} h1 .l{color:var(--lin)} h1 .c{color:var(--cisco)} h1 .p{
 .search input{flex:1;border:0;background:transparent;color:var(--ink);outline:none;min-height:44px;font-size:1rem;min-width:0}
 .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;background:transparent;color:var(--muted);padding:8px 16px;font-weight:600;min-height:46px}
+.seg{display:flex;flex-wrap:wrap;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1 1 auto;white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:8px 16px;font-weight:600;min-height:46px}
 .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .tool-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 16px;font-weight:600;min-height:46px;white-space:nowrap;flex:none}
 .tool-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
@@ -93,6 +115,70 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .result-line{color:var(--muted);font-size:.92rem;margin:14px 2px 0}
 .result-line b{color:var(--ink)}
+
+/* ---------- system world banner ---------- */
+.world-head{margin-top:20px;background:var(--os-deep);color:#fff;border-radius:20px;padding:24px 26px;
+  box-shadow:var(--shadow);scroll-margin-top:16px}
+.world-head .wh-kicker{font-size:.85rem;font-weight:700;opacity:.85}
+.world-head h2{margin:2px 0 4px;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;line-height:1.1}
+.world-head h2 .wh-tag{font-size:clamp(1rem,2vw,1.25rem);font-weight:700;opacity:.92}
+.world-head p{margin:0;max-width:78ch;opacity:.94}
+.wh-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wh-stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.wh-stats b{font-size:1.05rem}
+
+/* ---------- category index ---------- */
+.index-panel{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:18px 20px 8px;scroll-margin-top:84px}
+.index-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.index-top h3{margin:0;font-size:1.15rem;font-weight:900}
+.index-top h3 span{color:var(--accent)}
+.seg button .n{opacity:.75;font-size:.82em;font-weight:700}
+.chip .n{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:0 8px;font-size:.78rem;font-weight:800;margin-inline-start:2px}
+.chip[aria-pressed="true"] .n{background:rgba(255,255,255,.25);border-color:transparent;color:#fff}
+.chip.all-chip{font-weight:800}
+.chip-group{margin:0 0 14px}
+.chip-group-label{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--accent);
+  font-size:.95rem;margin:0 0 8px}
+.chip-group-label::after{content:"";flex:1;border-top:2px solid var(--accent-soft)}
+.chip-group-label .n{color:var(--muted);font-weight:700;font-size:.85rem}
+
+/* ---------- shell + category sections ---------- */
+#grid{scroll-margin-top:84px}
+.shell-head{margin-top:46px;border-radius:18px;padding:20px 24px;color:#fff;box-shadow:var(--shadow);
+  scroll-margin-top:84px}
+.shell-head:first-child{margin-top:26px}
+.shell-cmd{background:#101826}
+.shell-powershell{background:#0b3a6e}
+.shell-winr{background:#f4f7fc;color:var(--ink);border:2px solid var(--win)}
+.shell-clish{background:#4a1220}
+.shell-expert{background:#171114;border:2px solid var(--cp)}
+@media (prefers-color-scheme: dark){.shell-winr{background:#16233a}}
+.shell-head .sh-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.shell-head h3{margin:0;font-size:1.55rem;font-weight:900}
+.shell-head .sh-sub{font-weight:700;opacity:.9}
+.shell-head .sh-prompt{margin-inline-start:auto;font-family:"JetBrains Mono",monospace;direction:ltr;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:9px;
+  padding:4px 12px;font-size:.85rem;font-weight:700}
+.shell-winr .sh-prompt{background:var(--win-soft);border-color:var(--win);color:var(--win)}
+.shell-head p{margin:8px 0 0;max-width:80ch;opacity:.94}
+.shell-head .sh-count{font-weight:800}
+.cat-section{margin-top:38px;border-top:4px solid var(--accent);padding-top:16px;scroll-margin-top:84px}
+.cat-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--accent-soft);
+  border-radius:14px;padding:13px 18px}
+.cat-num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;
+  font-weight:900;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.cat-head h4{margin:0;font-size:1.3rem;font-weight:900}
+.cat-head .cat-desc{flex:1 1 260px;color:var(--muted);font-size:.95rem;margin:0}
+.cat-count{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:4px 13px;font-weight:800;font-size:.88rem;color:var(--accent)}
+.cat-toggle{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  border-radius:10px;padding:6px 14px;font-weight:700;min-height:40px}
+.cat-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.cat-section .grid{margin-top:16px}
+.cat-section.collapsed .grid{display:none}
 
 /* ---------- cards ---------- */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:start}
@@ -247,6 +333,14 @@ section.block>p.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
 .howto p,.howto li{color:var(--muted);font-size:.95rem}
 .howto ul{margin:8px 0 0;padding-inline-start:20px}
 .howto .mono{color:var(--accent);font-weight:600;font-size:.88rem}
+.howto article[data-os="windows"]{border-top:5px solid var(--win)}
+.howto article[data-os="linux"]{border-top:5px solid var(--lin)}
+.howto article[data-os="cisco"]{border-top:5px solid var(--cisco)}
+.howto article[data-os="checkpoint"]{border-top:5px solid var(--cp)}
+.sys-tag{display:inline-block;font-size:.75rem;font-weight:900;border-radius:999px;padding:2px 11px;margin-bottom:8px;color:#fff}
+.sys-tag.win{background:var(--win)} .sys-tag.lin{background:var(--lin)}
+.sys-tag.cisco{background:var(--cisco)} .sys-tag.cp{background:var(--cp)}
+table.cmp th.win{color:var(--win)} table.cmp th.lin{color:var(--lin)}
 table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 table.cmp th,table.cmp td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
 table.cmp th{background:var(--panel2);font-weight:800}
@@ -279,6 +373,19 @@ footer .mono{color:var(--muted)}
   .search{flex:1 1 auto;min-width:0;padding:0 10px}
   .card-head{padding:14px 15px 12px}
   .card-body{padding:0 15px 16px}
+  .world-head{padding:18px}
+  .index-panel{padding:14px 14px 4px}
+  .index-top{flex-direction:column;align-items:stretch}
+  .seg{width:100%}
+  .seg button{flex:1 1 42%;padding:8px 6px}
+  .shell-head{padding:16px 18px;margin-top:36px}
+  .shell-head .sh-prompt{margin-inline-start:0}
+  .cat-section{margin-top:30px}
+  .cat-head{padding:12px 14px}
+  .cat-head h4{font-size:1.12rem}
+  .cat-head .cat-desc{flex-basis:100%;order:5}
+  .sticky-bar{gap:7px}
+  .sticky-bar .tool-btn{padding:8px 9px;font-size:.85rem}
   .run-input{font-size:.88rem;padding:8px 10px}
   .run-body{padding:14px 14px 12px}
 }
@@ -292,7 +399,7 @@ footer .mono{color:var(--muted)}
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"></head>
-<body>
+<body data-os="windows">
 <div class="wrap">
 
   <header class="hero">
@@ -322,54 +429,64 @@ footer .mono{color:var(--muted)}
   </nav>
 
   <div class="controls" id="commands">
+    <h2 class="os-title">בחרו מערכת</h2>
+    <p class="os-sub">ארבעה עולמות נפרדים, כל אחד עם הצבע והקטגוריות שלו. החיפוש והסינון עובדים תמיד רק בתוך המערכת שבחרתם — בלי ערבוב.</p>
     <div class="os-switch" role="group" aria-label="בחירת מערכת">
       <button type="button" class="os-btn" data-os="windows" aria-pressed="true">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--win)" d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 13h7.5v7.1L3 19zM12 13h9v8.5l-9-1.2z"/></svg></span>
-        <span><b>Windows</b><small>CMD + PowerShell + Win+R · <span id="winCount"></span> פקודות</small></span>
+        <span><b>Windows</b><small>CMD + PowerShell + Win+R<br><span id="winCount"></span> פקודות · <span id="winCats"></span> קטגוריות</small></span>
       </button>
       <button type="button" class="os-btn" data-os="linux" aria-pressed="false">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="var(--lin)" stroke-width="2"/><path d="m6.5 9 3.5 3-3.5 3M12.5 15.5H17" fill="none" stroke="var(--lin)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span><b>Linux</b><small>טרמינל ובאש · <span id="linCount"></span> פקודות</small></span>
+        <span><b>Linux</b><small>טרמינל ובאש<br><span id="linCount"></span> פקודות · <span id="linCats"></span> קטגוריות</small></span>
       </button>
       <button type="button" class="os-btn" data-os="cisco" aria-pressed="false">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="var(--cisco)"><rect x="3" y="10" width="2.4" height="8" rx="1.2"/><rect x="7.2" y="6" width="2.4" height="12" rx="1.2"/><rect x="11.4" y="3" width="2.4" height="15" rx="1.2"/><rect x="15.6" y="6" width="2.4" height="12" rx="1.2"/><rect x="19.8" y="10" width="2.4" height="8" rx="1.2" transform="translate(-1.2 0)"/></g></svg></span>
-        <span><b>Cisco</b><small>מתגים ונתבים IOS · <span id="ciscoCount"></span> פקודות</small></span>
+        <span><b>Cisco</b><small>מתגים ונתבים IOS<br><span id="ciscoCount"></span> פקודות · <span id="ciscoCats"></span> קטגוריות</small></span>
       </button>
       <button type="button" class="os-btn" data-os="checkpoint" aria-pressed="false">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 5.6v6c0 5-3.4 8.3-8 9.6C7.4 19.9 4 16.6 4 11.6v-6z" fill="none" stroke="var(--cp)" stroke-width="2" stroke-linejoin="round"/><path d="m8.6 11.8 2.4 2.4 4.4-4.8" fill="none" stroke="var(--cp)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span><b>Check Point</b><small>Gaia: clish + expert · <span id="cpCount"></span> פקודות</small></span>
+        <span><b>Check Point</b><small>Gaia: clish + expert<br><span id="cpCount"></span> פקודות · <span id="cpCats"></span> קטגוריות</small></span>
       </button>
     </div>
   </div>
 
+  <section class="world-head" id="worldHead" aria-label="המערכת הנבחרת"></section>
+
   <div class="sticky-bar">
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="חיפוש פקודה או נושא… ping, ncpa.cpl, VLAN, DNS" aria-label="חיפוש פקודה"></label>
+    <button type="button" class="tool-btn" id="indexBtn">קטגוריות</button>
     <button type="button" class="tool-btn" id="essBtn" aria-pressed="false">★ חיוניות</button>
     <button type="button" class="tool-btn" id="expandBtn">פתח הכול</button>
   </div>
 
-  <div class="filter-row">
-    <div class="seg" id="shellSeg" role="group" aria-label="סינון לפי מעטפת"></div>
-    <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
-  </div>
+  <section class="index-panel" id="catIndex" aria-label="אינדקס קטגוריות">
+    <div class="index-top">
+      <h3 id="indexTitle">קטגוריות</h3>
+      <div class="seg" id="shellSeg" role="group" aria-label="סינון לפי מעטפת"></div>
+    </div>
+    <div id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+  </section>
   <p class="result-line" id="resultLine" aria-live="polite"></p>
 
-  <main class="grid" id="grid"></main>
+  <main id="grid"></main>
 
   <section class="block" id="howto">
     <h2>איך מתחברים ופותחים טרמינל?</h2>
     <p class="sub">לפני שמריצים פקודות צריך לדעת איפה כותבים אותן, איך נכנסים למצב ניהול, ומתי חייבים הרשאות גבוהות.</p>
     <div class="howto">
-      <article>
-        <h3>🪟 Windows — CMD</h3>
+      <article data-os="windows">
+        <span class="sys-tag win">Windows</span>
+        <h3>CMD</h3>
         <p>לוחצים <span class="mono">Win + R</span>, כותבים <span class="mono">cmd</span> ו־Enter. או מחפשים בתפריט התחל "שורת הפקודה".</p>
         <ul>
           <li><b>כמנהל:</b> קליק ימני על CMD ← "הפעל כמנהל". נדרש לפקודות שמשנות מערכת (מסומנות במדריך בתג "מנהל").</li>
           <li>עזרה על כל פקודה: <span class="mono">פקודה /?</span> למשל <span class="mono">ping /?</span></li>
         </ul>
       </article>
-      <article>
-        <h3>⚡ Windows — PowerShell</h3>
+      <article data-os="windows">
+        <span class="sys-tag win">Windows</span>
+        <h3>PowerShell</h3>
         <p>קליק ימני על כפתור התחל ← "מסוף" (Terminal) או "Windows PowerShell". ב־Windows 11 המסוף פותח PowerShell כברירת מחדל.</p>
         <ul>
           <li>עזרה מלאה: <span class="mono">Get-Help פקודה -Examples</span></li>
@@ -377,8 +494,9 @@ footer .mono{color:var(--muted)}
           <li>פקודות PowerShell בנויות כ־<span class="mono">Verb-Noun</span>: פעולה־שם־עצם, למשל <span class="mono">Get-Service</span>.</li>
         </ul>
       </article>
-      <article>
-        <h3>⌨️ Windows — חלון ההפעלה Win+R</h3>
+      <article data-os="windows">
+        <span class="sys-tag win">Windows</span>
+        <h3>חלון ההפעלה Win+R</h3>
         <p>לוחצים <span class="mono">Win + R</span>, כותבים שם של תוכנית או כלי ניהול ו־Enter — והחלון נפתח מיד, בלי לחפש בתפריטים. במדריך למעלה בוחרים <b>Windows</b> ואז <b>Win+R</b> כדי לראות את כל הפקודות עם הסבר מלא.</p>
         <ul>
           <li><span class="mono">ncpa.cpl</span> — <b>חיבורי רשת: כרטיס הרשת עצמו.</b> מכאן משנים IP ו־DNS, מפעילים/משביתים מתאם ובודקים סטטוס ומהירות. זו הפקודה הכי חשובה בתמיכת רשת.</li>
@@ -386,8 +504,9 @@ footer .mono{color:var(--muted)}
           <li>סיומת <span class="mono">.msc</span> = כלי ניהול, סיומת <span class="mono">.cpl</span> = מסך לוח בקרה — ובשני אלה <b>חייבים לכתוב את הסיומת</b>: <span class="mono">ncpa.cpl</span> עובד, <span class="mono">ncpa</span> לבד לא. לתוכניות רגילות אפשר להשמיט <span class="mono">.exe</span>: כותבים <span class="mono">notepad</span> במקום <span class="mono">notepad.exe</span>.</li>
         </ul>
       </article>
-      <article>
-        <h3>🐧 Linux — טרמינל</h3>
+      <article data-os="linux">
+        <span class="sys-tag lin">Linux</span>
+        <h3>טרמינל</h3>
         <p>ברוב ההפצות: <span class="mono">Ctrl + Alt + T</span>. בשרת נכנסים ב־SSH מהמחשב האישי.</p>
         <ul>
           <li>עזרה: <span class="mono">man פקודה</span> או <span class="mono">פקודה --help</span></li>
@@ -395,8 +514,9 @@ footer .mono{color:var(--muted)}
           <li>הכול רגיש לאותיות גדולות/קטנות: <span class="mono">File</span> ו־<span class="mono">file</span> הם שני דברים שונים.</li>
         </ul>
       </article>
-      <article>
-        <h3>Cisco — מתגים ונתבים (IOS)</h3>
+      <article data-os="cisco">
+        <span class="sys-tag cisco">Cisco</span>
+        <h3>מתגים ונתבים (IOS)</h3>
         <p>מתחברים בכבל קונסול (Console) או ב־SSH לכתובת הניהול של המכשיר. הפרומפט מספר באיזה מצב אתם: <span class="mono">Switch&gt;</span> משתמש, <span class="mono">Switch#</span> מנהל, <span class="mono">Switch(config)#</span> הגדרות.</p>
         <ul>
           <li><span class="mono">enable</span> — מעבר למצב מנהל. <span class="mono">configure terminal</span> — כניסה להגדרות.</li>
@@ -404,8 +524,9 @@ footer .mono{color:var(--muted)}
           <li>בסוף כל שינוי: <span class="mono">copy running-config startup-config</span> — אחרת ההגדרות ייעלמו באתחול.</li>
         </ul>
       </article>
-      <article>
-        <h3>Check Point — Gaia (clish ו־expert)</h3>
+      <article data-os="checkpoint">
+        <span class="sys-tag cp">Check Point</span>
+        <h3>Gaia (clish ו־expert)</h3>
         <p>מתחברים ב־SSH לחומת האש ומגיעים ל־<b>clish</b> — מעטפת מוגבלת להגדרות מערכת ההפעלה (ממשקים, ניתוב, DNS). הפרומפט: <span class="mono">fw1&gt;</span>.</p>
         <ul>
           <li><span class="mono">expert</span> — מעבר ל־Linux מלא כ־root לאבחון מתקדם (סיסמה נפרדת), <span class="mono">exit</span> חוזר ל־clish.</li>
@@ -424,7 +545,7 @@ footer .mono{color:var(--muted)}
     <h2>אותה פעולה, שתי מערכות</h2>
     <p class="sub">המקבילות הנפוצות ביותר בין Windows ללינוקס — שימושי כשעוברים בין סביבות בתמיכה.</p>
     <table class="cmp">
-      <thead><tr><th>פעולה</th><th>Windows</th><th>Linux</th><th>הערה</th></tr></thead>
+      <thead><tr><th>פעולה</th><th class="win">Windows</th><th class="lin">Linux</th><th>הערה</th></tr></thead>
       <tbody id="cmpBody"></tbody>
     </table>
     <p class="sub" style="margin-top:14px">בציוד רשת: ב־Cisco בודקים ממשקים עם <span class="mono" style="color:var(--cisco);font-weight:600">show ip interface brief</span> וניתוב עם <span class="mono" style="color:var(--cisco);font-weight:600">show ip route</span>; ב־Check Point ב־clish עם <span class="mono" style="color:var(--cp);font-weight:600">show interface</span> ו־<span class="mono" style="color:var(--cp);font-weight:600">show route</span>, ובמצב expert עם <span class="mono" style="color:var(--cp);font-weight:600">fw stat</span> ו־<span class="mono" style="color:var(--cp);font-weight:600">cpview</span>.</p>
@@ -1321,14 +1442,65 @@ var CMP = [
 </script>
 <script>
 "use strict";
+/* ---------- four separate worlds: system -> shell -> category ---------- */
 var OS = {
-  windows:    { name:"Windows",     accent:"var(--win)",   soft:"var(--win-soft)",   shells:["CMD","PowerShell","Win+R"] },
-  linux:      { name:"Linux",       accent:"var(--lin)",   soft:"var(--lin-soft)",   shells:[] },
-  cisco:      { name:"Cisco",       accent:"var(--cisco)", soft:"var(--cisco-soft)", shells:[] },
-  checkpoint: { name:"Check Point", accent:"var(--cp)",    soft:"var(--cp-soft)",    shells:["clish","expert"] }
+  windows:    { name:"Windows", shells:["CMD","PowerShell","Win+R"],
+    tagline:"שלושה עולמות בתוך מערכת אחת",
+    desc:"CMD לפקודות הקלאסיות, PowerShell לניהול מודרני עם אובייקטים, ו־Win+R לפתיחת חלונות ניהול בשם אחד. כל מעטפת מופרדת ומסומנת בנפרד, ובתוכה הקטגוריות שלה." },
+  linux:      { name:"Linux", shells:[],
+    tagline:"הטרמינל של שרתים ותחנות עבודה",
+    desc:"פקודות bash לניהול רשת, קבצים, שירותים ומשתמשים. הכול רגיש לאותיות גדולות וקטנות, ו־sudo הוא המפתח להרשאות מנהל." },
+  cisco:      { name:"Cisco", shells:[],
+    tagline:"מתגים ונתבים ב־IOS",
+    desc:"פקודות show לקריאת מצב המכשיר, והגדרות לממשקים, VLAN וניתוב. הפרומפט מספר באיזה מצב אתם: Switch> משתמש, Switch# מנהל, Switch(config)# הגדרות." },
+  checkpoint: { name:"Check Point", shells:["clish","expert"],
+    tagline:"חומת אש Gaia — שני מצבים נפרדים",
+    desc:"clish להגדרות מערכת ההפעלה של חומת האש, expert לאבחון חומת האש עצמה. מדיניות האבטחה מנוהלת ב־SmartConsole — כאן בודקים שהיא טעונה ועובדת." }
+};
+var SHELL_INFO = {
+  "windows|CMD":        { sub:"שורת הפקודה הקלאסית", prompt:"C:\\Users\\Liviu>",
+    desc:"הפקודות הוותיקות של Windows שרצות ב־cmd.exe: רשת, קבצים, מערכת ותיקון תקלות." },
+  "windows|PowerShell": { sub:"ניהול מודרני עם אובייקטים", prompt:"PS C:\\Users\\Liviu>",
+    desc:"פקודות Verb-Noun שמחזירות אובייקטים ולא רק טקסט — חזק במיוחד לניהול רשת, שירותים ואוטומציה." },
+  "windows|Win+R":      { sub:"חלון ההפעלה — לא טרמינל", prompt:"Win + R",
+    desc:"כאן לא כותבים פקודות עם דגלים: מקלידים שם של כלי או תוכנית ולוחצים Enter, והחלון נפתח מיד." },
+  "checkpoint|clish":   { sub:"מעטפת ההגדרות של Gaia", prompt:"fw1>",
+    desc:"הגדרות מערכת ההפעלה של חומת האש: ממשקים, ניתוב, DNS ומשתמשים. בסוף כל שינוי: save config." },
+  "checkpoint|expert":  { sub:"Linux מלא כ־root לאבחון", prompt:"[Expert@fw1:0]#",
+    desc:"אבחון עמוק של חומת האש עם fw, cpview ולוגים. נכנסים מ־clish עם הפקודה expert, וחוזרים עם exit." }
+};
+var CAT_INFO = {
+  "windows|CMD|רשת ואינטרנט":"בדיקת חיבור, כתובות IP, DNS ופורטים — נקודת הפתיחה של כל תקלת רשת.",
+  "windows|CMD|קבצים ותיקיות":"ניווט, העתקה, מחיקה וחיפוש קבצים מהשורת פקודה.",
+  "windows|CMD|מערכת, תהליכים ושירותים":"תהליכים, שירותים, מידע מערכת וניהול המחשב.",
+  "windows|CMD|דיסק, תיקון ואבחון":"בדיקת דיסק, תיקון קבצי מערכת, גיבוי ואבחון תקלות.",
+  "windows|CMD|משתמשים, הרשאות ואבטחה":"משתמשים מקומיים, הרשאות, קבוצות ואבטחה.",
+  "windows|PowerShell|PowerShell — יסודות":"יסודות PowerShell: עזרה, צינורות, אובייקטים ועבודה עם קבצים וטקסט.",
+  "windows|PowerShell|PowerShell — רשת ומערכת":"רשת, שירותים, אירועים וניהול Windows בפקודות Verb-Noun.",
+  "windows|Win+R|Win+R — רשת וכרטיס רשת":"חלונות רשת שנפתחים מיד, ובראשם ncpa.cpl — חיבורי רשת וכרטיס הרשת עצמו.",
+  "windows|Win+R|Win+R — ניהול מערכת (.msc)":"כלי ניהול מערכת: שירותים, מנהל התקנים, דיסקים ומדיניות קבוצתית.",
+  "windows|Win+R|Win+R — לוח בקרה (.cpl)":"מסכי לוח בקרה קלאסיים: תוכניות, מערכת, חומת אש ומשתמשים.",
+  "windows|Win+R|Win+R — כלים ותוכניות":"תוכניות וכלי Windows שנפתחים בשם אחד: עורך רישום, CMD, PowerShell ועוד.",
+  "linux|Linux|רשת ואינטרנט":"כתובות IP, ניתוב, DNS, פורטים ובדיקת חיבור בשרת ובתחנה.",
+  "linux|Linux|קבצים ותיקיות":"ניווט וניהול קבצים ותיקיות בטרמינל.",
+  "linux|Linux|טקסט, חיפוש ועיבוד":"חיפוש, סינון ועיבוד טקסט ולוגים — grep, sed, awk וחברים.",
+  "linux|Linux|מערכת, תהליכים ושירותים":"תהליכים, שירותי systemd, לוגים ומצב המערכת.",
+  "linux|Linux|משתמשים, הרשאות ואבטחה":"משתמשים, קבוצות, הרשאות ו־SSH.",
+  "linux|Linux|חבילות, דיסק ותחזוקה":"התקנת חבילות, דיסקים, גיבוי ותחזוקת שרת.",
+  "cisco|IOS|בדיקות ומידע (show)":"קריאת מצב המכשיר בלי לשנות כלום: ממשקים, VLAN, ניתוב ולוגים.",
+  "cisco|IOS|חיבוריות ובדיקת רשת":"ping ו־traceroute מתוך המכשיר עצמו.",
+  "cisco|IOS|הגדרות בסיס וממשקים":"שם מכשיר, כתובות IP והפעלת ממשקים.",
+  "cisco|IOS|VLAN ומיתוג":"יצירת VLAN, פורטי access ו־trunk ו־Spanning Tree.",
+  "cisco|IOS|ניתוב ו־DHCP":"נתיבים סטטיים, OSPF וחלוקת כתובות DHCP.",
+  "cisco|IOS|אבטחה וגישה":"סיסמאות, SSH, משתמשים ורשימות גישה ACL.",
+  "cisco|IOS|שמירה, אתחול ותחזוקה":"שמירת הגדרות, גיבוי, אתחול ותחזוקה.",
+  "checkpoint|clish|clish — מידע ובדיקות":"בדיקת מצב חומת האש מתוך clish: ממשקים, ניתוב וגרסה.",
+  "checkpoint|clish|clish — הגדרות":"הגדרות Gaia ב־clish: ממשקים, ניתוב, DNS, משתמשים ושמירה.",
+  "checkpoint|expert|expert — אבחון חומת אש":"אבחון חומת האש במצב expert: fw, חיבורים, לוגים ועומס.",
+  "checkpoint|expert|expert — מערכת ותחזוקה":"מערכת ההפעלה של Gaia במצב expert: דיסק, תהליכים ותחזוקה."
 };
 var state = { os:"windows", shell:"all", cat:"all", q:"", ess:false, multi:false,
-              open:{ "windows|CMD|ipconfig":true } };
+              collapsed:{}, open:{ "windows|CMD|ipconfig":true } };
 var grid = document.getElementById("grid");
 var chipsEl = document.getElementById("chips");
 var segEl = document.getElementById("shellSeg");
@@ -1340,8 +1512,23 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 function key(c){ return c.os + "|" + c.shell + "|" + c.name; }
 function legacyKey(c){ return c.os + "|" + c.name; }
 function shellFilterOn(){ return OS[state.os].shells.length > 0; }
+function shortCat(cat){ return cat.replace(/^(PowerShell|Win\+R|clish|expert) — /, ""); }
+function catKeyOf(c){ return c.os + "|" + c.shell + "|" + c.cat; }
 
 function count(os){ return DB.filter(function(c){ return c.os===os; }).length; }
+function osCatCount(os){
+  var seen = {};
+  DB.forEach(function(c){ if(c.os===os) seen[c.shell + "|" + c.cat] = 1; });
+  return Object.keys(seen).length;
+}
+function shellTotal(os, shell){
+  return DB.filter(function(c){ return c.os===os && c.shell===shell; }).length;
+}
+function catTotal(os, shell, cat, essOnly){
+  return DB.filter(function(c){
+    return c.os===os && c.shell===shell && c.cat===cat && (!essOnly || c.tags.indexOf("e")>-1);
+  }).length;
+}
 document.getElementById("statWin").textContent = count("windows");
 document.getElementById("statLin").textContent = count("linux");
 document.getElementById("statCisco").textContent = count("cisco");
@@ -1351,29 +1538,69 @@ document.getElementById("winCount").textContent = count("windows");
 document.getElementById("linCount").textContent = count("linux");
 document.getElementById("ciscoCount").textContent = count("cisco");
 document.getElementById("cpCount").textContent = count("checkpoint");
+document.getElementById("winCats").textContent = osCatCount("windows");
+document.getElementById("linCats").textContent = osCatCount("linux");
+document.getElementById("ciscoCats").textContent = osCatCount("cisco");
+document.getElementById("cpCats").textContent = osCatCount("checkpoint");
 
-/* ---------- filters ---------- */
+/* ---------- system banner + category index ---------- */
+var worldSig = "";
+function renderWorld(){
+  if(worldSig === state.os) return;
+  worldSig = state.os;
+  var info = OS[state.os];
+  var ess = DB.filter(function(c){ return c.os===state.os && c.tags.indexOf("e")>-1; }).length;
+  document.getElementById("worldHead").innerHTML =
+      '<div class="wh-kicker">העולם הנבחר עכשיו</div>'
+    + "<h2>" + esc(info.name) + ' <span class="wh-tag">— ' + esc(info.tagline) + "</span></h2>"
+    + "<p>" + esc(info.desc) + "</p>"
+    + '<div class="wh-stats">'
+    +   "<span><b>" + count(state.os) + "</b> פקודות</span>"
+    +   "<span><b>" + osCatCount(state.os) + "</b> קטגוריות</span>"
+    +   "<span><b>" + ess + "</b> חיוניות ★</span>"
+    +   (info.shells.length ? "<span>" + info.shells.map(esc).join(" · ") + "</span>" : "")
+    + "</div>";
+  document.getElementById("indexTitle").innerHTML =
+    'קטגוריות ב־<span>' + esc(info.name) + "</span>";
+}
 function categories(){
-  var seen = [], out = [];
+  var seen = {}, out = [];
   DB.forEach(function(c){
     if(c.os !== state.os) return;
     if(shellFilterOn() && state.shell !== "all" && c.shell !== state.shell) return;
-    if(seen.indexOf(c.cat) === -1){ seen.push(c.cat); out.push(c.cat); }
+    var k = c.shell + "|" + c.cat;
+    if(!seen[k]){ seen[k] = 1; out.push({ shell:c.shell, cat:c.cat }); }
   });
   return out;
 }
 var chipsSig = "", segSig = "", autoOpened = "";
 function renderChips(){
   var cats = categories();
-  if(state.cat !== "all" && cats.indexOf(state.cat) === -1) state.cat = "all";
-  var sig = state.os + "|" + state.shell + "|" + state.cat + "|" + cats.join(",");
+  if(state.cat !== "all" && !cats.some(function(x){ return x.cat === state.cat; })) state.cat = "all";
+  var sig = state.os + "|" + state.shell + "|" + state.cat + "|" + state.ess + "|" +
+            cats.map(function(x){ return x.shell + ":" + x.cat; }).join(",");
   if(sig === chipsSig) return;
   chipsSig = sig;
   var focused = chipsEl.contains(document.activeElement) ? document.activeElement.getAttribute("data-cat") : null;
-  var html = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (state.cat==="all") + '">כל הקטגוריות</button>';
-  cats.forEach(function(cat){
-    html += '<button type="button" class="chip" data-cat="' + esc(cat) + '" aria-pressed="' + (state.cat===cat) + '">' + esc(cat) + "</button>";
+  var totalShown = cats.reduce(function(n, x){ return n + catTotal(state.os, x.shell, x.cat, state.ess); }, 0);
+  var html = '<div class="chips chip-group"><button type="button" class="chip all-chip" data-cat="all" aria-pressed="'
+    + (state.cat==="all") + '">כל הקטגוריות<span class="n">' + totalShown + "</span></button></div>";
+  var lastShell = null;
+  cats.forEach(function(x){
+    if(x.shell !== lastShell){
+      if(lastShell !== null) html += "</div></div>";
+      lastShell = x.shell;
+      html += '<div class="chip-group">';
+      if(shellFilterOn())
+        html += '<p class="chip-group-label">' + esc(x.shell)
+              + ' <span class="n">' + shellTotal(state.os, x.shell) + ' פקודות</span></p>';
+      html += '<div class="chips">';
+    }
+    html += '<button type="button" class="chip" data-cat="' + esc(x.cat) + '" aria-pressed="'
+      + (state.cat===x.cat) + '">' + esc(shortCat(x.cat))
+      + '<span class="n">' + catTotal(state.os, x.shell, x.cat, state.ess) + "</span></button>";
   });
+  if(lastShell !== null) html += "</div></div>";
   chipsEl.innerHTML = html;
   if(focused){
     var btn = chipsEl.querySelector('[data-cat="' + focused.replace(/"/g,'\\"') + '"]');
@@ -1388,9 +1615,11 @@ function renderShellSeg(){
   if(!shells.length){ segEl.style.display = "none"; segEl.innerHTML = ""; return; }
   segEl.style.display = "";
   var focused = segEl.contains(document.activeElement) ? document.activeElement.getAttribute("data-shell") : null;
-  var html = '<button type="button" data-shell="all" aria-pressed="' + (state.shell==="all") + '">הכול</button>';
+  var html = '<button type="button" data-shell="all" aria-pressed="' + (state.shell==="all")
+    + '">כל המעטפות <span class="n">' + count(state.os) + "</span></button>";
   shells.forEach(function(sh){
-    html += '<button type="button" data-shell="' + esc(sh) + '" aria-pressed="' + (state.shell===sh) + '">' + esc(sh) + "</button>";
+    html += '<button type="button" data-shell="' + esc(sh) + '" aria-pressed="' + (state.shell===sh)
+      + '">' + esc(sh) + ' <span class="n">' + shellTotal(state.os, sh) + "</span></button>";
   });
   segEl.innerHTML = html;
   if(focused){
@@ -2478,9 +2707,8 @@ function ncpaGuideHtml(){
 function cardHtml(c){
   var k = key(c);
   var open = !!state.open[k];
-  var shellLabel = c.os === "linux" ? "bash" : c.shell;
   var adminLabel = { windows:"מנהל", linux:"sudo", cisco:"enable", checkpoint:"admin" }[c.os];
-  var badges = '<span class="badge shell">' + esc(shellLabel) + '</span><span class="badge">' + esc(c.cat) + "</span>";
+  var badges = "";
   if(c.tags.indexOf("e") > -1) badges += '<span class="badge ess">★ חיונית</span>';
   if(c.tags.indexOf("a") > -1) badges += '<span class="badge admin">' + adminLabel + "</span>";
   if(c.tags.indexOf("d") > -1) badges += '<span class="badge admin">⚠️ זהירות</span>';
@@ -2501,44 +2729,106 @@ function cardHtml(c){
     + "</div></article>";
 }
 function syncExpandLabel(){
-  var cards = grid.querySelectorAll(".card");
-  var allOpen = cards.length > 0 && grid.querySelectorAll(".card.open").length === cards.length;
+  var cards = grid.querySelectorAll(".cat-section:not(.collapsed) .card");
+  var allOpen = cards.length > 0 &&
+    grid.querySelectorAll(".cat-section:not(.collapsed) .card.open").length === cards.length;
   expandBtn.textContent = allOpen ? "סגור הכול" : "פתח הכול";
 }
+function shellHeadHtml(shell, shown){
+  var info = SHELL_INFO[state.os + "|" + shell] || { sub:"", prompt:"", desc:"" };
+  var total = shellTotal(state.os, shell);
+  var cls = "shell-" + shell.toLowerCase().replace(/[^a-z]/g, "");
+  return '<div class="shell-head ' + cls + '">'
+    + '<div class="sh-top"><h3>' + esc(shell) + '</h3><span class="sh-sub">' + esc(info.sub) + "</span>"
+    + (info.prompt ? '<span class="sh-prompt">' + esc(info.prompt) + "</span>" : "") + "</div>"
+    + "<p>" + esc(info.desc) + ' <span class="sh-count">'
+    + (shown === total ? total + " פקודות בקטגוריות שלמטה."
+                       : "מציג " + shown + " מתוך " + total + " פקודות.")
+    + "</span></p></div>";
+}
 function render(){
+  renderWorld();
   renderShellSeg();
   renderChips();
   var list = DB.filter(function(c){ return matches(c); });
+  var rankOf = null;
   if(state.q){
     var q = normQ(state.q);
-    var rank = function(c){
+    rankOf = function(c){
       var n = normQ(c.name);
       if(n === q) return 0;
       if(n.indexOf(q) === 0) return 1;
       if(n.indexOf(q) > -1) return 2;
       return 3;
     };
-    list = list.map(function(c, i){ return [rank(c), i, c]; })
-      .sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; })
-      .map(function(x){ return x[2]; });
   }
   if(state.q && list.length === 1){
     if(autoOpened !== key(list[0])){
       autoOpened = key(list[0]);
-      state.open = (function(){ var o = {}; o[key(list[0])] = true; return o; })();
+      state.open = {}; state.open[key(list[0])] = true; state.multi = false;
     }
   } else autoOpened = "";
-  resultLine.innerHTML = "מציג <b>" + list.length + "</b> פקודות " + OS[state.os].name
-    + (shellFilterOn() && state.shell !== "all" ? " · " + esc(state.shell) : "")
-    + (state.cat !== "all" ? " בקטגוריית <b>" + esc(state.cat) + "</b>" : "")
-    + (state.ess ? " · חיוניות בלבד" : "")
-    + (state.q ? ' עבור החיפוש "<b>' + esc(state.q) + '</b>"' : "")
-    + (state.shell === "Win+R" ? " — לחצו על פקודה כדי לראות אותה בחלון ההפעלה Win+R." : " — לחצו על פקודה כדי לראות אותה בטרמינל עם קלט ופלט.");
+  /* prune stale open cards from a previous view */
+  var inList = {};
+  list.forEach(function(c){ inList[key(c)] = 1; });
+  Object.keys(state.open).forEach(function(k){ if(!inList[k]) delete state.open[k]; });
+  if(!state.multi && Object.keys(state.open).length > 1){
+    var first = list.filter(function(c){ return state.open[key(c)]; })[0];
+    state.open = {}; if(first) state.open[key(first)] = true;
+  }
+  /* group by shell -> category, keeping guide order; search reorders by best match */
+  var groups = [], byKey = {};
+  list.forEach(function(c){
+    var k = c.shell + "|" + c.cat;
+    if(!byKey[k]){ byKey[k] = { shell:c.shell, cat:c.cat, cards:[], order:groups.length }; groups.push(byKey[k]); }
+    byKey[k].cards.push(c);
+  });
+  if(rankOf){
+    groups.forEach(function(g){
+      g.cards.sort(function(a, b){ return rankOf(a) - rankOf(b); });
+      g.best = Math.min.apply(null, g.cards.map(rankOf));
+    });
+    groups.sort(function(a, b){ return a.best - b.best || a.order - b.order; });
+  }
+  resultLine.innerHTML = "ב־<b>" + OS[state.os].name + "</b> בלבד: מציג <b>" + list.length + "</b> פקודות"
+    + (groups.length > 1 ? " ב־<b>" + groups.length + "</b> קטגוריות" : "")
+    + (shellFilterOn() && state.shell !== "all" ? " · מעטפת <b>" + esc(state.shell) + "</b>" : "")
+    + (state.cat !== "all" ? " · קטגוריית <b>" + esc(shortCat(state.cat)) + "</b>" : "")
+    + (state.ess ? " · חיוניות בלבד ★" : "")
+    + (state.q ? ' · חיפוש "<b>' + esc(state.q) + '</b>"' : "")
+    + " — לחצו על פקודה כדי לפתוח אותה.";
   if(list.length){
-    grid.innerHTML = list.map(cardHtml).join("");
+    var html = "", lastShell = null, catNum = {}, seq = 0;
+    groups.forEach(function(g){
+      if(shellFilterOn() && g.shell !== lastShell){
+        lastShell = g.shell;
+        var shownInShell = groups.filter(function(x){ return x.shell === g.shell; })
+          .reduce(function(n, x){ return n + x.cards.length; }, 0);
+        html += shellHeadHtml(g.shell, shownInShell);
+      }
+      catNum[g.shell] = (catNum[g.shell] || 0) + 1;
+      seq++;
+      var ck = state.os + "|" + g.shell + "|" + g.cat;
+      var collapsed = !!state.collapsed[ck];
+      var total = catTotal(state.os, g.shell, g.cat, false);
+      var gridId = "catgrid-" + seq;
+      html += '<section class="cat-section' + (collapsed ? " collapsed" : "") + '" aria-label="'
+        + esc(shortCat(g.cat)) + '">'
+        + '<div class="cat-head"><span class="cat-num" aria-hidden="true">' + catNum[g.shell] + "</span>"
+        + "<h4>" + esc(shortCat(g.cat)) + "</h4>"
+        + '<p class="cat-desc">' + esc(CAT_INFO[ck] || "") + "</p>"
+        + '<span class="cat-count">' + (g.cards.length === total
+            ? total + " פקודות" : g.cards.length + " מתוך " + total) + "</span>"
+        + '<button type="button" class="cat-toggle" data-collapse="' + esc(ck)
+        + '" aria-expanded="' + (!collapsed) + '" aria-controls="' + gridId + '">'
+        + (collapsed ? "הרחב ▾" : "כווץ ▴") + "</button></div>"
+        + '<div class="grid" id="' + gridId + '">' + g.cards.map(cardHtml).join("") + "</div>"
+        + "</section>";
+    });
+    grid.innerHTML = html;
   } else {
     var others = state.q ? DB.filter(function(c){ return c.os !== state.os && matches(c, true); }).length : 0;
-    grid.innerHTML = '<div class="empty">לא נמצאו פקודות שמתאימות לחיפוש ב־' + OS[state.os].name + '.<br>'
+    grid.innerHTML = '<div class="empty">לא נמצאו פקודות שמתאימות ב־' + OS[state.os].name + '.<br>'
       + (others ? 'אבל נמצאו <b>' + others + '</b> במערכות אחרות — החליפו מערכת בכפתורים למעלה.<br>' : '')
       + 'נסו מילה אחרת, או נקו את הסינון.<br>'
       + '<button type="button" class="tool-btn clear-filters">ניקוי חיפוש וסינון</button></div>';
@@ -2547,55 +2837,75 @@ function render(){
 }
 
 /* ---------- interactions ---------- */
+function scrollToEl(el){
+  if(el) el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"start" });
+}
 document.querySelectorAll(".os-btn").forEach(function(btn){
   btn.addEventListener("click", function(){
     state.os = btn.getAttribute("data-os");
     state.shell = "all"; state.cat = "all"; state.q = ""; state.ess = false; state.multi = false;
-    state.open = {}; autoOpened = "";
+    state.open = {}; state.collapsed = {}; autoOpened = "";
     if(typeof searchTimer !== "undefined") clearTimeout(searchTimer);
     document.getElementById("search").value = "";
     document.getElementById("essBtn").setAttribute("aria-pressed", "false");
     document.querySelectorAll(".os-btn").forEach(function(b){
       b.setAttribute("aria-pressed", b === btn ? "true" : "false");
     });
-    document.documentElement.style.setProperty("--accent", OS[state.os].accent);
-    document.documentElement.style.setProperty("--accent-soft", OS[state.os].soft);
+    document.body.setAttribute("data-os", state.os);
     render();
+    scrollToEl(document.getElementById("worldHead"));
   });
 });
 segEl.addEventListener("click", function(e){
   var btn = e.target.closest("[data-shell]");
   if(!btn) return;
   state.shell = btn.getAttribute("data-shell");
+  state.cat = "all"; state.collapsed = {};
   render();
 });
 chipsEl.addEventListener("click", function(e){
   var btn = e.target.closest(".chip");
   if(!btn) return;
   state.cat = btn.getAttribute("data-cat");
+  state.collapsed = {};
   render();
+  scrollToEl(grid);
+});
+document.getElementById("indexBtn").addEventListener("click", function(){
+  scrollToEl(document.getElementById("catIndex"));
 });
 var searchTimer;
 document.getElementById("search").addEventListener("keydown", function(e){
   if(e.key === "Escape" && this.value){
-    this.value = ""; clearTimeout(searchTimer); state.q = ""; render();
+    this.value = ""; clearTimeout(searchTimer); state.q = ""; state.collapsed = {}; render();
   }
 });
 document.getElementById("search").addEventListener("input", function(e){
   clearTimeout(searchTimer);
   var v = e.target.value.trim();
-  searchTimer = setTimeout(function(){ state.q = v; render(); }, 120);
+  searchTimer = setTimeout(function(){ state.q = v; state.collapsed = {}; render(); }, 120);
 });
 document.getElementById("essBtn").addEventListener("click", function(){
   state.ess = !state.ess;
+  state.collapsed = {};
   this.setAttribute("aria-pressed", state.ess ? "true" : "false");
   render();
 });
 expandBtn.addEventListener("click", function(){
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
   if(!cards.length) return;
-  var allOpen = cards.length > 0 && cards.every(function(card){ return card.classList.contains("open"); });
+  var visible = cards.filter(function(card){ return !card.closest(".cat-section.collapsed"); });
+  var allOpen = visible.length > 0 && visible.every(function(card){ return card.classList.contains("open"); });
   state.multi = !allOpen;
+  if(!allOpen){
+    /* opening everything also un-collapses every category section */
+    state.collapsed = {};
+    grid.querySelectorAll(".cat-section.collapsed").forEach(function(sec){
+      sec.classList.remove("collapsed");
+      var t = sec.querySelector(".cat-toggle");
+      if(t){ t.setAttribute("aria-expanded", "true"); t.textContent = "כווץ ▴"; }
+    });
+  }
   cards.forEach(function(card){
     var k = card.getAttribute("data-key");
     if(allOpen){ delete state.open[k]; } else { state.open[k] = true; }
@@ -2719,11 +3029,24 @@ function appendToTerm(cardEl, c, cmdText, clickedBtn){
 grid.addEventListener("click", function(e){
   if(e.target.closest(".clear-filters")){
     state.q = ""; state.shell = "all"; state.cat = "all"; state.ess = false;
+    state.collapsed = {}; state.multi = false;
     document.getElementById("search").value = "";
     document.getElementById("essBtn").setAttribute("aria-pressed", "false");
     if(typeof searchTimer !== "undefined") clearTimeout(searchTimer);
     render();
     document.getElementById("search").focus();
+    return;
+  }
+  var catToggle = e.target.closest(".cat-toggle");
+  if(catToggle){
+    var sec = catToggle.closest(".cat-section");
+    var ck = catToggle.getAttribute("data-collapse");
+    var willCollapse = !sec.classList.contains("collapsed");
+    sec.classList.toggle("collapsed", willCollapse);
+    catToggle.setAttribute("aria-expanded", String(!willCollapse));
+    catToggle.textContent = willCollapse ? "הרחב ▾" : "כווץ ▴";
+    if(willCollapse) state.collapsed[ck] = true; else delete state.collapsed[ck];
+    syncExpandLabel();
     return;
   }
   var guideToggle = e.target.closest(".guide-toggle");
