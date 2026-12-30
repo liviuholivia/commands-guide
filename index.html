@@ -12,7 +12,7 @@
 <style>
 :root{
   --bg:#eef1f6; --panel:#ffffff; --panel2:#f4f6fa; --ink:#131a26; --muted:#5b6a7f;
-  --line:#dbe2ec; --win:#0b6fd6; --win-soft:#e3f0fc; --lin:#e07b12; --lin-soft:#fdf0e0;
+  --line:#dbe2ec; --win:#0b6fd6; --win-soft:#e3f0fc; --lin:#a85607; --lin-soft:#fdf0e0;
   --cisco:#0477a8; --cisco-soft:#e0f2fa; --cp:#c8102e; --cp-soft:#fde8ec;
   --accent:var(--win); --accent-soft:var(--win-soft);
   --term-bg:#0d1420; --term-ink:#c9e7c9; --term-dim:#7d93ad; --code-bg:#0d1420; --code-ink:#a7e8b0;
@@ -410,6 +410,7 @@ footer .mono{color:var(--muted)}
   .hero{grid-template-columns:minmax(0,1fr)}
   .grid{grid-template-columns:minmax(0,1fr)}
   .card-body{display:block!important}
+  details.guide-item .guide-body{display:block!important}
   .cat-section.collapsed .grid{display:grid}
   .card,.howto article,details.guide-item{break-inside:avoid}
   .tw,.shell-head,.world-head,.cat-head,.warn{print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -711,7 +712,7 @@ add("windows","CMD","משתמשים, הרשאות ואבטחה",[
 ["takeown","נטילת בעלות על קבצים","מעבירה בעלות על קובץ/תיקייה למשתמש הנוכחי או למנהלים — הצעד הראשון כשאי אפשר לגשת לקבצים של משתמש ישן.","takeown /f C:\\OldUser /r /d y","גישה לקבצים מדיסק של מחשב אחר, תיקיית משתמש שנמחק, קבצי מערכת עקשניים.","/f נתיב — היעד | /r — רקורסיבי | /a — בעלות לקבוצת מנהלים","a"],
 ["auditpol","מדיניות ביקורת אבטחה","מציגה ומגדירה מה נרשם ביומן האבטחה: התחברויות, גישה לקבצים, שינויי מדיניות.","auditpol /get /category:*","חקירת אירוע אבטחה, הכנת מחשב לדרישות תיעוד, בדיקה למה התחברויות לא נרשמות.","/get /category:* — המצב הנוכחי | /set — שינוי מדיניות","a"],
 ["secedit","מדיניות אבטחה מקומית","מייצאת ומייבאת הגדרות אבטחה מקומיות: מדיניות סיסמות, נעילת חשבון, הרשאות משתמש.","secedit /export /cfg C:\\sec.cfg","גיבוי הגדרות אבטחה לפני שינוי, העתקת מדיניות בין מחשבים.","/export /cfg קובץ — ייצוא | /configure — ייבוא והחלה","a"],
-["cipher / certutil","תעודות והצפנה","certutil מנהלת תעודות דיגיטליות ומחשבת גיבוב (Hash) לקבצים — לבדיקת שלמות קובץ שהורד.","certutil -hashfile file.iso SHA256","לוודא שקובץ התקנה שהורד לא שונה: משווים את ה־SHA256 לערך שפרסם היצרן.","-hashfile קובץ SHA256 — חישוב גיבוב | -store My — תעודות אישיות",""],
+["certutil","תעודות וגיבוב קבצים","certutil מנהלת תעודות דיגיטליות ומחשבת גיבוב (Hash) לקבצים — לבדיקת שלמות קובץ שהורד.","certutil -hashfile file.iso SHA256","לוודא שקובץ התקנה שהורד לא שונה: משווים את ה־SHA256 לערך שפרסם היצרן.","-hashfile קובץ SHA256 — חישוב גיבוב | -store My — תעודות אישיות",""],
 ["winget","מנהל החבילות של Windows","מתקינה, מעדכנת ומסירה תוכנות משורת הפקודה ממאגר רשמי — כמו apt של לינוקס, ל־Windows.","winget install Google.Chrome\nwinget upgrade --all\nwinget list","התקנת תוכנות מהירה במחשב חדש, עדכון כל התוכנות בפקודה אחת, בלי לחפש מתקינים באתרים.","install שם — התקנה | search שם — חיפוש | upgrade --all — עדכון הכול | list — מותקנות | uninstall שם — הסרה","e"],
 ["wsl","לינוקס בתוך Windows","מפעילה ומנהלת הפצות לינוקס בתוך Windows ‏(WSL2): התקנה, רשימה, כניסה לטרמינל לינוקס מלא.","wsl --install\nwsl -l -v\nwsl","להריץ כלי לינוקס, SSH,‏ Docker וסקריפטים בלי מכונה וירטואלית נפרדת.","--install — התקנת Ubuntu | -l -v — הפצות מותקנות | --shutdown — עצירת הכול | wsl -d שם — הפצה ספציפית",""]
 ]);
@@ -720,7 +721,7 @@ add("windows","PowerShell","PowerShell — יסודות",[
 ["Get-Help","עזרה מלאה לכל פקודה","מציגה תיעוד, תחביר ודוגמאות לכל פקודת PowerShell. עם -Examples מקבלים דוגמאות שימוש מוכנות — הדרך המהירה ללמוד פקודה חדשה.","Get-Help Test-NetConnection -Examples\nUpdate-Help","לפני שימוש בפקודה לא מוכרת, או כששוכחים פרמטר. Update-Help מורידה את התיעוד העדכני (פעם אחת, כמנהל).","-Examples — דוגמאות | -Detailed — פירוט מלא | -Online — פתיחה בדפדפן","e"],
 ["Get-Command","חיפוש פקודות קיימות","מחפשת פקודות לפי שם או דפוס. לא זוכרים איך קוראים לפקודה? חפשו חלק מהשם עם כוכביות.","Get-Command *net*\nGet-Command -Verb Get -Noun *Service*","גילוי פקודות חדשות, בדיקה אם מודול מותקן, מציאת הפקודה הנכונה למשימה.","*מילה* — חיפוש חלקי | -Verb / -Noun — לפי פעולה או שם","e"],
 ["Get-ChildItem (ls / dir)","רשימת קבצים ותיקיות","המקבילה של dir, אבל מחזירה אובייקטים שאפשר לסנן, למיין ולהעביר בצינור. הכינויים ls ו־dir עובדים גם הם.","Get-ChildItem C:\\Users -Recurse -Filter *.log\nls | Sort-Object Length -Descending","חיפוש קבצים גדולים, רשימת קבצים לפי סוג או תאריך, בסיס לכל סקריפט קבצים.","-Recurse — תת־תיקיות | -Filter *.log — סינון סוג | -Force — כולל מוסתרים | -File / -Directory — רק קבצים/תיקיות","e"],
-["Set-Location (cd)","מעבר תיקייה","כמו cd ב־CMD, עם תמיכה בהשלמת Tab מצוינת ובנתיבי רישום (HKLM:) כמו תיקיות.","cd C:\\Users\\$env:USERNAME\\Documents\ncd HKLM:\\SOFTWARE","ניווט ב־PowerShell, כולל כניסה לרישום כאילו היה תיקייה.","cd .. / cd \\ — כמו CMD | cd - — חזרה למיקום הקודם","es"],
+["Set-Location (cd)","מעבר תיקייה","כמו cd ב־CMD, עם תמיכה בהשלמת Tab מצוינת ובנתיבי רישום (HKLM:) כמו תיקיות.","cd C:\\Users\\$env:USERNAME\\Documents\ncd HKLM:\\SOFTWARE","ניווט ב־PowerShell, כולל כניסה לרישום כאילו היה תיקייה.","cd .. / cd \\ — כמו CMD | cd - — חזרה למיקום הקודם (PowerShell 7)","es"],
 ["Get-Content (cat / type)","קריאת תוכן קובץ","קוראת קובץ טקסט שורה־שורה. עם -Tail 50 מציגה 50 שורות אחרונות, ועם -Wait עוקבת אחרי לוג חי כמו tail -f בלינוקס.","Get-Content app.log -Tail 50 -Wait\ncat C:\\Windows\\System32\\drivers\\etc\\hosts","מעקב חי אחרי לוג בזמן תקלה, קריאת קבצי הגדרות, שליפת שורות אחרונות.","-Tail 50 — 50 שורות אחרונות | -Wait — מעקב חי | -Raw — כל הקובץ כמחרוזת אחת","e"],
 ["Set-Content / Add-Content","כתיבה והוספה לקובץ","Set-Content כותבת קובץ חדש/דורסת; Add-Content מוסיפה לסוף. מקבילות ל־> ו־>> אבל עם שליטה בקידוד.","\"hello\" | Set-Content file.txt\nAdd-Content log.txt \"$(Get-Date) started\"","יצירת קבצי הגדרות וסקריפטים, כתיבת לוגים מתוך סקריפט.","-Encoding UTF8 — קידוד (חשוב לעברית!) | -NoNewline — בלי שורה חדשה",""],
 ["New-Item / Remove-Item","יצירה ומחיקה","New-Item יוצרת קובץ או תיקייה; Remove-Item מוחקת — רקורסיבית עם -Recurse, בכוח עם -Force. מחיקה בלי סל מחזור.","New-Item -ItemType Directory C:\\Backup\nRemove-Item C:\\Temp\\* -Recurse -Force","הכנת תיקיות בסקריפט, ניקוי קבצים זמניים. זהירות עם כוכביות ו־-Recurse.","-ItemType Directory/File — סוג | -Recurse — הכול בפנים | -Force — כולל מוסתרים/קריאה־בלבד | -WhatIf — תצוגה מקדימה בלי לבצע!","ed"],
@@ -856,7 +857,7 @@ add("linux","Linux","רשת ואינטרנט",[
 ]);
 add("linux","Linux","קבצים ותיקיות",[
 ["ls","הצגת תוכן תיקייה","הפקודה הראשונה בלינוקס: רשימת קבצים ותיקיות. עם -la רואים הכול — מוסתרים, הרשאות, בעלים וגודל.","ls -la\nls -lh /var/log","מה יש כאן, מי הבעלים, מה ההרשאות, מה הגודל — לפני כל פעולה על קבצים.","-l — תצוגה מפורטת | -a — כולל מוסתרים (נקודה בהתחלה) | -h — גדלים קריאים (KB/MB) | -t — מיון לפי זמן | -S — מיון לפי גודל | ls -ltr — ישן לחדש, נוח ללוגים","e"],
-["cd / pwd","ניווט ומיקום נוכחי","cd עוברת תיקייה, pwd מדפיסה איפה אנחנו. cd לבד חוזרת הביתה, cd - חוזרת למיקום הקודם.","cd /var/log\npwd\ncd ~","ניווט במערכת הקבצים. ~ הוא תיקיית הבית, .. רמה למעלה, / שורש המערכת.","cd ~ — הביתה | cd - — מיקום קודם | cd .. — למעלה | נתיב מוחלט מתחיל ב־/ , יחסי לא","es"],
+["cd / pwd","ניווט ומיקום נוכחי","cd עוברת תיקייה, pwd מדפיסה איפה אנחנו. cd לבד חוזרת הביתה, cd - חוזרת למיקום הקודם.","cd /var/log\npwd\ncd ~","ניווט במערכת הקבצים. ~ הוא תיקיית הבית, .. רמה למעלה, / שורש המערכת.","cd ~ — הביתה | cd - — מיקום קודם | cd .. — למעלה | נתיב מוחלט מתחיל ב־/, יחסי לא","es"],
 ["mkdir","יצירת תיקיות","יוצרת תיקייה, ועם -p שרשרת שלמה בבת אחת בלי שגיאה אם חלק קיים.","mkdir -p /data/backup/2026","הכנת מבנה תיקיות, גם בסקריפטים.","-p — שרשרת + בלי שגיאה אם קיים | -m 755 — עם הרשאות מוגדרות","e"],
 ["touch","יצירת קובץ ריק / עדכון זמן","יוצרת קובץ ריק אם לא קיים, או מעדכנת את זמן השינוי של קובץ קיים בלי לגעת בתוכן.","touch newfile.txt","יצירת קובץ הגדרות לפני עריכה, הפעלת תהליכים שמחכים לקובץ דגל.","touch קובץ — יצירה/עדכון זמן","e"],
 ["cp","העתקת קבצים ותיקיות","מעתיקה קבצים; לתיקייה צריך -r. עם -a שומרת הרשאות, בעלים ותאריכים — לגיבוי נאמן.","cp file.txt /backup/\ncp -a /etc/nginx /backup/nginx-backup","גיבוי קובץ הגדרות לפני שינוי (הרגל חובה!), שכפול תיקייה.","-r — תיקייה רקורסיבית | -a — שימור הכול | -i — שאלה לפני דריסה | -v — הצגת מה מועתק | cp file{,.bak} — גיבוי מהיר באותה תיקייה","e"],
@@ -967,7 +968,7 @@ add("cisco","IOS","בדיקות ומידע (show)",[
 ["show vlan brief","רשימת VLAN ופורטים","מציגה את כל ה־VLANs במתג ואילו פורטים שייכים לכל אחד. בודקים שפורט נמצא ב־VLAN הנכון.","show vlan brief","כשמחשב לא מגיע לרשת שלו או קיבל IP מרשת אחרת — לרוב הפורט ב־VLAN הלא נכון.","show vlan id 10 — פרטי VLAN ספציפי","e"],
 ["show mac address-table","טבלת כתובות MAC","מציגה איזו כתובת MAC נלמדה על איזה פורט ובאיזה VLAN. כך מוצאים פיזית לאן מחובר מכשיר לפי ה־MAC שלו.","show mac address-table\nshow mac address-table address aabb.ccdd.eeff","לאתר מכשיר ברשת: יודעים MAC ממחשב/מדפסת ומחפשים על איזה פורט במתג הוא יושב.","show mac address-table interface Gi0/1 — מה מחובר לפורט | show mac address-table vlan 10 — לפי VLAN | clear mac address-table dynamic — ניקוי הטבלה","e"],
 ["show ip route","טבלת הניתוב של הנתב/מתג L3","מציגה את כל הנתיבים: רשתות מחוברות (C), סטטיות (S), OSPF ‏(O) וברירת מחדל (S*). כך רואים לאן התעבורה תישלח.","show ip route","כשאין גישה לרשת מרוחקת או לאינטרנט: בודקים שיש נתיב ברירת מחדל ושהרשת היעד קיימת בטבלה.","show ip route 10.0.0.0 — נתיב לרשת ספציפית | show ip route | include 0.0.0.0 — נתיב ברירת מחדל","e"],
-["show arp","טבלת ARP — IP מול MAC","מציגה מיפוי כתובות IP לכתובות MAC שהמכשיר מכיר, עם הממשק שדרכו הגיעו. עוזרת לזהות כפילות IP ומכשירים.","show arp","כשכתובת IP לא עונה או יש חשד לכפילות: רואים איזה MAC עונה ל־IP ומאיזה ממשק.","show arp | include 192.168.1.50 — חיפוש IP ספציפי | clear arp-cache — ניקוי הטבלה",""],
+["show arp","טבלת ARP — IP מול MAC","מציגה מיפוי כתובות IP לכתובות MAC שהמכשיר מכיר, עם הממשק שדרכו הגיעו. עוזרת לזהות כפילות IP ומכשירים.","show arp","כשכתובת IP לא עונה או יש חשד לכפילות: רואים איזה MAC עונה ל־IP ומאיזה ממשק.","show arp | include 192.168.20.50 — חיפוש IP ספציפי | clear arp-cache — ניקוי הטבלה",""],
 ["show spanning-tree","מצב Spanning Tree ומניעת לולאות","מציגה את שורש ה־STP (Root Bridge), תפקיד כל פורט (Root/Designated/Blocked) ומצבו. פורט Blocked מעיד על לולאה שזוהתה.","show spanning-tree\nshow spanning-tree vlan 10","כשרשת קופאת או פורט לא מעביר תעבורה: בודקים אם STP חסם אותו בגלל לולאה (כבל מחובר פעמיים).","show spanning-tree summary — סיכום | show spanning-tree detail — פרטי שינויים (TCN)",""],
 ["show etherchannel summary","מצב חיבור פורטים (Port-Channel)","מציגה קבוצות EtherChannel: אילו פורטים חברים, האם הקבוצה פעילה (SU) ואילו פורטים נפלו מהקבוצה (D/suspended).","show etherchannel summary","כשקישור בין מתגים איטי או נפל חלקית: בודקים שכל פורטי הקבוצה פעילים (P) ולא מושעים.","show etherchannel 1 detail — פרטי קבוצה",""],
 ["show cdp neighbors","שכני Cisco המחוברים ישירות","פרוטוקול CDP מגלה מכשירי Cisco שכנים: שם, פורט מקומי, דגם ופורט מרוחק. מפת החיבורים הפיזית בלי לעקוב אחרי כבלים.","show cdp neighbors\nshow cdp neighbors detail","לתעד טופולוגיה, למצוא לאיזה מתג/פורט מחובר המכשיר, ולגלות כתובת IP של שכן.","show cdp neighbors detail — כולל IP וגרסת IOS של השכן","e"],
@@ -1049,7 +1050,7 @@ add("checkpoint","clish","clish — הגדרות",[
 ["set ssh server","הפעלת SSH ושינוי פורט","מפעילה/מכבה שרת SSH לניהול מרחוק ומשנה פורט. שינוי פורט מפחית סריקות אוטומטיות.","set ssh server on\nset ssh server port 2222\nsave config","הקשחת גישת ניהול והפעלת SSH בהתקנה.","set ssh server off — כיבוי SSH (זהירות: עלול לנעול גישה מרחוק)","s"],
 ["set syslog","שליחת לוגי מערכת לשרת Syslog","שולחת לוגי מערכת הפעלה לשרת syslog מרכזי (SIEM) לשמירה וניתוח.","set syslog cplogs on\nadd syslog log-remote-address 192.168.1.100 level info\nsave config","חיבור חומת האש למערכת ניטור/SIEM מרכזית.","show syslog all — הגדרות נוכחיות","s"],
 ["set snmp","ניטור SNMP","מפעילה סוכן SNMP לניטור חומת האש ממערכת NMS (מצב ממשקים, CPU, זיכרון).","set snmp agent on\nset snmp community MyCommunity read-only\nsave config","חיבור לניטור מרכזי (Zabbix/PRTG וכדומה). עדיף SNMPv3 מוצפן על community.","set snmp contact \"IT\" — איש קשר | show snmp all — הגדרות","s"],
-["save config","שמירת הגדרות clish לצמיתות","שומרת את הגדרות Gaia כך שישרדו אתחול. בלי save config השינויים קיימים רק עד האתחול הבא.","save config","אחרי כל שינוי הגדרות ב־clish. הצעד שהכי שוכחים.","save configuration ... — גרסה מלאה של אותה פקודה","e"],
+["save config","שמירת הגדרות clish לצמיתות","שומרת את הגדרות Gaia כך שישרדו אתחול. בלי save config השינויים קיימים רק עד האתחול הבא.","save config","אחרי כל שינוי הגדרות ב־clish. הצעד שהכי שוכחים.","save configuration ... — שמירת ההגדרות לקובץ בשם נתון","e"],
 ["lock database / unlock database","נעילת הגדרות לעריכה","ב־Gaia רק משתמש אחד יכול לערוך הגדרות בכל רגע. lock database override לוקח את הנעילה בכוח אם מישהו שכח לשחרר.","lock database override\nunlock database","כשמקבלים הודעה שההגדרות נעולות על ידי משתמש אחר.","show locks — מי מחזיק בנעילה",""],
 ["add backup local","גיבוי הגדרות מקומי","יוצרת גיבוי מלא של הגדרות Gaia (מערכת + מוצרים) לקובץ מקומי, שאפשר להוריד ולשחזר.","add backup local\nshow backup-scheduled","לפני שדרוג או שינוי גדול — נקודת חזרה בטוחה.","set backup-scheduled on — גיבוי מתוזמן | add backup ftp ... — גיבוי לשרת חיצוני","a"],
 ["add snapshot / set snapshot revert","צילום מערכת ושחזור","Snapshot הוא צילום מלא של המערכת (כמו image) שאפשר לחזור אליו אם שדרוג נכשל. תופס מקום דיסק, לכן מוחקים ישנים.","add snapshot BeforeUpgrade description \"Before R82 upgrade\"\nshow snapshot","לפני כל שדרוג גרסה — חובה. שחזור מחזיר את המכשיר בדיוק למצב הצילום.","set snapshot revert BeforeUpgrade — שחזור (מאתחל!) | delete snapshot BeforeUpgrade — מחיקה","ad"],
@@ -1088,7 +1089,7 @@ var OUT = {
 "windows|ipconfig": "Windows IP Configuration\n\nEthernet adapter Ethernet:\n   IPv4 Address. . . . . : 192.168.1.50\n   Subnet Mask . . . . . : 255.255.255.0\n   Default Gateway . . . : 192.168.1.1\n   DNS Servers . . . . . : 8.8.8.8",
 "windows|ping": "Pinging 8.8.8.8 with 32 bytes of data:\nReply from 8.8.8.8: bytes=32 time=12ms TTL=117\nReply from 8.8.8.8: bytes=32 time=11ms TTL=117\nReply from 8.8.8.8: bytes=32 time=13ms TTL=117\nReply from 8.8.8.8: bytes=32 time=12ms TTL=117\n\nPing statistics for 8.8.8.8:\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)",
 "windows|tracert": "Tracing route to google.com [142.250.185.14]\nover a maximum of 30 hops:\n\n  1    1 ms    1 ms    1 ms  192.168.1.1\n  2    9 ms    8 ms    9 ms  10.0.0.1\n  3   12 ms   11 ms   12 ms  142.250.185.14\n\nTrace complete.",
-"windows|pathping": "Tracing route to google.com [142.250.185.14]\n  0  DESKTOP-PC [192.168.1.50]\n  1  192.168.1.1\n  2  142.250.185.14\n\nComputing statistics for 50 seconds...\n            Source to Here   This Node/Link\nHop  RTT    Lost/Sent = Pct  Lost/Sent = Pct\n  0                                DESKTOP-PC\n  1    1ms     0/ 100 =  0%     0/ 100 =  0%",
+"windows|pathping": "Tracing route to google.com [142.250.185.14]\n  0  DESKTOP-PC [192.168.1.50]\n  1  192.168.1.1\n  2  142.250.185.14\n\nComputing statistics for 50 seconds...\n            Source to Here   This Node/Link\nHop  RTT    Lost/Sent = Pct  Lost/Sent = Pct\n  0                                DESKTOP-PC\n  1    1ms     0/ 100 =  0%     0/ 100 =  0%\n  2   12ms     0/ 100 =  0%     0/ 100 =  0%",
 "windows|nslookup": "Server:  UnKnown\nAddress:  192.168.1.1\n\nNon-authoritative answer:\nName:    google.com\nAddresses:  142.250.185.14",
 "windows|netstat": "  TCP    0.0.0.0:135        0.0.0.0:0          LISTENING   1024\n  TCP    0.0.0.0:445        0.0.0.0:0          LISTENING   4\n  TCP    192.168.1.50:3389  0.0.0.0:0          LISTENING   1180",
 "windows|arp": "Interface: 192.168.1.50 --- 0x6\n  Internet Address      Physical Address      Type\n  192.168.1.1           aa-bb-cc-dd-ee-ff     dynamic\n  192.168.1.20          11-22-33-44-55-66     dynamic",
@@ -1121,7 +1122,7 @@ var OUT = {
 "windows|tree": "C:\\PROJECTS\n+---src\n|       main.py\n|       utils.py\n\\---docs\n        readme.txt",
 "windows|attrib": "",
 "windows|fc": "Comparing files config-old.txt and config-new.txt\n***** config-old.txt\nserver=192.168.1.10\n***** config-new.txt\nserver=192.168.1.20\n*****",
-"windows|where": "C:\\Users\\Liviu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\nC:\\Windows\\py.exe",
+"windows|where": "C:\\Users\\Liviu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\nC:\\Users\\Liviu\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe",
 "windows|mklink": "symbolic link created for C:\\Data <<===>> D:\\BigDrive\\Data",
 "windows|subst": "",
 "windows|pushd / popd": "",
@@ -1175,7 +1176,7 @@ var OUT = {
 "windows|takeown": "SUCCESS: The file (or folder): \"C:\\OldUser\" now owned by user \"DESKTOP-PC\\Liviu\".",
 "windows|auditpol": "System audit policy\nCategory/Subcategory                      Setting\nAccount Logon\n  Credential Validation                    Success\nLogon/Logoff\n  Logon                                    Success and Failure",
 "windows|secedit": "The task has completed successfully.\nSee log %windir%\\security\\logs\\scesrv.log for detail info.",
-"windows|cipher / certutil": "SHA256 hash of file.iso:\n9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\nCertUtil: -hashfile command completed successfully.",
+"windows|certutil": "SHA256 hash of file.iso:\n9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\nCertUtil: -hashfile command completed successfully.",
 "windows|winget": "Found Google Chrome [Google.Chrome] Version 131.0.6778.86\nThis application is licensed to you by its owner.\nDownloading https://dl.google.com/chrome/installer.exe\n  ██████████████████████████████  100%\nSuccessfully installed",
 "windows|wsl": "Installing: Windows Subsystem for Linux\nWindows Subsystem for Linux has been installed.\nInstalling: Ubuntu\nUbuntu has been installed.\nThe requested operation is successful. Changes will not be effective\nuntil the system is rebooted.",
 "windows|Get-Help": "NAME\n    Test-NetConnection\n\nSYNOPSIS\n    Displays diagnostic information for a connection.\n\n    -------------------------- EXAMPLE 1 --------------------------\n    PS C:\\> Test-NetConnection -ComputerName www.contoso.com",
@@ -1187,7 +1188,7 @@ var OUT = {
 "windows|New-Item / Remove-Item": "    Directory: C:\\\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\nd-----        28/12/2026     10:10                Backup",
 "windows|Copy-Item / Move-Item": "",
 "windows|Test-Path": "exists",
-"windows|Select-String": "app.log:42:2026-12-28 10:05:40 ERROR Connection failed\napp.log:57:2026-12-28 10:07:12 ERROR Timeout after 30s",
+"windows|Select-String": "  app.log:40:2026-12-28 10:05:38 INFO  Retrying connection...\n  app.log:41:2026-12-28 10:05:39 INFO  Connecting to database\n> app.log:42:2026-12-28 10:05:40 ERROR Connection failed\n  app.log:43:2026-12-28 10:05:41 WARN  Falling back to cache\n  app.log:44:2026-12-28 10:05:45 INFO  Cache ready",
 "windows|Where-Object / ForEach-Object": "Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName\n-------  ------    -----      -----     ------     --  -- -----------\n   1523      68   412560     388120     245.31   8452   1 chrome\n    890      42   185340     172480      132.08   6120   1 explorer",
 "windows|Select-Object / Sort-Object": "Name        CPU\n----        ---\nchrome    245.31\nexplorer  132.08\nCode       98.44",
 "windows|Format-Table / Format-List": "Status  Name               DisplayName\n------  ----               -----------\nRunning Dhcp               DHCP Client\nRunning Dnscache           DNS Client\nStopped Fax                Fax",
@@ -1196,7 +1197,7 @@ var OUT = {
 "windows|Get-ExecutionPolicy / Set-ExecutionPolicy": "RemoteSigned",
 "windows|Start-Process": "[קופצת בקשת הרשאות מנהל — UAC.\n אחרי אישור נפתח חלון PowerShell כמנהל]",
 "windows|Test-NetConnection (tnc)": "ComputerName           : 8.8.8.8\nRemoteAddress          : 8.8.8.8\nInterfaceAlias         : Ethernet\nSourceAddress          : 192.168.1.50\nPingSucceeded          : True\nPingReplyDetails (RTT) : 12 ms",
-"windows|Test-Connection": "   Destination: 8.8.8.8\n\nPing Source           Address                   Latency BufferSize Status\n---- ------           -------                   ------- ---------- ------\n   1 DESKTOP-PC       8.8.8.8                        12         32 Success\n   2 DESKTOP-PC       8.8.8.8                        11         32 Success",
+"windows|Test-Connection": "Source        Destination     IPV4Address      IPV6Address                              Bytes    Time(ms)\n------        -----------     -----------      -----------                              -----    --------\nDESKTOP-PC    8.8.8.8         8.8.8.8                                                    32       12\nDESKTOP-PC    8.8.8.8         8.8.8.8                                                    32       11",
 "windows|Get-NetIPConfiguration": "InterfaceAlias       : Ethernet\nInterfaceDescription : Realtek PCIe GbE Family Controller\nIPv4Address          : 192.168.1.50\nIPv4DefaultGateway   : 192.168.1.1\nDNSServer            : 8.8.8.8\n                       1.1.1.1",
 "windows|Get-NetAdapter": "Name      Status LinkSpeed MacAddress\n----      ------ --------- ----------\nEthernet  Up     1 Gbps    AA-BB-CC-DD-EE-FF\nWi-Fi     Disconnected 0 bps 11-22-33-44-55-66",
 "windows|Get-NetIPAddress / New-NetIPAddress": "IPAddress         : 192.168.1.50\nInterfaceAlias    : Ethernet\nAddressFamily     : IPv4\nPrefixLength      : 24\nAddressState      : Preferred",
@@ -1252,7 +1253,7 @@ var OUT = {
 "linux|head / tail": "2026-12-28 10:02:11 [error] connect() failed (111: Connection refused)\n2026-12-28 10:05:40 [error] upstream timed out\n[שורות חדשות יופיעו בזמן אמת — Ctrl+C לעצירה]",
 "linux|file": "mystery.bin: ELF 64-bit LSB pie executable, x86-64, dynamically linked",
 "linux|stat": "  File: /etc/passwd\n  Size: 2847            Blocks: 8          IO Block: 4096   regular file\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)\nModify: 2026-12-20 08:00:00.000000000 +0200",
-"linux|tree": "/etc/nginx\n|-- nginx.conf\n|-- mime.types\n|-- sites-available\n|   `-- default\n`-- sites-enabled\n    `-- default -> /etc/nginx/sites-available/default\n\n2 directories, 3 files",
+"linux|tree": "/etc/nginx\n|-- nginx.conf\n|-- mime.types\n|-- sites-available\n|   `-- default\n`-- sites-enabled\n    `-- default -> /etc/nginx/sites-available/default\n\n2 directories, 4 files",
 "linux|find": "/var/log/syslog.2.gz\n/var/log/auth.log.3.gz\n/var/log/nginx/access.log.4.gz",
 "linux|locate": "/etc/nginx/nginx.conf\n/usr/share/doc/nginx/nginx.conf",
 "linux|which / whereis / type": "/usr/bin/python3",
@@ -1271,7 +1272,7 @@ var OUT = {
 "linux|xargs": "",
 "linux|echo / printf": "Hello liviu, home is /home/liviu",
 "linux|nano": "  GNU nano 7.2              /etc/hosts\n127.0.0.1 localhost\n192.168.1.10 server1\n\n^G Help    ^O Write Out  ^X Exit    ^K Cut\n[עורך טקסט במסך מלא — Ctrl+O לשמירה, Ctrl+X ליציאה]",
-"linux|vi / vim": "server=192.168.1.10\nport=8080\n~\n~\n\"file.txt\" 2L, 34B\n[עורך vim — i לעריכה, Esc ואז :wq לשמירה ויציאה]",
+"linux|vi / vim": "server=192.168.1.10\nport=8080\n~\n~\n\"file.txt\" 2L, 30B\n[עורך vim — i לעריכה, Esc ואז :wq לשמירה ויציאה]",
 "linux|history": "  498  ip a\n  499  ping 8.8.8.8\n  500  systemctl status nginx\n  501  history",
 "linux|alias": "",
 "linux|env / export": "SHELL=/bin/bash\nHOME=/home/liviu\nUSER=liviu\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin\nLANG=en_US.UTF-8",
@@ -1284,7 +1285,7 @@ var OUT = {
 "linux|jobs / bg / fg / nohup": "[1] 12345",
 "linux|free": "               total        used        free      shared  buff/cache   available\nMem:            15Gi       4.1Gi       7.9Gi       512Mi       3.5Gi        10Gi\nSwap:          4.0Gi          0B       4.0Gi",
 "linux|vmstat / iostat": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0      0 8120500 512000 3500000    0    0     2    18  120  340  3  1 96  0  0",
-"linux|lscpu / lsusb / lspci / lsmod": "Architecture:             x86_64\nCPU(s):                   12\nModel name:               Intel(R) Core(TM) i7-12700\nThread(s) per core:       2\nCore(s) per socket:       6",
+"linux|lscpu / lsusb / lspci / lsmod": "Architecture:             x86_64\nCPU(s):                   20\nModel name:               Intel(R) Core(TM) i7-12700\nThread(s) per core:       2\nCore(s) per socket:       12",
 "linux|dmesg": "[Mon Dec 28 09:15:01 2026] eth0: link up, 1000 Mbps, full duplex\n[Mon Dec 28 09:15:03 2026] EXT4-fs (sda2): mounted filesystem\n[Mon Dec 28 09:16:40 2026] usb 1-2: new high-speed USB device",
 "linux|journalctl": "Dec 28 09:15:01 server1 systemd[1]: Starting nginx.service...\nDec 28 09:15:02 server1 systemd[1]: Started nginx.service.\nDec 28 10:02:11 server1 nginx[1024]: connect() failed (111)\n[שורות חדשות יופיעו בזמן אמת — Ctrl+C לעצירה]",
 "linux|systemctl": "● nginx.service - A high performance web server\n     Loaded: loaded (/lib/systemd/system/nginx.service; enabled)\n     Active: active (running) since Mon 2026-12-28 09:15:02 IST; 1h ago\n   Main PID: 1024 (nginx)\n      Tasks: 5 (limit: 18965)\n     Memory: 12.4M",
@@ -1295,7 +1296,7 @@ var OUT = {
 "linux|watch": "Every 2.0s: ss -tn | wc -l              server1: Mon Dec 28 10:15:01 2026\n\n42\n[מסך שמתעדכן כל 2 שניות — Ctrl+C לעצירה]",
 "linux|screen / tmux": "[נפתח חלון tmux חדש בשם work — שורת סטטוס ירוקה למטה.\n Ctrl+B ואז D לניתוק בלי לסגור את התהליכים]",
 "linux|lsof": "COMMAND  PID     USER   FD   TYPE DEVICE SIZE/OFF NODE NAME\nnginx   1024     root    6u  IPv4  23456      0t0  TCP *:80 (LISTEN)\nnginx   1025 www-data    6u  IPv4  23456      0t0  TCP *:80 (LISTEN)",
-"linux|strace": "socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 5\nconnect(5, {sa_family=AF_INET, sin_port=htons(443),\n  sin_addr=inet_addr(\"93.184.215.14\")}, 16) = 0\nsendto(5, \"GET / HTTP/1.1\\r\\nHost: example.com\\r\\n\", 38, 0) = 38",
+"linux|strace": "socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 5\nconnect(5, {sa_family=AF_INET, sin_port=htons(443),\n  sin_addr=inet_addr(\"93.184.215.14\")}, 16) = 0\nsendto(5, \"GET / HTTP/1.1\\r\\nHost: example.com\\r\\n\", 35, 0) = 35",
 "linux|sysctl": "net.ipv4.ip_forward = 0",
 "linux|ulimit": "1048576",
 "linux|sudo / su": "[sudo] password for liviu:\n[השירות הופעל מחדש — אין פלט נוסף]",
@@ -1319,7 +1320,7 @@ var OUT = {
 "linux|snap / flatpak": "Name    Version    Rev    Tracking       Publisher   Notes\ncode    1.96.2     123    latest/stable  vscode**    classic\ncore22  20241119   1722   latest/stable  canonical** base",
 "linux|lsblk / blkid / fdisk": "NAME   FSTYPE FSVER LABEL UUID                                 MOUNTPOINTS\nsda\n|-sda1 vfat   FAT32       1A2B-3C4D                            /boot/efi\n`-sda2 ext4   1.0         a1b2c3d4-e5f6-7890-abcd-ef1234567890 /\nsdb\n`-sdb1 ext4   1.0   Data  f6e5d4c3-b2a1-0987-fedc-ba0987654321 /data",
 "linux|mkfs": "mke2fs 1.47.0 (5-Feb-2023)\nCreating filesystem with 121896960 4k blocks and 30531584 inodes\nFilesystem UUID: a1b2c3d4-e5f6-7890-abcd-ef1234567890\nWriting superblocks and filesystem accounting information: done",
-"linux|fsck": "fsck from util-linux 2.39.3\ne2fsck 1.47.0 (5-Feb-2023)\n/dev/sdb1: clean, 152340/30531584 files, 12045678/121896960 blocks",
+"linux|fsck": "fsck from util-linux 2.39.3\ne2fsck 1.47.0 (5-Feb-2023)\n/dev/sdb1: clean, 152340/30531584 files, 31457280/121896960 blocks",
 "linux|dd": "2048+0 records in\n2048+0 records out\n8589934592 bytes (8.6 GB, 8.0 GiB) copied, 312 s, 27.5 MB/s",
 "linux|/etc/fstab": "# <file system> <mount point>   <type>  <options>       <dump>  <pass>\nUUID=a1b2c3d4-e5f6-7890-abcd-ef1234567890 /               ext4    errors=remount-ro 0       1\nUUID=1A2B-3C4D  /boot/efi       vfat    umask=0077      0       1\nUUID=f6e5d4c3-b2a1-0987-fedc-ba0987654321 /data           ext4    defaults        0       2",
 "linux|findmnt / df -T": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime,errors=remount-ro\n|-/boot/efi /dev/sda1 vfat rw,relatime\n`-/data /dev/sdb1 ext4  rw,relatime",
@@ -1339,7 +1340,7 @@ var OUT = {
 "cisco|show vlan brief": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Gi0/3, Gi0/4\n10   Management                       active\n20   Users                            active    Gi0/1, Gi0/2, Gi0/5\n30   Printers                         active    Gi0/6",
 "cisco|show mac address-table": "          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  20    aabb.ccdd.1122    DYNAMIC     Gi0/1\n  20    aabb.ccdd.3344    DYNAMIC     Gi0/5\n  10    0011.2233.4455    DYNAMIC     Gi0/24\nTotal Mac Addresses for this criterion: 3",
 "cisco|show ip route": "Codes: L - local, C - connected, S - static, R - RIP, O - OSPF\n\nGateway of last resort is 192.168.1.254 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 192.168.1.254\nC     192.168.1.0/24 is directly connected, GigabitEthernet0/0\nC     192.168.20.0/24 is directly connected, Vlan20\nO     10.10.0.0/16 [110/2] via 192.168.1.2, 01:23:45, GigabitEthernet0/0",
-"cisco|show arp": "Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  192.168.1.1             -   aabb.ccdd.eeff  ARPA   Vlan10\nInternet  192.168.1.50           12   1122.3344.5566  ARPA   Vlan20\nInternet  192.168.1.254           5   6677.8899.aabb  ARPA   Vlan10",
+"cisco|show arp": "Protocol  Address          Age (min)  Hardware Addr   Type   Interface\nInternet  192.168.10.1            -   aabb.ccdd.eeff  ARPA   Vlan10\nInternet  192.168.20.50          12   1122.3344.5566  ARPA   Vlan20\nInternet  192.168.10.254          5   6677.8899.aabb  ARPA   Vlan10",
 "cisco|show spanning-tree": "VLAN0020\n  Spanning tree enabled protocol ieee\n  Root ID    Priority    32788\n             Address     aabb.ccdd.0001\n             Cost        4\n             Port        25 (GigabitEthernet0/24)\n  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)\n             Address     aabb.ccdd.eeff\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nGi0/1               Desg FWD 4         128.1    P2p Edge\nGi0/24              Root FWD 4         128.24   P2p",
 "cisco|show etherchannel summary": "Group  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Gi0/23(P)  Gi0/24(P)\n\nFlags:  D - down        P - bundled in port-channel\n        S - Layer2      U - in use",
 "cisco|show cdp neighbors": "Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge\n                  S - Switch, H - Host, I - IGMP, r - Repeater\n\nDevice ID        Local Intrfce     Holdtme    Capability  Platform  Port ID\nSW-Core          Gig 0/24          142        S I         WS-C3850  Gig 1/0/1\nAP-Floor2        Gig 0/10          121        T I         AIR-AP2802 Gig 0",
@@ -1383,7 +1384,7 @@ var OUT = {
 "cisco|reload": "Proceed with reload? [confirm]\n[המכשיר מאתחל — החיבור נסגר]",
 "cisco|erase startup-config": "Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]\n[OK]\nErase of nvram: complete",
 "cisco|boot system": "",
-"checkpoint|show version all": "Product version Check Point Gaia R81.20\nOS build 634\nOS kernel version 3.10.0-957.21.3cpx86_64\nOS edition 64-bit\n[Expert mode]",
+"checkpoint|show version all": "Product version Check Point Gaia R81.20\nOS build 634\nOS kernel version 3.10.0-957.21.3cpx86_64\nOS edition 64-bit",
 "checkpoint|show hostname": "fw1",
 "checkpoint|show interface": "Interface eth0\n    state on\n    mac-addr 00:1c:7f:aa:bb:cc\n    type ethernet\n    link-state link up\n    mtu 1500\n    ipv4-address 203.0.113.2/30\n    comments WAN",
 "checkpoint|show route": "Codes: C - directly connected, S - static, R - RIP, B - BGP,\n       O - OSPF, D - default\n\nC 192.168.1.0/24 is directly connected, eth1\nC 203.0.113.0/30 is directly connected, eth0\nS 10.10.0.0/16 via 192.168.1.2, eth1\nD 0.0.0.0/0 via 203.0.113.1, eth0",
@@ -1414,7 +1415,7 @@ var OUT = {
 "checkpoint|fw ctl pstat": "System Capacity Summary:\nMemory used: 42% (6.8 GB out of 16 GB)\nConcurrent Connections: 15234 (Unlimited)\nAggressive Aging is enabled, not active\n\nHash kernel memory (hmem) statistics:\nTotal memory allocated: 512 MB",
 "checkpoint|fw tab -t connections": "-------- connections --------\ndynamic, id 8158, attributes: keep, sync, expires 30, limit unlimited\n#vals: 15234, #peak: 28450, #slinks: 30468",
 "checkpoint|fw monitor": "fw monitor: getting interface list (may take a while...)\nfw monitor: installing monitor filter:\naccept;\nfw monitor: filter installed successfully\n\neth1:i[4]: 192.168.1.50 -> 8.8.8.8 (ICMP) len=60\neth1:I[4]: 192.168.1.50 -> 8.8.8.8 (ICMP) len=60\neth0:o[4]: 203.0.113.2 -> 8.8.8.8 (ICMP) len=60\neth0:O[4]: 203.0.113.2 -> 8.8.8.8 (ICMP) len=60\n^C\nfw monitor: filter removed",
-"checkpoint|fw ctl debug — איתור חסימות": ";fw_log_drop: Packet proto=6 192.168.1.50:52341 -> 10.10.0.5:3389 dropped by fw_send_log_drop Reason: Rulebase drop - rule 12;\n;fw_log_drop: Packet proto=17 192.168.1.51:53 -> 8.8.8.8:53 dropped by fw_send_log_drop Reason: Rulebase drop - rule 12;\n^C",
+"checkpoint|fw ctl debug — איתור חסימות": ";fw_log_drop: Packet proto=6 192.168.1.50:52341 -> 10.10.0.5:3389 dropped by fw_send_log_drop Reason: Rulebase drop - rule 12;\n;fw_log_drop: Packet proto=17 192.168.1.51:52342 -> 8.8.8.8:53 dropped by fw_send_log_drop Reason: Rulebase drop - rule 12;\n^C",
 "checkpoint|tcpdump": "tcpdump: verbose output suppressed, use -v for full protocol decode\nlistening on eth1, link-type EN10MB (Ethernet), capture size 262144 bytes\n10:15:01.123456 IP 192.168.1.50.52341 > 8.8.8.8.443: Flags [S], seq 123456\n10:15:01.135789 IP 8.8.8.8.443 > 192.168.1.50.52341: Flags [S.], seq 789012\n^C\n2 packets captured",
 "checkpoint|cpview": "CPVIEW\n[Overview] [Network] [CPU] [Memory] [Blades]\n\nCPU Usage:        23%\nMemory Usage:     42%\nConnections:      15234\nThroughput:       184 Mbps\n\nInterface    RX Mbps    TX Mbps    Drops\neth0            92.4       91.8        0\neth1            91.6       92.2        0\n[מסך חי — q ליציאה]",
 "checkpoint|cphaprob stat": "Cluster Mode:   High Availability (Primary Up)\n\nNumber     Unique Address  Assigned Load   State          Name\n1 (local)  192.168.1.2     100%            ACTIVE         fw1\n2          192.168.1.3     0%              STANDBY        fw2",
@@ -1655,7 +1656,8 @@ function normQ(t){
     .replace(/[\u05F3\u05F4"']/g, "").replace(/\u05DA/g, "\u05DB").replace(/\u05DD/g, "\u05DE")
     .replace(/\u05DF/g, "\u05E0").replace(/\u05E3/g, "\u05E4").replace(/\u05E5/g, "\u05E6");
 }
-var SYN = { "ווייפיי":["wifi"], "וייפיי":["wifi"], "ראוטר":["ראוטר","נתב"],
+var SYN = { "ווייפיי":["wifi"], "וייפיי":["wifi"], "ראוטר":["ראוטר","נתב"], "נתב":["נתב","ראוטר"],
+  "שכחתי":["שכח","איפוס"], "מדפסות":["מדפסת"],
   "סיסמה":["סיסמה","סיסמות","סיסמת"], "סיסמות":["סיסמות","סיסמה"],
   "checkpoint":["checkpoint","check point"] };
 function matches(c, anyOs){
@@ -1811,7 +1813,7 @@ function termHtml(c){
     body += '<div class="tl"><span class="prompt">' + esc(final) + '</span> <span class="cursor"></span></div>';
 
   var meta = termMeta(c);
-  var appendPrompt = (session || c.name === "ftp") ? final : basePrompt(c);
+  var appendPrompt = (session || c.name === "ftp" || c.name === "expert") ? final : basePrompt(c);
   var copyText = session ? c.ex : lines[0];
   var html = '<div class="field"><h4>' + esc(meta.head) + "</h4>"
     + '<div class="tw ' + meta.cls + '" data-append-prompt="' + esc(appendPrompt) + '">'
@@ -2174,8 +2176,8 @@ var FLAG_OVERRIDES = {
   "takeown|/a":"takeown /f C:\\OldUser /a",
   "auditpol|/set":"auditpol /set /category:* /success:enable",
   "secedit|/configure":"secedit /configure /db C:\\sec.sdb /cfg C:\\sec.cfg",
-  "cipher / certutil|-hashfile קובץ SHA256":"certutil -hashfile file.iso SHA256",
-  "cipher / certutil|-store My":"certutil -store My",
+  "certutil|-hashfile קובץ SHA256":"certutil -hashfile file.iso SHA256",
+  "certutil|-store My":"certutil -store My",
   "Test-Path|-PathType Leaf/Container":"Test-Path C:\\Backup -PathType Leaf",
   "Select-String|-Pattern":'Select-String -Path *.log -Pattern "error"',
   "Select-String|-Context 2":'Select-String -Path *.log -Pattern "error" -Context 2',
@@ -2247,17 +2249,20 @@ var FLAG_OVERRIDES = {
   "save config|save configuration ...":"save configuration backup.txt",
   "add backup local|add backup ftp ...":"add backup ftp ip 192.168.1.100 username backup password Str0ngPass! path /backups",
   "fw monitor|-o file.cap":'fw monitor -e "accept;" -o file.cap',
+  "tcpdump|-nni":"tcpdump -nni eth1",
   "tail -f $FWDIR/log/fw.log|grep כתובת":"grep 192.168.1.10 $FWDIR/log/fw.log",
   "attrib|/s /d":"attrib -h -r -s /s /d",
   "chmod|-R":"chmod -R 755 folder/",
   "scp|מקור יעד":"scp file.txt user@192.168.1.10:/home/user/",
+  "scp|-r":"scp -r folder user@192.168.1.10:/home/user/",
   "telnet|Ctrl+] ואז quit":"telnet mail.example.com 25\nquit",
   "path|setx PATH":'setx PATH "%PATH%;C:\\Tools"',
   "systeminfo|שילוב עם findstr לסינון":'systeminfo | findstr /C:"OS" /C:"Memory"',
   "alias|הוספה ל־~/.bashrc לקביעות":"echo \"alias ll='ls -la'\" >> ~/.bashrc",
   "sysctl|קבוע ב־/etc/sysctl.conf":'echo "net.ipv4.ip_forward=1" | sudo tee -a /etc/sysctl.conf',
   "fw monitor|מסנן לפי src/dst/port":'fw monitor -e "accept src=192.168.1.50;"',
-  "dd|if=":null, "dd|of=":null, "dd|bs=4M":null, "dd|status=progress":null, "dd|conv=sync,noerror":null,
+  "dd|if=":null, "dd|of=":null, "dd|bs=4M":null, "dd|status=progress":null,
+  "dd|conv=sync,noerror":"sudo dd if=/dev/sda of=/backup/disk.img bs=64K conv=sync,noerror status=progress",
   "set|set X=Y":"set MY_VAR=Hello",
   "set|setx X Y":'setx JAVA_HOME "C:\\Java"',
   "set|setx X Y /m":'setx JAVA_HOME "C:\\Java" /m',
@@ -2279,7 +2284,7 @@ var FLAG_OVERRIDES = {
   "Restart-Computer / Stop-Computer|-Wait":"Restart-Computer -ComputerName PC-01 -Wait -For PowerShell",
   "ip|ip link set eth0 up/down":"sudo ip link set eth0 up",
   "ip|ip addr add 192.168.1.50/24 dev eth0":"sudo ip addr add 192.168.1.50/24 dev eth0",
-  "ss|-t":"ss -tln", "ss|-u":"ss -uln", "ss|-n":"ss -tulpn", "ss|-l":"ss -tln", "ss|-p":"sudo ss -tlnp",
+  "ss|-t":"ss -t", "ss|-u":"ss -u", "ss|-n":"ss -n", "ss|-l":"ss -l", "ss|-p":"sudo ss -tlnp",
   "wget|-r":"wget -r https://example.com/",
   "ln|-f":"ln -sf /data/big-folder ~/link",
   "find|-exec rm {} \\;":'find /var/log -name "*.log" -mtime +30 -exec rm {} \\;',
@@ -2306,7 +2311,8 @@ var FLAG_OVERRIDES = {
   "pacman|-Q":"pacman -Q",
   "snap / flatpak|snap refresh":"sudo snap refresh",
   "snap / flatpak|snap remove":"sudo snap remove vlc",
-  "etherchannel — חיבור פורטים|mode on":"interface range GigabitEthernet0/23-24\nchannel-group 1 mode on",
+  "etherchannel — חיבור פורטים|mode on":"exit\ninterface range GigabitEthernet0/23-24\nchannel-group 1 mode on",
+  "interface — כתובת IP והפעלה|interface vlan 10":"exit\ninterface vlan 10",
   "vlan — יצירת VLAN|no vlan 10":"exit\nno vlan 10",
   "spanning-tree portfast|spanning-tree portfast default":"exit\nspanning-tree portfast default",
   "ip helper-address|אפשר כמה helper-address לשרתים נוספים | debug ip dhcp server packet":"end\ndebug ip dhcp server packet"
